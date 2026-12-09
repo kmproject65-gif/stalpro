@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>СтальПРО — проектирование металлоконструкций в Южно-Сахалинске</title>
+  <meta name="description" content="10 лет на рынке, более 400 проектов. Проектируем КМ, КМД, КЖ, АР в Южно-Сахалинске и по всей России: расчёт узлов, 3D-модель в Tekla Structures, деталировка для завода и авторский надзор. Расчёт узлов, 3D-модель в Tekla Structures, документация под экспертизу." />
+  <meta name="theme-color" content="#22262B" />
+  <link rel="canonical" href="https://stalpro.ru/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="СтальПРО" />
+  <meta property="og:title" content="СтальПРО — проектирование металлоконструкций в Южно-Сахалинске" />
+  <meta property="og:description" content="КМ, КМД, КЖ, АР для заводов и монтажных организаций. 10 лет на рынке, более 400 проектов. Расчёт стоимости за 24 часа." />
+  <meta property="og:url" content="https://stalpro.ru/" />
+  <meta property="og:image" content="https://stalpro.ru/assets/hero-poster.jpg" />
+  <meta property="og:locale" content="ru_RU" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="assets/favicon.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Фоновый видеоряд из визуалов узлов -->
+  <div class="bg-seq" aria-hidden="true">
+    <div class="bg-seq__item" style="background-image:url('assets/work-1.jpg')"></div>
+    <div class="bg-seq__item" style="background-image:url('assets/work-3.jpg')"></div>
+    <div class="bg-seq__item" style="background-image:url('assets/concrete.jpg')"></div>
+    <div class="bg-seq__item" style="background-image:url('assets/work-2.jpg')"></div>
+    <div class="bg-seq__item" style="background-image:url('assets/work-4.jpg')"></div>
+  </div>
+
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a class="logo" href="#top" aria-label="СтальПРО — на главную">
+        <span class="logo__plate">
+          <img src="assets/logo.png" alt="СтальПРО" width="152" height="54" />
+          <span class="logo__sparks" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </span>
+        </span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Основная навигация">
+        <ul class="nav__list">
+          <li><a href="#services">Разделы</a></li>
+          <li><a href="#approach">Подход</a></li>
+          <li><a href="#process">Этапы</a></li>
+          <li><a href="#works">Проекты</a></li>
+          <li><a href="#science">Наука</a></li>
+          <li><a href="#contacts">Контакты</a></li>
+        </ul>
+        <div class="nav__mobile-cta">
+          <a class="btn btn--primary btn--block" href="#request">Обсудить проект</a>
+          <a class="nav__mobile-phone" href="tel:+74242608545">+7 (4242) 60-85-45</a>
+        </div>
+      </nav>
+
+      <div class="header__actions">
+        <a class="header__phone" href="tel:+74242608545">
+          <span class="header__phone-label">Пн–Пт, 8:00–17:00</span>
+          <span class="header__phone-number">+7 (4242) 60-85-45</span>
+        </a>
+        <button class="btn btn--primary header__cta" type="button" data-open-quiz>Рассчитать стоимость</button>
+        <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="hero__media" aria-hidden="true">
+        <video class="hero__video" autoplay muted loop playsinline preload="metadata" poster="assets/hero-poster.jpg">
+          <source src="assets/hero-loop.mp4" type="video/mp4" />
+        </video>
+      </div>
+      <div class="hero__scrim" aria-hidden="true"></div>
+
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <p class="eyebrow">КМ · КМД · КЖ · АР — проектирование по всей России</p>
+          <h1 class="hero__title">Чертежи, по которым <span class="accent">собирают</span></h1>
+          <p class="hero__lead">Разрабатываем КМ и КМД для заводов и монтажных организаций: считаем узлы, выпускаем деталировку из 3D-модели и сопровождаем до сборки. Пришлите чертежи — оценим объём и стоимость в течение рабочего дня.</p>
+
+          <div class="hero__actions">
+            <button class="btn btn--primary btn--lg" type="button" data-open-quiz>Рассчитать стоимость</button>
+            <a class="btn btn--ghost btn--lg" href="#request">Отправить чертежи</a>
+          </div>
+
+          <ul class="hero__facts" aria-label="Ключевые показатели">
+            <li>
+              <strong>10 лет</strong>
+              <span>на рынке проектирования</span>
+            </li>
+            <li>
+              <strong>400+</strong>
+              <span>проектов сдано</span>
+            </li>
+            <li>
+              <strong>24 ч</strong>
+              <span>на расчёт стоимости</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <section class="marquee" aria-label="Разделы проектной документации">
+      <div class="container marquee__inner">
+        <span class="marquee__label">Разделы</span>
+        <ul class="marquee__list">
+          <li>КМ</li>
+          <li>КМД</li>
+          <li>КЖ</li>
+          <li>АР</li>
+          <li>ПЗУ</li>
+          <li>ПОС</li>
+          <li>РНС</li>
+          <li>АН</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- FUNNEL -->
+    <section class="funnel" aria-label="Как получить расчёт">
+      <div class="container funnel__inner">
+        <ol class="funnel__steps">
+          <li>
+            <span class="funnel__num">01</span>
+            <strong>Пришлите чертежи</strong>
+            <span>КМ, архитектуру или эскиз — PDF, DWG, ZIP</span>
+          </li>
+          <li>
+            <span class="funnel__num">02</span>
+            <strong>Считаем объём</strong>
+            <span>Металлоёмкость, трудозатраты, состав работ</span>
+          </li>
+          <li>
+            <span class="funnel__num">03</span>
+            <strong>КП за 24 часа</strong>
+            <span>Стоимость, сроки и что входит в комплект</span>
+          </li>
+        </ol>
+        <a class="btn btn--primary" href="#request">Отправить чертежи</a>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <p class="eyebrow">Что проектируем</p>
+            <h2 class="section__title">Полный комплект — от каркаса до разрешения</h2>
+          </div>
+          <p class="section__lead">Можно заказать один раздел или весь комплект. Документация выходит согласованной между собой: архитектура, конструкции и организация строительства не противоречат друг другу.</p>
+        </div>
+
+        <div class="cards">
+          <article class="card">
+            <span class="card__code" aria-hidden="true">КМ</span>
+            <h3>Конструкции металлические</h3>
+            <p>Каркасы, фермы, связи, площадки обслуживания. Собираем нагрузки, подбираем сечения, выпускаем рабочие чертежи.</p>
+          </article>
+
+          <article class="card">
+            <span class="card__code" aria-hidden="true">КМД</span>
+            <h3>Деталировка металла</h3>
+            <p>Чертежи отправочных марок, деталей и монтажных схем — прямо из 3D-модели, для завода и монтажной бригады.</p>
+          </article>
+
+          <article class="card">
+            <span class="card__code" aria-hidden="true">КЖ</span>
+            <h3>Конструкции железобетонные</h3>
+            <p>Фундаменты, колонны, перекрытия, схемы армирования, спецификации и ведомости расхода стали.</p>
+          </article>
+
+          <article class="card">
+            <span class="card__code" aria-hidden="true">АР</span>
+            <h3>Архитектурные решения</h3>
+            <p>Планировки, фасады, разрезы, ведомости отделки и заполнения проёмов — в увязке с конструкциями.</p>
+          </article>
+
+          <article class="card">
+            <span class="card__code" aria-hidden="true">ПЗУ</span>
+            <h3>Планировка участка</h3>
+            <p>Посадка здания на рельеф, проезды и площадки, благоустройство, баланс земляных масс.</p>
+          </article>
+
+          <article class="card">
+            <span class="card__code" aria-hidden="true">ПОС</span>
+            <h3>Организация строительства</h3>
+            <p>Календарный план, стройгенплан, потребность в ресурсах, технике и временных зданиях.</p>
+          </article>
+
+          <article class="card">
+            <span class="card__code" aria-hidden="true">РНС</span>
+            <h3>Разрешение на строительство</h3>
+            <p>Собираем исходные данные и комплект документов, сопровождаем подачу и получение разрешения.</p>
+          </article>
+
+          <article class="card card--accent">
+            <span class="card__code" aria-hidden="true">АН</span>
+            <h3>Авторский надзор</h3>
+            <p>Выезжаем на объект, проверяем соответствие работ проекту, фиксируем замечания и выдаём решения.</p>
+            <a class="card__link" href="#request">Обсудить сопровождение <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- APPROACH -->
+    <section class="section section--soft" id="approach">
+      <div class="container approach">
+        <div class="approach__media">
+          <div class="slider" id="approach-slider" aria-roledescription="карусель" aria-label="Визуалы узлов, армирования и расчётов">
+            <div class="slider__viewport">
+              <div class="slider__track">
+              <figure class="slider__slide">
+                <img src="assets/slider/slide-02.jpg" alt="Узел стального каркаса: шарнирное соединение и болты" width="1400" height="900" loading="lazy" />
+                <figcaption class="slider__cap">Узел каркаса в 3D</figcaption>
+              </figure>
+              <figure class="slider__slide">
+                <img src="assets/slider/slide-07.jpg" alt="Армирование узла железобетонной конструкции" width="1400" height="900" loading="lazy" />
+                <figcaption class="slider__cap">Армирование узла</figcaption>
+              </figure>
+              <figure class="slider__slide">
+                <img src="assets/slider/slide-08.jpg" alt="База колонны с анкерными болтами и армированием" width="1400" height="900" loading="lazy" />
+                <figcaption class="slider__cap">База колонны</figcaption>
+              </figure>
+              <figure class="slider__slide">
+                <img src="assets/slider/slide-09.jpg" alt="Оголовок колонны с армированием" width="1400" height="900" loading="lazy" />
+                <figcaption class="slider__cap">Оголовок колонны</figcaption>
+              </figure>
+              <figure class="slider__slide">
+                <img src="assets/slider/slide-03.jpg" alt="Расчёт узла: распределение деформаций" width="1400" height="900" loading="lazy" />
+                <figcaption class="slider__cap">Расчёт узла: деформации</figcaption>
+              </figure>
+              <figure class="slider__slide">
+                <img src="assets/slider/slide-04.jpg" alt="Расчёт узла: несущая способность и запас" width="1400" height="900" loading="lazy" />
+                <figcaption class="slider__cap">Расчёт узла: запас</figcaption>
+              </figure>
+              <figure class="slider__slide">
+                <img src="assets/slider/slide-05.jpg" alt="Расчёт каркаса: перемещения элементов" width="1400" height="900" loading="lazy" />
+                <figcaption class="slider__cap">Расчёт каркаса</figcaption>
+              </figure>
+              <figure class="slider__slide">
+                <img src="assets/slider/slide-06.jpg" alt="Расчёт каркаса: усиление арочной конструкцией" width="1400" height="900" loading="lazy" />
+                <figcaption class="slider__cap">Расчёт каркаса: усиление</figcaption>
+              </figure>
+              </div>
+            </div>
+
+            <button class="slider__nav slider__nav--prev" type="button" aria-label="Предыдущий слайд">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg>
+            </button>
+            <button class="slider__nav slider__nav--next" type="button" aria-label="Следующий слайд">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>
+            </button>
+
+            <div class="slider__dots"><button class="slider__dot" type="button" aria-label="Слайд 1"></button><button class="slider__dot" type="button" aria-label="Слайд 2"></button><button class="slider__dot" type="button" aria-label="Слайд 3"></button><button class="slider__dot" type="button" aria-label="Слайд 4"></button><button class="slider__dot" type="button" aria-label="Слайд 5"></button><button class="slider__dot" type="button" aria-label="Слайд 6"></button><button class="slider__dot" type="button" aria-label="Слайд 7"></button><button class="slider__dot" type="button" aria-label="Слайд 8"></button></div>
+
+            <div class="approach__note">
+              <strong>Каждый узел — с расчётом</strong>
+              <span>прочность, устойчивость, болтовые и сварные соединения</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="approach__content">
+          <p class="eyebrow">Подход</p>
+          <h2 class="section__title">Проект, который проходит экспертизу и монтаж</h2>
+          <p class="section__lead">Красивая модель — не самоцель. Важно, чтобы по чертежам можно было изготовить металл, забетонировать фундамент и собрать каркас без переделок. За 10 лет мы прошли этот путь более 400 раз.</p>
+
+          <ul class="advantages__list">
+            <li class="advantage">
+              <span class="advantage__num">01</span>
+              <div>
+                <h3>Расчёт, а не «на глаз»</h3>
+                <p>Проверяем узлы на прочность и устойчивость, подбираем сечения с обоснованным запасом, а не «как у всех».</p>
+              </div>
+            </li>
+            <li class="advantage">
+              <span class="advantage__num">02</span>
+              <div>
+                <h3>Модель и чертежи из одного источника</h3>
+                <p>Ведём 3D-модель в Tekla Structures: КМД, ведомости и спецификации выходят из неё, а не собираются вручную.</p>
+              </div>
+            </li>
+            <li class="advantage">
+              <span class="advantage__num">03</span>
+              <div>
+                <h3>Научная база</h3>
+                <p>Публикуем исследования работы соединений в рецензируемых изданиях — и применяем результаты в проектах.</p>
+              </div>
+            </li>
+            <li class="advantage">
+              <span class="advantage__num">04</span>
+              <div>
+                <h3>Комплектность и сроки</h3>
+                <p>Выдаём документацию разделами по графику. Комплект готов к экспертизе, передаче заводу и монтажу.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="section" id="process">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <p class="eyebrow">Как работаем</p>
+            <h2 class="section__title">Пять этапов до готового комплекта</h2>
+          </div>
+          <p class="section__lead">Начинаем с исходных данных и заканчиваем сопровождением стройки. На первом этапе оцениваем задачу и называем вилку стоимости.</p>
+        </div>
+
+        <ol class="steps">
+          <li class="step">
+            <span class="step__num">01</span>
+            <h3>Исходные данные</h3>
+            <p>Собираем архитектуру, геологию, нагрузки и требования заказчика.</p>
+            <span class="step__meta">1–3 дня</span>
+          </li>
+          <li class="step">
+            <span class="step__num">02</span>
+            <h3>Концепция и расчёт</h3>
+            <p>Сравниваем варианты схем, считаем металлоёмкость и стоимость.</p>
+            <span class="step__meta">3–7 дней</span>
+          </li>
+          <li class="step">
+            <span class="step__num">03</span>
+            <h3>Рабочая документация</h3>
+            <p>Выпускаем КМ, КЖ, АР, ПЗУ и ПОС с ведомостями и спецификациями.</p>
+            <span class="step__meta">2–4 недели</span>
+          </li>
+          <li class="step">
+            <span class="step__num">04</span>
+            <h3>Проверка и выдача</h3>
+            <p>Нормоконтроль, согласование решений, передача в работу.</p>
+            <span class="step__meta">около недели</span>
+          </li>
+          <li class="step">
+            <span class="step__num">05</span>
+            <h3>Сопровождение</h3>
+            <p>Отвечаем на вопросы, ведём авторский надзор, вносим корректировки.</p>
+            <span class="step__meta">по договору</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- OBJECTS -->
+    <section class="section section--dark" id="works">
+      <div class="container">
+        <div class="section__head section__head--dark">
+          <div>
+            <p class="eyebrow">Выполненные объекты</p>
+            <h2 class="section__title">Каркасы, которые уже собраны</h2>
+          </div>
+          <p class="section__lead">Две группы проектов: КМ и КЖ — что и насколько сложно было спроектировать; КМД — что уходило на завод и сколько отправочных марок. Нажмите на картинку, чтобы открыть галерею листов.</p>
+        </div>
+
+        <div class="objects__group-head">
+          <h3 class="objects__group">КМ — металлоконструкции</h3>
+          <p class="objects__hint">Сложность объекта и конструктивные особенности</p>
+        </div>
+
+        <div class="objects">
+          <article class="object">
+            <button class="object__media" type="button" data-images="assets/objects/mfc-1.jpg|assets/objects/mfc-2.jpg|assets/objects/mfc-3.jpg" data-captions="Аксонометрия каркаса|Схемы по осям|Узлы 3–5" aria-label="Открыть галерею: Многофункциональный комплекс">
+              <img src="assets/objects/mfc-1.jpg" alt="Многофункциональный комплекс — аксонометрия каркаса" width="1500" height="1067" loading="lazy" />
+              <span class="object__count">3 листа</span>
+            </button>
+            <div class="object__body">
+              <span class="object__tag">КМ · 23 листа</span>
+              <h3>Многофункциональный комплекс</h3>
+              <p>Одноэтажный цех с административно-бытовой пристройкой. Каркас запроектирован под монтаж без остановки соседних производств.</p>
+              <dl class="object__stats"><div><dt>Металл</dt><dd>172 т</dd></div><div><dt>Марок</dt><dd>28</dd></div><div><dt>Высота</dt><dd>до 12 м</dd></div></dl>
+              <p class="object__note"><strong>Конструктив:</strong> рамно-связевой каркас, стропильные фермы, фахверк. <strong>Сложность:</strong> средняя — два пролёта, антресоль и пристройка.</p>
+            </div>
+          </article>
+
+          <article class="object">
+            <button class="object__media" type="button" data-images="assets/objects/tsc-1.jpg|assets/objects/tsc-2.jpg|assets/objects/tsc-3.jpg" data-captions="Аксонометрия каркаса|Схемы каркаса|Узлы 1–2" aria-label="Открыть галерею: Торгово-складской комплекс">
+              <img src="assets/objects/tsc-1.jpg" alt="Торгово-складской комплекс — аксонометрия каркаса" width="1500" height="1067" loading="lazy" />
+              <span class="object__count">3 листа</span>
+            </button>
+            <div class="object__body">
+              <span class="object__tag">КМ · 38 листов</span>
+              <h3>Торгово-складской комплекс</h3>
+              <p>Три блока в одном комплекте: торговый зал, склад и технические помещения. Каркас увязан с генпланом и проездами.</p>
+              <dl class="object__stats"><div><dt>Металл</dt><dd>140 т</dd></div><div><dt>Марок</dt><dd>25</dd></div><div><dt>Блоков</dt><dd>3</dd></div></dl>
+              <p class="object__note"><strong>Конструктив:</strong> четырёхпролётная схема, покрытие по прогонам из профлиста, парапеты и фахверк. <strong>Сложность:</strong> высокая — три блока с разными нагрузками.</p>
+            </div>
+          </article>
+
+          <article class="object">
+            <button class="object__media" type="button" data-images="assets/objects/ramp-1.jpg|assets/objects/ramp-2.jpg|assets/objects/ramp-3.jpg" data-captions="Аксонометрия эстакады|Монтажные схемы|Узлы крепления" aria-label="Открыть галерею: Сливо-наливная эстакада">
+              <img src="assets/objects/ramp-1.jpg" alt="Сливо-наливная эстакада — аксонометрия эстакады" width="1500" height="1067" loading="lazy" />
+              <span class="object__count">3 листа</span>
+            </button>
+            <div class="object__body">
+              <span class="object__tag">КМ · 9 листов</span>
+              <h3>Сливо-наливная эстакада</h3>
+              <p>Реконструкция эстакады светлых нефтепродуктов на действующем объекте. Опоры опираются на существующие фундаменты.</p>
+              <dl class="object__stats"><div><dt>Металл</dt><dd>171 т</dd></div><div><dt>Нитей</dt><dd>2</dd></div><div><dt>Пролёт</dt><dd>до 24 м</dd></div></dl>
+              <p class="object__note"><strong>Конструктив:</strong> две нитки на существующих фундаментах, узлы крепления трубопроводов, связи по нижнему поясу. <strong>Сложность:</strong> выше средней — стеснённая площадка и действующее производство.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="objects__group-head">
+          <h3 class="objects__group">КЖ — железобетон</h3>
+          <p class="objects__hint">Фундаменты, плиты и армирование под металлокаркас</p>
+        </div>
+
+        <div class="objects objects--two">
+          <article class="object">
+            <button class="object__media" type="button" data-images="assets/objects/kj-mfc-1.jpg|assets/objects/kj-mfc-2.jpg|assets/objects/kj-mfc-3.jpg" data-captions="План фундаментов и свай|Разрез 3–3, анкеровка|Узлы 1, 2 и петля П4" aria-label="Открыть галерею: Фундаменты многофункционального комплекса">
+              <img src="assets/objects/kj-mfc-1.jpg" alt="Многофункциональный комплекс — план фундаментов и свай" width="1500" height="1068" loading="lazy" />
+              <span class="object__count">3 листа</span>
+            </button>
+            <div class="object__body">
+              <span class="object__tag">КЖ · 28 листов</span>
+              <h3>Фундаменты многофункционального комплекса</h3>
+              <p>Свайные фундаменты с ростверком, монолитные участки и анкеровка колонн металлокаркаса.</p>
+              <dl class="object__stats">
+                <div><dt>Листов</dt><dd>28</dd></div>
+                <div><dt>Бетон</dt><dd>В25</dd></div>
+                <div><dt>Раздел</dt><dd>КЖ</dd></div>
+              </dl>
+              <p class="object__note"><strong>Конструктив:</strong> сваи с ростверком, монолитные узлы, петли для монтажа. <strong>Сложность:</strong> средняя — увязка с металлокаркасом по отметкам и анкерным группам.</p>
+            </div>
+          </article>
+
+          <article class="object">
+            <button class="object__media" type="button" data-images="assets/objects/kj-tsc-1.jpg|assets/objects/kj-tsc-2.jpg|assets/objects/kj-tsc-3.jpg" data-captions="План армирования плиты|Схемы армирования колонн и ригелей|Анкерные группы под каркас" aria-label="Открыть галерею: Монолитные конструкции торгово-складского комплекса">
+              <img src="assets/objects/kj-tsc-1.jpg" alt="Торгово-складской комплекс — план армирования плиты" width="1500" height="1065" loading="lazy" />
+              <span class="object__count">3 листа</span>
+            </button>
+            <div class="object__body">
+              <span class="object__tag">КЖ · 37 листов</span>
+              <h3>Монолит торгово-складского комплекса</h3>
+              <p>Монолитная плита, колонны и анкерные группы под стальной каркас — три блока в одном комплекте.</p>
+              <dl class="object__stats">
+                <div><dt>Листов</dt><dd>37</dd></div>
+                <div><dt>Бетон</dt><dd>В25</dd></div>
+                <div><dt>Блоков</dt><dd>3</dd></div>
+              </dl>
+              <p class="object__note"><strong>Конструктив:</strong> плита и колонны с рабочим армированием, анкерные группы, деформационные швы между блоками. <strong>Сложность:</strong> высокая — три блока с разными нагрузками и стыковка с металлом.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="objects__group-head">
+          <h3 class="objects__group">КМД — деталировка для завода</h3>
+          <p class="objects__hint">Количество отправочных марок и сложность изготовления</p>
+        </div>
+
+        <div class="objects">
+          <article class="object">
+            <button class="object__media object__media--contain" type="button" data-images="assets/objects/mast-1.jpg|assets/objects/mast-2.jpg|assets/objects/mast-3.jpg" data-captions="Мачта, общий вид|Оголовок с 6 светильниками|Анкерный блок АБ-1" aria-label="Открыть галерею: Мачта освещения 16 м">
+              <img src="assets/objects/mast-1.jpg" alt="Мачта освещения 16 м — мачта, общий вид" width="1500" height="1067" loading="lazy" />
+              <span class="object__count">3 листа</span>
+            </button>
+            <div class="object__body">
+              <span class="object__tag">КМД · 14 листов</span>
+              <h3>Мачта освещения 16 м</h3>
+              <p>Деталировка мачты для полигона ТБО: ствол, корона под шесть светильников, анкерный блок и монтажные узлы.</p>
+              <dl class="object__stats"><div><dt>Марок</dt><dd>5</dd></div><div><dt>Масса</dt><dd>20,4 т</dd></div><div><dt>Высота</dt><dd>16 м</dd></div></dl>
+              <p class="object__note"><strong>Сложность:</strong> высокая — гнутая корона с шестью кронштейнами, фланцевые соединения, анкерный блок АБ-1 массой 207,6 кг на 12 болтах М30.</p>
+            </div>
+          </article>
+
+          <article class="object">
+            <button class="object__media" type="button" data-images="assets/objects/green-1.jpg|assets/objects/green-2.jpg|assets/objects/green-3.jpg" data-captions="Аксонометрия каркаса|Монтажные схемы|Узлы сопряжений" aria-label="Открыть галерею: Тепличный комплекс">
+              <img src="assets/objects/green-1.jpg" alt="Тепличный комплекс — аксонометрия каркаса" width="1500" height="1067" loading="lazy" />
+              <span class="object__count">3 листа</span>
+            </button>
+            <div class="object__body">
+              <span class="object__tag">КМД · 94 листа</span>
+              <h3>Тепличный комплекс</h3>
+              <p>Распределительный центр и производственный корпус с административно-бытовой частью и тёплым переходом.</p>
+              <dl class="object__stats"><div><dt>Марок</dt><dd>40+</dd></div><div><dt>Листов</dt><dd>94</dd></div><div><dt>Раздел</dt><dd>КМД</dd></div></dl>
+              <p class="object__note"><strong>Сложность:</strong> высокая — несколько корпусов в одном комплекте, тёплый переход, стыковка каркаса с АБК и технологическим оборудованием.</p>
+            </div>
+          </article>
+
+          <article class="object">
+            <button class="object__media" type="button" data-images="assets/objects/water-1.jpg|assets/objects/water-2.jpg|assets/objects/water-3.jpg" data-captions="Аксонометрия каркаса|Монтажные схемы|Узлы усиления" aria-label="Открыть галерею: Водозабор">
+              <img src="assets/objects/water-1.jpg" alt="Водозабор — аксонометрия каркаса" width="1500" height="1067" loading="lazy" />
+              <span class="object__count">3 листа</span>
+            </button>
+            <div class="object__body">
+              <span class="object__tag">КМД · 37 листов</span>
+              <h3>Водозабор</h3>
+              <p>Реконструкция водозабора: каркас насосной станции и усиление существующих конструкций под новое оборудование.</p>
+              <dl class="object__stats"><div><dt>Марок</dt><dd>50+</dd></div><div><dt>Листов</dt><dd>37</dd></div><div><dt>Год</dt><dd>2025</dd></div></dl>
+              <p class="object__note"><strong>Сложность:</strong> высокая — усиление действующего каркаса, узлы на высокопрочных болтах, работа в стеснённых условиях.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="covers">
+          <p class="covers__title">Разделы, которые разрабатываем</p>
+          <ul class="covers__list">
+            <li><img src="assets/section-km.jpg" alt="Раздел КМ — конструкции металлические" width="520" height="924" loading="lazy" /></li>
+            <li><img src="assets/section-kj.jpg" alt="Раздел КЖ — конструкции железобетонные" width="520" height="924" loading="lazy" /></li>
+            <li><img src="assets/section-ar.jpg" alt="Раздел АР — архитектурные решения" width="520" height="924" loading="lazy" /></li>
+            <li><img src="assets/section-pzu.jpg" alt="Раздел ПЗУ — планировка земельного участка" width="520" height="924" loading="lazy" /></li>
+            <li><img src="assets/section-pos.jpg" alt="Раздел ПОС — проект организации строительства" width="520" height="924" loading="lazy" /></li>
+            <li><img src="assets/section-rns.jpg" alt="Раздел РНС — разрешение на строительство" width="520" height="924" loading="lazy" /></li>
+            <li><img src="assets/section-an.jpg" alt="Раздел АН — авторский надзор" width="520" height="924" loading="lazy" /></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCIENCE -->
+    <section class="section section--soft" id="science">
+      <div class="container science">
+        <div class="science__content">
+          <p class="eyebrow">Наука и практика</p>
+          <h2 class="section__title">Расчёт, проверенный исследованием</h2>
+          <p class="section__lead">Соединения и узлы — место, где чаще всего «закладывают запас на глаз». Мы исследуем их работу и публикуем результаты: не как рекламу, а как проверяемые данные.</p>
+
+          <ul class="science__points">
+            <li>Работа болтовых и сварных соединений под нагрузкой</li>
+            <li>Моделирование узлов и сравнение с расчётом</li>
+            <li>Публикации в рецензируемых изданиях, DOI</li>
+          </ul>
+
+          <div class="science__actions">
+            <a class="btn btn--primary" href="https://doi.org/10.4123/CUBS.107.3" target="_blank" rel="noopener">Публикация CUBS 2026</a>
+            <a class="btn btn--ghost" href="#request">Обсудить расчёт</a>
+          </div>
+        </div>
+
+        <div class="science__card">
+          <div class="science__card-top">
+            <span class="science__badge">DOI</span>
+            <span class="science__card-label">Рецензируемое издание</span>
+          </div>
+          <p class="science__quote">«Расчёт узла — это не подбор картинки из каталога, а проверка того, как конструкция поведёт себя под нагрузкой».</p>
+          <dl class="science__meta">
+            <div><dt>Тема</dt><dd>Соединения и узлы</dd></div>
+            <div><dt>Метод</dt><dd>Расчёт + моделирование</dd></div>
+            <div><dt>Результат</dt><dd>Методика в проектах</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container faq">
+        <div class="faq__aside">
+          <p class="eyebrow">Вопросы</p>
+          <h2 class="section__title">Отвечаем заранее</h2>
+          <p class="section__lead">Если вопроса нет в списке — напишите, ответим в течение рабочего дня.</p>
+          <a class="btn btn--ghost" href="#request">Задать вопрос</a>
+        </div>
+
+        <div class="faq__list">
+          <details class="faq__item" open>
+            <summary>Сколько стоит проектирование?</summary>
+            <div class="faq__body"><p>Стоимость зависит от площади, типа объекта и набора разделов. Ориентир называем после брифа — обычно это вилка с шагом по объёму. Первичная оценка бесплатна.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>Можно заказать только один раздел?</summary>
+            <div class="faq__body"><p>Да. Чаще всего берут КМ или КМД, когда архитектура уже готова. В этом случае сначала проверяем исходные данные и совместимость решений.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>Что нужно для старта?</summary>
+            <div class="faq__body"><p>Архитектурные планы и разрезы, задание на проектирование, сведения о нагрузках и площадке. Если чего-то нет — подскажем, что запросить, и поможем собрать.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>Работаете с заводами металлоконструкций?</summary>
+            <div class="faq__body"><p>Да. КМД выпускаем в форматах, понятных производству: отправочные марки, детали, монтажные схемы и ведомости. При необходимости вносим правки под технологию конкретного завода.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>Проводите экспертизу проекта?</summary>
+            <div class="faq__body"><p>Сопровождаем документацию до экспертизы и отвечаем на замечания. Саму экспертизу проводит аккредитованная организация — мы готовим комплект и защищаем решения.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- REQUEST -->
+    <section class="section request" id="request">
+      <div class="container request__inner">
+        <div class="request__content">
+          <p class="eyebrow eyebrow--light">Расчёт за 24 часа</p>
+          <h2 class="request__title">Пришлите чертежи — посчитаем</h2>
+          <p class="request__lead">Оставьте контакты и приложите файлы: КМ, архитектуру или эскиз. Инженер уточнит детали и вернётся с вилкой стоимости и сроками в течение рабочего дня.</p>
+
+          <ul class="request__points">
+            <li>
+              <span class="request__check" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              </span>
+              Оценка задачи и вилка стоимости
+            </li>
+            <li>
+              <span class="request__check" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              </span>
+              Понятный состав документации
+            </li>
+            <li>
+              <span class="request__check" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              </span>
+              Данные не передаём третьим лицам
+            </li>
+          </ul>
+
+          <div class="request__contacts">
+            <a href="tel:+74242608545">+7 (4242) 60-85-45</a>
+            <a href="mailto:office@stalpro.pro">office@stalpro.pro</a>
+          </div>
+        </div>
+
+        <div class="request__form-wrap">
+          <form class="form" id="lead-form" novalidate>
+            <h3 class="form__title">Заявка на расчёт</h3>
+
+            <div class="field">
+              <label for="name">Имя <span aria-hidden="true">*</span></label>
+              <input type="text" id="name" name="name" placeholder="Как к вам обращаться" autocomplete="name" required />
+              <span class="field__error" data-error-for="name"></span>
+            </div>
+
+            <div class="field">
+              <label for="phone">Телефон <span aria-hidden="true">*</span></label>
+              <input type="tel" id="phone" name="phone" placeholder="+7 (___) ___-__-__" autocomplete="tel" inputmode="tel" required />
+              <span class="field__error" data-error-for="phone"></span>
+            </div>
+
+            <div class="field">
+              <label for="email">E-mail</label>
+              <input type="email" id="email" name="email" placeholder="name@company.ru" autocomplete="email" />
+              <span class="field__error" data-error-for="email"></span>
+            </div>
+
+            <div class="field">
+              <label for="service">Что нужно спроектировать</label>
+              <select id="service" name="service">
+                <option>Комплект документации</option>
+                <option>КМ — металлоконструкции</option>
+                <option>КМД — деталировка</option>
+                <option>КЖ — железобетон</option>
+                <option>АР — архитектура</option>
+                <option>ПЗУ — планировка участка</option>
+                <option>ПОС — организация строительства</option>
+                <option>РНС — разрешение на строительство</option>
+                <option>АН — авторский надзор</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <span class="field__label">Чертежи и исходные данные</span>
+              <label class="upload" for="files">
+                <input class="upload__input" type="file" id="files" name="files" multiple
+                  accept=".pdf,.dwg,.dxf,.zip,.rar,.jpg,.jpeg,.png,.doc,.docx,.xls,.xlsx" />
+                <span class="upload__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5"/><path d="M4 16v2.5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V16"/></svg>
+                </span>
+                <span class="upload__text">
+                  <strong>Прикрепить файлы</strong>
+                  <small>PDF, DWG, ZIP — до 20 МБ на файл</small>
+                </span>
+              </label>
+              <ul class="upload__list" id="upload-list"></ul>
+            </div>
+
+            <div class="field">
+              <label for="comment">Задача</label>
+              <textarea id="comment" name="comment" rows="3" placeholder="Кратко: тип объекта, площадь, что уже есть"></textarea>
+            </div>
+
+            <label class="checkbox">
+              <input type="checkbox" id="consent" name="consent" required />
+              <span class="checkbox__box" aria-hidden="true"></span>
+              <span class="checkbox__text">Согласен с <a href="#" data-open-privacy>политикой конфиденциальности</a> и обработкой персональных данных</span>
+            </label>
+            <span class="field__error" data-error-for="consent"></span>
+
+            <button class="btn btn--primary btn--block btn--lg" type="submit">Отправить заявку</button>
+            <p class="form__note">Ответим в течение рабочего дня.</p>
+          </form>
+
+          <div class="form-success" id="form-success" hidden>
+            <span class="form-success__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            </span>
+            <h3>Заявка отправлена</h3>
+            <p>Спасибо! Свяжемся с вами в течение рабочего дня. Если вопрос срочный — позвоните: <a href="tel:+74242608545">+7 (4242) 60-85-45</a>.</p>
+            <button class="btn btn--primary" type="button" id="form-reset">Отправить ещё одну</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTS -->
+    <section class="section" id="contacts">
+      <div class="container contacts">
+        <div class="contacts__info">
+          <p class="eyebrow">Контакты</p>
+          <h2 class="section__title">Позвоните или напишите</h2>
+
+          <ul class="contacts__list">
+            <li>
+              <span class="contacts__label">Телефоны</span>
+              <span class="contacts__value"><a href="tel:+74242608545">+7 (4242) 60-85-45</a><br /><a href="tel:+79147631172">+7 914 763 11 72</a><br /><a href="tel:+79140944590">+7 914 094 45 90</a></span>
+            </li>
+            <li>
+              <span class="contacts__label">Офис</span>
+              <span class="contacts__value">Южно-Сахалинск,<br />пр. Мира, 119А</span>
+            </li>
+            <li>
+              <span class="contacts__label">E-mail</span>
+              <span class="contacts__value"><a href="mailto:office@stalpro.pro">office@stalpro.pro</a><br /><a href="mailto:kmproject65@mail.ru">kmproject65@mail.ru</a></span>
+            </li>
+            <li>
+              <span class="contacts__label">Часы работы</span>
+              <span class="contacts__value">Пн–Пт: 8:00–17:00<br />перерыв 12:00–13:00<br />Сб, Вс — выходной</span>
+            </li>
+          </ul>
+
+          <div class="contacts__actions">
+            <a class="btn btn--primary" href="#request">Оставить заявку</a>
+            <a class="btn btn--ghost" href="https://wa.me/79147631172" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Zm4.5-5.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.1-.2 0-.4.1-.5l.5-.6c.1-.2.1-.3 0-.5l-.7-1.7c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.4-.2.3-.8.9-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 3.9 3.4 2.3.9 2.5.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.1-.1-.3-.2Z"/></svg>
+              WhatsApp
+            </a>
+            <a class="btn btn--ghost" href="https://go.2gis.com/c3xEZ" target="_blank" rel="noopener">2ГИС</a>
+          </div>
+        </div>
+
+        <div class="contacts__map">
+          <img class="map__img" src="assets/map.jpg" alt="Карта: Южно-Сахалинск, проспект Мира, 119А" width="1200" height="700" loading="lazy" />
+          <span class="map__pin" aria-hidden="true"></span>
+          <span class="map__credit">© OpenStreetMap</span>
+          <div class="map__caption">
+            <span>пр. Мира, 119А</span>
+            <a href="https://go.2gis.com/c3xEZ" target="_blank" rel="noopener">Открыть в 2ГИС</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <span class="footer__logo">
+          <img src="assets/logo.png" alt="СтальПРО" width="140" height="50" />
+        </span>
+        <p>Проектирование металлических и железобетонных конструкций, архитектурные решения и сопровождение строительства.</p>
+      </div>
+
+      <nav class="footer__nav" aria-label="Навигация в подвале">
+        <a href="#services">Разделы</a>
+        <a href="#approach">Подход</a>
+        <a href="#works">Проекты</a>
+        <a href="#faq">Вопросы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="footer__legal">
+        <a href="#" data-open-privacy>Политика конфиденциальности</a>
+        <p>© <span id="year">2026</span> СтальПРО.<br />Все права защищены.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PRIVACY DIALOG -->
+  <dialog class="dialog" id="privacy-dialog" aria-labelledby="privacy-title">
+    <div class="dialog__head">
+      <h2 id="privacy-title">Политика конфиденциальности</h2>
+      <button class="dialog__close" type="button" id="privacy-close" aria-label="Закрыть">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="dialog__body">
+      <p>Это демонстрационный текст. Перед публикацией замените его на юридически корректную политику обработки персональных данных.</p>
+      <p>Сайт собирает имя, телефон и e-mail только для связи по заявке. Данные не передаются третьим лицам, кроме случаев, предусмотренных законодательством РФ.</p>
+      <p>Отозвать согласие на обработку данных можно письмом на <a href="mailto:office@stalpro.pro">office@stalpro.pro</a>.</p>
+    </div>
+  </dialog>
+
+  <!-- QUIZ -->
+  <dialog class="quiz" id="quiz" aria-labelledby="quiz-title">
+    <div class="quiz__head">
+      <div>
+        <p class="quiz__eyebrow">Расчёт стоимости</p>
+        <h2 class="quiz__title" id="quiz-title">Три вопроса — и назовём вилку</h2>
+      </div>
+      <button class="quiz__close" type="button" id="quiz-close" aria-label="Закрыть">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+
+    <div class="quiz__bar" aria-hidden="true"><i id="quiz-progress"></i></div>
+    <p class="quiz__counter" id="quiz-counter">Шаг 1 из 3</p>
+
+    <form class="quiz__body" id="quiz-form" novalidate>
+      <fieldset class="quiz__step" data-step="1">
+        <legend>Что нужно спроектировать?</legend>
+        <div class="quiz__options">
+          <label class="quiz-option">
+            <input type="radio" name="need" value="КМ" />
+            <span class="quiz-option__body"><strong>КМ</strong><small>каркас, фермы, связи</small></span>
+          </label>
+          <label class="quiz-option">
+            <input type="radio" name="need" value="КМД" />
+            <span class="quiz-option__body"><strong>КМД</strong><small>деталировка для завода</small></span>
+          </label>
+          <label class="quiz-option">
+            <input type="radio" name="need" value="КЖ" />
+            <span class="quiz-option__body"><strong>КЖ</strong><small>фундаменты, перекрытия</small></span>
+          </label>
+          <label class="quiz-option">
+            <input type="radio" name="need" value="Комплект" />
+            <span class="quiz-option__body"><strong>Комплект</strong><small>несколько разделов</small></span>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset class="quiz__step" data-step="2" hidden>
+        <legend>Что за объект?</legend>
+        <div class="quiz__options quiz__options--compact">
+          <label class="quiz-option">
+            <input type="radio" name="object" value="Промышленный" />
+            <span class="quiz-option__body"><strong>Промышленный</strong></span>
+          </label>
+          <label class="quiz-option">
+            <input type="radio" name="object" value="Склад / ангар" />
+            <span class="quiz-option__body"><strong>Склад / ангар</strong></span>
+          </label>
+          <label class="quiz-option">
+            <input type="radio" name="object" value="Торговый / офисный" />
+            <span class="quiz-option__body"><strong>Торговый / офис</strong></span>
+          </label>
+          <label class="quiz-option">
+            <input type="radio" name="object" value="Другой" />
+            <span class="quiz-option__body"><strong>Другой</strong></span>
+          </label>
+        </div>
+        <label class="quiz__field">
+          <span>Площадь, м²</span>
+          <input type="text" id="quiz-area" inputmode="numeric" placeholder="Например, 4 500" />
+        </label>
+      </fieldset>
+
+      <fieldset class="quiz__step" data-step="3" hidden>
+        <legend>Куда прислать расчёт?</legend>
+        <div class="quiz__fields">
+          <label class="quiz__field">
+            <span>Имя <em aria-hidden="true">*</em></span>
+            <input type="text" id="quiz-name" autocomplete="name" placeholder="Как к вам обращаться" />
+            <small class="quiz__error" data-quiz-error="name"></small>
+          </label>
+          <label class="quiz__field">
+            <span>Телефон <em aria-hidden="true">*</em></span>
+            <input type="tel" id="quiz-phone" autocomplete="tel" inputmode="tel" placeholder="+7 (___) ___-__-__" />
+            <small class="quiz__error" data-quiz-error="phone"></small>
+          </label>
+        </div>
+        <label class="checkbox quiz__consent">
+          <input type="checkbox" id="quiz-consent" />
+          <span class="checkbox__box" aria-hidden="true"></span>
+          <span class="checkbox__text">Согласен с <a href="#" data-open-privacy>политикой конфиденциальности</a></span>
+        </label>
+        <small class="quiz__error" data-quiz-error="consent"></small>
+      </fieldset>
+
+      <div class="quiz__success" id="quiz-success" hidden>
+        <span class="form-success__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        </span>
+        <h3>Заявка принята</h3>
+        <p>Соберём вводные и вернёмся с вилкой стоимости в течение рабочего дня. Срочно — <a href="tel:+74242608545">+7 (4242) 60-85-45</a>.</p>
+      </div>
+    </form>
+
+    <div class="quiz__foot" id="quiz-foot">
+      <button class="btn btn--ghost" type="button" id="quiz-back">Назад</button>
+      <button class="btn btn--primary" type="button" id="quiz-next">Далее</button>
+    </div>
+  </dialog>
+
+  <!-- LIGHTBOX -->
+  <dialog class="lightbox" id="lightbox" aria-label="Просмотр изображения">
+    <button class="lightbox__close" type="button" id="lightbox-close" aria-label="Закрыть">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <span class="lightbox__counter" id="lightbox-counter"></span>
+    <button class="lightbox__nav lightbox__nav--prev" type="button" id="lightbox-prev" aria-label="Предыдущий лист">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg>
+    </button>
+    <button class="lightbox__nav lightbox__nav--next" type="button" id="lightbox-next" aria-label="Следующий лист">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>
+    </button>
+    <figure class="lightbox__figure">
+      <img id="lightbox-image" alt="" />
+      <figcaption class="lightbox__caption" id="lightbox-caption"></figcaption>
+    </figure>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
