@@ -50,7 +50,7 @@
           <li><a href="#approach">Подход</a></li>
           <li><a href="#process">Этапы</a></li>
           <li><a href="#works">Проекты</a></li>
-          <li><a href="#science">Наука</a></li>
+          <li><a href="#calculator">Калькулятор</a></li>
           <li><a href="#contacts">Контакты</a></li>
         </ul>
         <div class="nav__mobile-cta">
@@ -297,13 +297,6 @@
             <li class="advantage">
               <span class="advantage__num">03</span>
               <div>
-                <h3>Научная база</h3>
-                <p>Публикуем исследования работы соединений в рецензируемых изданиях — и применяем результаты в проектах.</p>
-              </div>
-            </li>
-            <li class="advantage">
-              <span class="advantage__num">04</span>
-              <div>
                 <h3>Комплектность и сроки</h3>
                 <p>Выдаём документацию разделами по графику. Комплект готов к экспертизе, передаче заводу и монтажу.</p>
               </div>
@@ -526,37 +519,54 @@
       </div>
     </section>
 
-    <!-- SCIENCE -->
-    <section class="section section--soft" id="science">
-      <div class="container science">
-        <div class="science__content">
-          <p class="eyebrow">Наука и практика</p>
-          <h2 class="section__title">Расчёт, проверенный исследованием</h2>
-          <p class="section__lead">Соединения и узлы — место, где чаще всего «закладывают запас на глаз». Мы исследуем их работу и публикуем результаты: не как рекламу, а как проверяемые данные.</p>
-
-          <ul class="science__points">
-            <li>Работа болтовых и сварных соединений под нагрузкой</li>
-            <li>Моделирование узлов и сравнение с расчётом</li>
-            <li>Публикации в рецензируемых изданиях, DOI</li>
-          </ul>
-
-          <div class="science__actions">
-            <a class="btn btn--primary" href="https://doi.org/10.4123/CUBS.107.3" target="_blank" rel="noopener">Публикация CUBS 2026</a>
-            <a class="btn btn--ghost" href="#request">Обсудить расчёт</a>
+    <!-- CALCULATOR -->
+    <section class="section section--soft" id="calculator">
+      <div class="container">
+        <div class="section__head section__head--dark">
+          <div>
+            <p class="eyebrow">Калькулятор</p>
+            <h2 class="section__title">Вес металла за пару секунд</h2>
           </div>
+          <p class="section__lead">Выберите профиль, укажите размеры, длину и количество — покажем массу. Если нужен расчёт по спецификации или ведомости, пришлите файл: посчитаем точно.</p>
         </div>
 
-        <div class="science__card">
-          <div class="science__card-top">
-            <span class="science__badge">DOI</span>
-            <span class="science__card-label">Рецензируемое издание</span>
-          </div>
-          <p class="science__quote">«Расчёт узла — это не подбор картинки из каталога, а проверка того, как конструкция поведёт себя под нагрузкой».</p>
-          <dl class="science__meta">
-            <div><dt>Тема</dt><dd>Соединения и узлы</dd></div>
-            <div><dt>Метод</dt><dd>Расчёт + моделирование</dd></div>
-            <div><dt>Результат</dt><dd>Методика в проектах</dd></div>
-          </dl>
+        <div class="calc">
+          <form class="calc__form" id="calc-form" novalidate>
+            <div class="calc__label">
+              <span>Профиль</span>
+              <select class="calc__select" id="calc-profile">
+                <option value="sheet">Лист, полоса</option>
+                <option value="round">Круг, арматура</option>
+                <option value="pipe">Труба круглая</option>
+                <option value="box" selected>Труба профильная</option>
+                <option value="angle">Уголок</option>
+                <option value="ibeam">Двутавр (по размерам)</option>
+                <option value="channel">Швеллер (по размерам)</option>
+              </select>
+            </div>
+
+            <div class="calc__fields" id="calc-fields"></div>
+
+            <div class="calc__row">
+              <label class="calc__label"><span>Длина, м</span><input id="calc-length" type="number" min="0.1" step="0.1" value="6" inputmode="decimal" /></label>
+              <label class="calc__label"><span>Количество, шт</span><input id="calc-qty" type="number" min="1" step="1" value="1" inputmode="numeric" /></label>
+            </div>
+          </form>
+
+          <aside class="calc__result" aria-live="polite">
+            <p class="calc__result-label">Общая масса</p>
+            <p class="calc__result-value"><span id="calc-total">0</span> <em>кг</em></p>
+            <p class="calc__result-sub" id="calc-sub">—</p>
+
+            <ul class="calc__list">
+              <li><span>Масса одной штуки</span><b id="calc-one">0 кг</b></li>
+              <li><span>Погонная масса</span><b id="calc-per-meter">0 кг/м</b></li>
+              <li><span>Общая длина</span><b id="calc-total-len">0 м</b></li>
+            </ul>
+
+            <a class="btn btn--primary calc__cta" href="#request">Прислать спецификацию</a>
+            <p class="calc__note">Расчёт справочный: по геометрии сечения, без радиусов скруглений, допусков и марки стали. Для точной массы пришлите чертёж или ведомость.</p>
+          </aside>
         </div>
       </div>
     </section>
