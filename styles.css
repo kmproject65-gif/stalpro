@@ -258,6 +258,7 @@ button { font-family: inherit; }
   font-weight: 800;
   letter-spacing: -0.01em;
   white-space: nowrap;
+  color: var(--ink);
 }
 .header__phone:hover .header__phone-number { color: var(--brand-600); }
 .header__cta { padding: 13px 24px; font-size: 15px; }
@@ -2349,4 +2350,85 @@ body {
 @media (max-width: 560px) {
   .calc__fields, .calc__row { grid-template-columns: 1fr; }
   .calc__form, .calc__result { padding: 20px; }
+}
+
+/* ---------- Нормативные документы ---------- */
+.docs__bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0 30px;
+}
+.docs__search {
+  flex: 1 1 340px;
+  height: 54px;
+  padding: 0 18px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+}
+.docs__search::placeholder { color: #7f8d9c; }
+.docs__search:focus {
+  outline: none;
+  border-color: var(--brand);
+  background: rgba(255, 255, 255, 0.09);
+}
+.docs__total { font-size: 13px; color: #9fadb9; }
+
+.docs__group { margin: 0 0 34px; }
+.docs__title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 10px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #8fa0b2;
+}
+.docs__count {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(11, 165, 224, 0.16);
+  color: #7fd4f2;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+}
+.docs__list { display: grid; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+.doc {
+  display: grid;
+  grid-template-columns: 235px minmax(0, 1fr) auto;
+  gap: 22px;
+  align-items: center;
+  padding: 15px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  color: #dbe4ee;
+  text-decoration: none;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+.doc:hover { background: rgba(255, 255, 255, 0.055); color: #fff; }
+.doc__code { font-weight: 800; font-size: 14.5px; }
+.doc__name { font-size: 14.5px; line-height: 1.42; color: #b7c3d0; }
+.doc:hover .doc__name { color: #e9eff5; }
+.doc__go { font-size: 12.5px; font-weight: 800; color: #7fd4f2; white-space: nowrap; }
+.doc__go::after { content: " ↗"; }
+.docs__note {
+  margin: 26px 0 0;
+  max-width: 780px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #7f8d9c;
+}
+
+@media (max-width: 760px) {
+  .doc { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 14px; padding: 14px 10px; }
+  .doc__name { grid-column: 1 / -1; font-size: 14px; }
+  .docs__search { height: 50px; font-size: 14px; }
 }
