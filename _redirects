@@ -1,0 +1,6 @@
+# Редиректы для Netlify / Cloudflare Pages
+http://stalpro.ru/*        https://stalpro.ru/:splat  301!
+https://www.stalpro.ru/*   https://stalpro.ru/:splat  301!
+http://www.stalpro.ru/*    https://stalpro.ru/:splat  301!
+https://stal.pro/*         https://stalpro.ru/:splat  301!
+https://www.stal.pro/*     https://stalpro.ru/:splat  301!
