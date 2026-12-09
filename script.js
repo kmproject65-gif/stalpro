@@ -579,17 +579,21 @@
     const form = document.getElementById("calc-form");
     if (!form) return;
 
+    const ASSORT = window.STALPRO_ASSORTMENT || {};
+
     const PROFILES = {
       sheet: { fields: [{ id: "s", label: "Толщина, мм", value: 10 }, { id: "b", label: "Ширина, мм", value: 1000 }], area: (v) => v.s * v.b },
       round: { fields: [{ id: "d", label: "Диаметр, мм", value: 12 }], area: (v) => Math.PI * v.d * v.d / 4 },
       pipe: { fields: [{ id: "D", label: "Наружный диаметр, мм", value: 57 }, { id: "s", label: "Стенка, мм", value: 3 }], area: (v) => Math.PI * (v.D - v.s) * v.s },
       box: { fields: [{ id: "a", label: "Сторона A, мм", value: 40 }, { id: "b", label: "Сторона B, мм", value: 40 }, { id: "s", label: "Стенка, мм", value: 2 }], area: (v) => 2 * v.s * (v.a + v.b - 2 * v.s) },
-      angle: { fields: [{ id: "a", label: "Полка, мм", value: 50 }, { id: "s", label: "Толщина, мм", value: 5 }], area: (v) => (2 * v.a - v.s) * v.s },
-      ibeam: { fields: [{ id: "h", label: "Высота, мм", value: 200 }, { id: "b", label: "Ширина полки, мм", value: 100 }, { id: "s", label: "Стенка, мм", value: 5.5 }, { id: "t", label: "Толщина полки, мм", value: 8 }], area: (v) => 2 * v.b * v.t + (v.h - 2 * v.t) * v.s },
-      channel: { fields: [{ id: "h", label: "Высота, мм", value: 200 }, { id: "b", label: "Ширина полки, мм", value: 76 }, { id: "s", label: "Стенка, мм", value: 5.5 }, { id: "t", label: "Толщина полки, мм", value: 9 }], area: (v) => 2 * v.b * v.t + (v.h - 2 * v.t) * v.s }
+      angleCustom: { fields: [{ id: "a", label: "Полка, мм", value: 50 }, { id: "s", label: "Толщина, мм", value: 5 }], area: (v) => (2 * v.a - v.s) * v.s },
+      ibeamCustom: { fields: [{ id: "h", label: "Высота, мм", value: 200 }, { id: "b", label: "Ширина полки, мм", value: 100 }, { id: "s", label: "Стенка, мм", value: 5.6 }, { id: "t", label: "Толщина полки, мм", value: 8.5 }], area: (v) => 2 * v.b * v.t + (v.h - 2 * v.t) * v.s },
+      channelCustom: { fields: [{ id: "h", label: "Высота, мм", value: 200 }, { id: "b", label: "Ширина полки, мм", value: 76 }, { id: "s", label: "Стенка, мм", value: 5.2 }, { id: "t", label: "Толщина полки, мм", value: 9 }], area: (v) => 2 * v.b * v.t + (v.h - 2 * v.t) * v.s }
     };
 
     const select = document.getElementById("calc-profile");
+    const sizeWrap = document.getElementById("calc-size-wrap");
+    const sizeSelect = document.getElementById("calc-size");
     const fields = document.getElementById("calc-fields");
     const lengthInput = document.getElementById("calc-length");
     const qtyInput = document.getElementById("calc-qty");
@@ -600,25 +604,44 @@
     const outLen = document.getElementById("calc-total-len");
 
     const fmt = (n, digits) => n.toLocaleString("ru-RU", { minimumFractionDigits: digits, maximumFractionDigits: digits });
+    const isAssort = (value) => value.indexOf("as:") === 0;
 
     function renderFields() {
-      const profile = PROFILES[select.value];
-      fields.innerHTML = "";
-      profile.fields.forEach((f) => {
-        const label = document.createElement("label");
-        label.className = "calc__label";
-        const caption = document.createElement("span");
-        caption.textContent = f.label;
-        const input = document.createElement("input");
-        input.type = "number";
-        input.min = "0";
-        input.step = "0.1";
-        input.value = f.value;
-        input.dataset.field = f.id;
-        input.setAttribute("inputmode", "decimal");
-        label.append(caption, input);
-        fields.append(label);
-      });
+      const value = select.value;
+
+      if (isAssort(value)) {
+        const group = ASSORT[value.slice(3)];
+        sizeWrap.hidden = false;
+        fields.hidden = true;
+        fields.innerHTML = "";
+        if (group) {
+          sizeSelect.innerHTML = group.items
+            .map((item) => '<option value="' + item.n + '">' + item.n + " — " + fmt(item.m, item.m < 10 ? 2 : 1) + " кг/м</option>")
+            .join("");
+        }
+      } else {
+        const profile = PROFILES[value];
+        sizeWrap.hidden = true;
+        fields.hidden = false;
+        fields.innerHTML = "";
+        if (profile) {
+          profile.fields.forEach((f) => {
+            const label = document.createElement("label");
+            label.className = "calc__label";
+            const caption = document.createElement("span");
+            caption.textContent = f.label;
+            const input = document.createElement("input");
+            input.type = "number";
+            input.min = "0";
+            input.step = "0.1";
+            input.value = f.value;
+            input.dataset.field = f.id;
+            input.setAttribute("inputmode", "decimal");
+            label.append(caption, input);
+            fields.append(label);
+          });
+        }
+      }
       calc();
     }
 
@@ -632,10 +655,23 @@
     }
 
     function calc() {
-      const profile = PROFILES[select.value];
-      const values = readValues();
-      const area = profile.area(values);
-      const perMeter = area * 0.00785;
+      const value = select.value;
+      let perMeter = 0;
+      let profileName = "";
+
+      if (isAssort(value)) {
+        const group = ASSORT[value.slice(3)];
+        if (!group) return;
+        const item = group.items.find((i) => i.n === sizeSelect.value) || group.items[0];
+        if (!item) return;
+        perMeter = item.m;
+        profileName = item.n;
+      } else {
+        const profile = PROFILES[value];
+        if (!profile) return;
+        perMeter = profile.area(readValues()) * 0.00785;
+      }
+
       const length = Math.max(0, parseFloat(lengthInput.value) || 0);
       const qty = Math.max(0, Math.round(parseFloat(qtyInput.value) || 0));
       const one = perMeter * length;
@@ -648,11 +684,12 @@
 
       const tons = total / 1000;
       outSub.textContent = total > 0
-        ? "≈ " + fmt(tons, tons >= 10 ? 1 : 2) + " т · " + qty + " шт по " + fmt(length, 1) + " м"
+        ? "≈ " + fmt(tons, tons >= 10 ? 1 : 2) + " т · " + qty + " шт по " + fmt(length, 1) + " м" + (profileName ? " · " + profileName : "")
         : "Укажите размеры";
     }
 
     select.addEventListener("change", renderFields);
+    sizeSelect.addEventListener("change", calc);
     [lengthInput, qtyInput].forEach((el) => el.addEventListener("input", calc));
     fields.addEventListener("input", calc);
     renderFields();
