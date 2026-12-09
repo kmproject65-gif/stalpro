@@ -1,0 +1,715 @@
+/* ==========================================================================
+   СтальПРО — интерактивность
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- Header: тень при скролле ---------- */
+  const header = document.getElementById("header");
+  const onScroll = () => {
+    if (header) header.classList.toggle("is-scrolled", window.scrollY > 8);
+  };
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  /* ---------- Мобильное меню ---------- */
+  const burger = document.getElementById("burger");
+  const nav = document.getElementById("nav");
+
+  const setMenu = (open) => {
+    if (!burger || !nav) return;
+    burger.classList.toggle("is-open", open);
+    nav.classList.toggle("is-open", open);
+    burger.setAttribute("aria-expanded", String(open));
+    burger.setAttribute("aria-label", open ? "Закрыть меню" : "Открыть меню");
+    document.body.classList.toggle("is-locked", open);
+  };
+
+  if (burger && nav) {
+    burger.addEventListener("click", () => setMenu(!nav.classList.contains("is-open")));
+    nav.addEventListener("click", (e) => {
+      if (e.target.closest("a")) setMenu(false);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && nav.classList.contains("is-open")) {
+        setMenu(false);
+        burger.focus();
+      }
+    });
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 860 && nav.classList.contains("is-open")) setMenu(false);
+    });
+  }
+
+  /* ---------- Активный пункт меню ---------- */
+  const navLinks = Array.from(document.querySelectorAll(".nav__list a"));
+  const sections = navLinks
+    .map((link) => document.querySelector(link.getAttribute("href")))
+    .filter(Boolean);
+
+  if ("IntersectionObserver" in window && sections.length) {
+    const navObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          navLinks.forEach((link) => {
+            link.classList.toggle("is-active", link.getAttribute("href") === "#" + entry.target.id);
+          });
+        });
+      },
+      { rootMargin: "-45% 0px -50% 0px", threshold: 0 }
+    );
+    sections.forEach((section) => navObserver.observe(section));
+  }
+
+  /* ---------- Появление блоков ---------- */
+  const revealTargets = [
+    ".hero__content > *",
+    ".hero__visual",
+    ".section__head > *",
+    ".card",
+    ".advantage",
+    ".step",
+    ".gallery__item",
+    ".covers",
+    ".approach__media",
+    ".science__card",
+    ".science__content > *",
+    ".faq__aside",
+    ".faq__item",
+    ".contacts__info",
+    ".contacts__map",
+    ".request__content > *",
+    ".request__form-wrap",
+  ];
+
+  const revealElements = revealTargets.flatMap((selector) =>
+    Array.from(document.querySelectorAll(selector))
+  );
+
+  if (!prefersReducedMotion && "IntersectionObserver" in window) {
+    const stagger = new Map();
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          const parent = el.parentElement;
+          const index = stagger.get(parent) || 0;
+          stagger.set(parent, index + 1);
+          el.style.transitionDelay = Math.min(index * 60, 300) + "ms";
+          el.classList.add("is-visible");
+          revealObserver.unobserve(el);
+        });
+      },
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
+    );
+
+    revealElements.forEach((el) => {
+      el.classList.add("reveal");
+      revealObserver.observe(el);
+    });
+
+    window.setTimeout(() => {
+      revealElements.forEach((el) => el.classList.add("is-visible"));
+    }, 4000);
+  }
+
+  /* ---------- Маска телефона ---------- */
+  const phoneInput = document.getElementById("phone");
+
+  const formatPhone = (value) => {
+    let digits = value.replace(/\D/g, "");
+    if (!digits) return "";
+    if (digits[0] === "8") digits = "7" + digits.slice(1);
+    if (digits[0] !== "7") digits = "7" + digits;
+    digits = digits.slice(0, 11);
+
+    const rest = digits.slice(1);
+    let out = "+7";
+    if (rest.length) out += " (" + rest.slice(0, 3);
+    if (rest.length >= 3) out += ")";
+    if (rest.length > 3) out += " " + rest.slice(3, 6);
+    if (rest.length > 6) out += "-" + rest.slice(6, 8);
+    if (rest.length > 8) out += "-" + rest.slice(8, 10);
+    return out;
+  };
+
+  if (phoneInput) {
+    phoneInput.addEventListener("input", () => {
+      const digits = phoneInput.value.replace(/\D/g, "");
+      phoneInput.value = digits ? formatPhone(phoneInput.value) : "";
+    });
+    phoneInput.addEventListener("focus", () => {
+      if (!phoneInput.value.trim()) phoneInput.value = "+7 (";
+    });
+    phoneInput.addEventListener("blur", () => {
+      if (phoneInput.value.replace(/\D/g, "").length <= 1) phoneInput.value = "";
+    });
+  }
+
+  /* ---------- Валидация и отправка формы ---------- */
+  const form = document.getElementById("lead-form");
+  const success = document.getElementById("form-success");
+  const resetBtn = document.getElementById("form-reset");
+
+  if (form && success) {
+    const fields = {
+      name: form.querySelector("#name"),
+      phone: form.querySelector("#phone"),
+      email: form.querySelector("#email"),
+      consent: form.querySelector("#consent"),
+    };
+
+    const showError = (key, message) => {
+      const errorEl = form.querySelector('[data-error-for="' + key + '"]');
+      const wrap = fields[key] && fields[key].closest(".field, .checkbox");
+      if (errorEl) {
+        errorEl.textContent = message;
+        errorEl.classList.add("is-visible");
+      }
+      if (wrap) wrap.classList.add("is-invalid");
+    };
+
+    const clearError = (key) => {
+      const errorEl = form.querySelector('[data-error-for="' + key + '"]');
+      const wrap = fields[key] && fields[key].closest(".field, .checkbox");
+      if (errorEl) {
+        errorEl.textContent = "";
+        errorEl.classList.remove("is-visible");
+      }
+      if (wrap) wrap.classList.remove("is-invalid");
+    };
+
+    const validators = {
+      name: () => {
+        const value = fields.name.value.trim();
+        if (value.length < 2) return "Укажите имя — минимум 2 символа";
+        if (!/^[а-яёa-z\s'-]+$/i.test(value)) return "Имя может содержать только буквы";
+        return null;
+      },
+      phone: () => {
+        const digits = fields.phone.value.replace(/\D/g, "");
+        if (digits.length < 11) return "Введите номер полностью: +7 (___) ___-__-__";
+        return null;
+      },
+      email: () => {
+        const value = fields.email.value.trim();
+        if (!value) return null;
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)) return "Проверьте адрес e-mail";
+        return null;
+      },
+      consent: () => (fields.consent.checked ? null : "Без согласия мы не можем обработать заявку"),
+    };
+
+    Object.keys(fields).forEach((key) => {
+      const el = fields[key];
+      if (!el) return;
+      const eventName = el.type === "checkbox" ? "change" : "blur";
+      el.addEventListener(eventName, () => {
+        const error = validators[key]();
+        if (error) showError(key, error);
+        else clearError(key);
+      });
+      if (el.type !== "checkbox") {
+        el.addEventListener("input", () => {
+          if (el.closest(".is-invalid")) clearError(key);
+        });
+      }
+    });
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      let firstInvalid = null;
+
+      Object.keys(validators).forEach((key) => {
+        const error = validators[key]();
+        if (error) {
+          showError(key, error);
+          if (!firstInvalid) firstInvalid = fields[key];
+        } else {
+          clearError(key);
+        }
+      });
+
+      if (firstInvalid) {
+        firstInvalid.focus({ preventScroll: true });
+        firstInvalid.scrollIntoView({
+          behavior: prefersReducedMotion ? "auto" : "smooth",
+          block: "center",
+        });
+        return;
+      }
+
+      const submitBtn = form.querySelector('button[type="submit"]');
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Отправляем…";
+      }
+
+      const payload = {
+        name: fields.name.value.trim(),
+        phone: fields.phone.value.trim(),
+        email: fields.email.value.trim(),
+        service: form.querySelector("#service") ? form.querySelector("#service").value : "",
+        comment: form.querySelector("#comment").value.trim(),
+        files: Array.from(attachments.files).map((file) => file.name),
+        createdAt: new Date().toISOString(),
+      };
+
+      // Демо-режим: здесь подключается реальный обработчик (backend, CRM, e-mail).
+      console.info("[lead-form] Заявка (демо):", payload);
+
+      window.setTimeout(() => {
+        form.hidden = true;
+        success.hidden = false;
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Отправить заявку";
+        }
+        success.scrollIntoView({
+          behavior: prefersReducedMotion ? "auto" : "smooth",
+          block: "center",
+        });
+      }, 500);
+    });
+
+    if (resetBtn) {
+      resetBtn.addEventListener("click", () => {
+        form.reset();
+        form.hidden = false;
+        success.hidden = true;
+        Object.keys(fields).forEach(clearError);
+        fields.name.focus({ preventScroll: true });
+      });
+    }
+  }
+
+  /* ---------- Прикрепление файлов ---------- */
+  const fileInput = document.getElementById("files");
+  const fileListEl = document.getElementById("upload-list");
+  let attachments = new DataTransfer();
+
+  const formatSize = (bytes) => {
+    if (bytes < 1024) return bytes + " Б";
+    if (bytes < 1024 * 1024) return Math.round(bytes / 1024) + " КБ";
+    return (bytes / (1024 * 1024)).toFixed(1).replace(".", ",") + " МБ";
+  };
+
+  const renderFiles = () => {
+    if (!fileListEl) return;
+    fileListEl.innerHTML = "";
+    Array.from(attachments.files).forEach((file, index) => {
+      const li = document.createElement("li");
+      const name = document.createElement("span");
+      name.textContent = file.name + " · " + formatSize(file.size);
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "upload__remove";
+      remove.setAttribute("aria-label", "Удалить файл " + file.name);
+      remove.textContent = "×";
+      remove.addEventListener("click", () => {
+        const next = new DataTransfer();
+        Array.from(attachments.files).forEach((f, i) => {
+          if (i !== index) next.items.add(f);
+        });
+        attachments = next;
+        if (fileInput) fileInput.files = attachments.files;
+        renderFiles();
+      });
+      li.append(name, remove);
+      fileListEl.append(li);
+    });
+  };
+
+  if (fileInput && fileListEl) {
+    const dropZone = fileInput.closest(".upload");
+
+    const addFiles = (fileList) => {
+      const next = new DataTransfer();
+      const combined = Array.from(attachments.files).concat(Array.from(fileList));
+      combined.slice(0, 10).forEach((file) => next.items.add(file));
+      attachments = next;
+      fileInput.files = attachments.files;
+      renderFiles();
+    };
+
+    fileInput.addEventListener("change", () => {
+      if (fileInput.files && fileInput.files.length) addFiles(fileInput.files);
+    });
+
+    if (dropZone) {
+      ["dragenter", "dragover"].forEach((eventName) => {
+        dropZone.addEventListener(eventName, (e) => {
+          e.preventDefault();
+          dropZone.classList.add("is-dragover");
+        });
+      });
+      ["dragleave", "drop"].forEach((eventName) => {
+        dropZone.addEventListener(eventName, (e) => {
+          e.preventDefault();
+          dropZone.classList.remove("is-dragover");
+        });
+      });
+      dropZone.addEventListener("drop", (e) => {
+        if (e.dataTransfer && e.dataTransfer.files) addFiles(e.dataTransfer.files);
+      });
+    }
+
+    const leadForm = document.getElementById("lead-form");
+    if (leadForm) {
+      leadForm.addEventListener("reset", () => {
+        attachments = new DataTransfer();
+        renderFiles();
+      });
+    }
+  }
+
+  /* ---------- Квиз: расчёт стоимости ---------- */
+  const quiz = document.getElementById("quiz");
+
+  if (quiz && typeof quiz.showModal === "function") {
+    const quizForm = document.getElementById("quiz-form");
+    const steps = Array.from(quiz.querySelectorAll(".quiz__step"));
+    const progress = document.getElementById("quiz-progress");
+    const counter = document.getElementById("quiz-counter");
+    const foot = document.getElementById("quiz-foot");
+    const backBtn = document.getElementById("quiz-back");
+    const nextBtn = document.getElementById("quiz-next");
+    const quizSuccess = document.getElementById("quiz-success");
+    const quizClose = document.getElementById("quiz-close");
+
+    const quizError = document.createElement("p");
+    quizError.className = "quiz__error";
+    quizError.setAttribute("role", "alert");
+    quizForm.append(quizError);
+
+    let step = 0;
+
+    const setError = (message) => {
+      quizError.textContent = message || "";
+      quizError.classList.toggle("is-visible", Boolean(message));
+    };
+
+    const showStep = (index) => {
+      step = index;
+      steps.forEach((el, i) => {
+        el.hidden = i !== index;
+      });
+      if (progress) progress.style.width = ((index + 1) / steps.length) * 100 + "%";
+      if (counter) counter.textContent = "Шаг " + (index + 1) + " из " + steps.length;
+      if (backBtn) backBtn.hidden = index === 0;
+      if (nextBtn) nextBtn.textContent = index === steps.length - 1 ? "Получить расчёт" : "Далее";
+      setError("");
+    };
+
+    const validateStep = () => {
+      if (step === 0) {
+        if (!quizForm.querySelector('input[name="need"]:checked')) {
+          setError("Выберите, что нужно спроектировать");
+          return false;
+        }
+        return true;
+      }
+      if (step === 1) {
+        if (!quizForm.querySelector('input[name="object"]:checked')) {
+          setError("Выберите тип объекта");
+          return false;
+        }
+        return true;
+      }
+
+      const name = document.getElementById("quiz-name");
+      const phone = document.getElementById("quiz-phone");
+      const consent = document.getElementById("quiz-consent");
+      let valid = true;
+
+      const nameWrap = name.closest(".quiz__field");
+      const nameError = quizForm.querySelector('[data-quiz-error="name"]');
+      const phoneWrap = phone.closest(".quiz__field");
+      const phoneError = quizForm.querySelector('[data-quiz-error="phone"]');
+      const consentError = quizForm.querySelector('[data-quiz-error="consent"]');
+
+      if (name.value.trim().length < 2) {
+        nameWrap.classList.add("is-invalid");
+        nameError.textContent = "Укажите имя";
+        nameError.classList.add("is-visible");
+        valid = false;
+      } else {
+        nameWrap.classList.remove("is-invalid");
+        nameError.classList.remove("is-visible");
+      }
+
+      if (phone.value.replace(/\D/g, "").length < 11) {
+        phoneWrap.classList.add("is-invalid");
+        phoneError.textContent = "Введите номер полностью";
+        phoneError.classList.add("is-visible");
+        valid = false;
+      } else {
+        phoneWrap.classList.remove("is-invalid");
+        phoneError.classList.remove("is-visible");
+      }
+
+      if (!consent.checked) {
+        consentError.textContent = "Нужно согласие на обработку данных";
+        consentError.classList.add("is-visible");
+        valid = false;
+      } else {
+        consentError.classList.remove("is-visible");
+      }
+
+      return valid;
+    };
+
+    const finish = () => {
+      const payload = {
+        source: "quiz",
+        need: (quizForm.querySelector('input[name="need"]:checked') || {}).value || "",
+        object: (quizForm.querySelector('input[name="object"]:checked') || {}).value || "",
+        area: document.getElementById("quiz-area").value.trim(),
+        name: document.getElementById("quiz-name").value.trim(),
+        phone: document.getElementById("quiz-phone").value.trim(),
+        createdAt: new Date().toISOString(),
+      };
+      // Демо-режим: отправка подключается здесь же, что и у основной формы.
+      console.info("[quiz] Заявка (демо):", payload);
+
+      steps.forEach((el) => {
+        el.hidden = true;
+      });
+      if (foot) foot.hidden = true;
+      if (counter) counter.textContent = "Готово";
+      if (progress) progress.style.width = "100%";
+      if (quizSuccess) quizSuccess.hidden = false;
+    };
+
+    const openQuiz = () => {
+      quizForm.reset();
+      if (quizSuccess) quizSuccess.hidden = true;
+      if (foot) foot.hidden = false;
+      quizForm.querySelectorAll(".is-invalid").forEach((el) => el.classList.remove("is-invalid"));
+      quizForm.querySelectorAll(".quiz__error").forEach((el) => el.classList.remove("is-visible"));
+      showStep(0);
+      quiz.showModal();
+    };
+
+    document.querySelectorAll("[data-open-quiz]").forEach((trigger) => {
+      trigger.addEventListener("click", (e) => {
+        e.preventDefault();
+        openQuiz();
+      });
+    });
+
+    if (nextBtn) {
+      nextBtn.addEventListener("click", () => {
+        if (!validateStep()) return;
+        if (step === steps.length - 1) finish();
+        else showStep(step + 1);
+      });
+    }
+
+    if (backBtn) {
+      backBtn.addEventListener("click", () => {
+        if (step > 0) showStep(step - 1);
+      });
+    }
+
+    if (quizClose) quizClose.addEventListener("click", () => quiz.close());
+
+    quiz.addEventListener("click", (e) => {
+      if (e.target === quiz) quiz.close();
+    });
+
+    const quizPhone = document.getElementById("quiz-phone");
+    if (quizPhone) {
+      quizPhone.addEventListener("input", () => {
+        const digits = quizPhone.value.replace(/\D/g, "");
+        quizPhone.value = digits ? formatPhone(quizPhone.value) : "";
+      });
+      quizPhone.addEventListener("focus", () => {
+        if (!quizPhone.value.trim()) quizPhone.value = "+7 (";
+      });
+    }
+
+    quizForm.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && e.target.tagName === "INPUT") {
+        e.preventDefault();
+        if (nextBtn) nextBtn.click();
+      }
+    });
+  }
+
+
+  /* ---------- Фоновый видеоряд: смена кадров при скролле ---------- */
+  const bgSeq = document.querySelector(".bg-seq");
+
+  if (bgSeq) {
+    const items = Array.from(bgSeq.querySelectorAll(".bg-seq__item"));
+    let activeIndex = -1;
+
+    const setFrame = (index) => {
+      if (index === activeIndex || !items[index]) return;
+      if (items[activeIndex]) items[activeIndex].classList.remove("is-active");
+      items[index].classList.add("is-active");
+      activeIndex = index;
+    };
+
+    const updateFrame = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = max > 0 ? Math.min(window.scrollY / max, 1) : 0;
+      const index = Math.min(items.length - 1, Math.floor(progress * items.length));
+      setFrame(index);
+    };
+
+    if (prefersReducedMotion) {
+      setFrame(0);
+    } else {
+      updateFrame();
+      window.addEventListener("scroll", updateFrame, { passive: true });
+      window.addEventListener("resize", updateFrame);
+    }
+  }
+
+
+  /* ---------- Слайдер «Подход» ---------- */
+  document.querySelectorAll("[data-slider], #approach-slider").forEach((slider) => {
+    const track = slider.querySelector(".slider__track");
+    const slides = Array.from(slider.querySelectorAll(".slider__slide"));
+    const dots = Array.from(slider.querySelectorAll(".slider__dot"));
+    const prev = slider.querySelector(".slider__nav--prev");
+    const next = slider.querySelector(".slider__nav--next");
+    if (!track || slides.length < 2) return;
+
+    let index = 0;
+    let timer = null;
+
+    const go = (i) => {
+      index = (i + slides.length) % slides.length;
+      slides.forEach((slide, k) => {
+        slide.classList.toggle("is-active", k === index);
+        slide.setAttribute("aria-hidden", String(k !== index));
+      });
+      dots.forEach((dot, k) => dot.classList.toggle("is-active", k === index));
+    };
+
+    const stop = () => {
+      if (timer) window.clearInterval(timer);
+      timer = null;
+    };
+
+    const start = () => {
+      if (prefersReducedMotion) return;
+      stop();
+      timer = window.setInterval(() => go(index + 1), 7000);
+    };
+
+    if (prev) prev.addEventListener("click", () => { go(index - 1); start(); });
+    if (next) next.addEventListener("click", () => { go(index + 1); start(); });
+    dots.forEach((dot, k) => dot.addEventListener("click", () => { go(k); start(); }));
+
+    slider.addEventListener("mouseenter", stop);
+    slider.addEventListener("mouseleave", start);
+    slider.addEventListener("focusin", stop);
+    slider.addEventListener("focusout", start);
+
+    // свайп
+    let startX = null;
+    slider.addEventListener("touchstart", (e) => { startX = e.touches[0].clientX; }, { passive: true });
+    slider.addEventListener("touchend", (e) => {
+      if (startX === null) return;
+      const dx = e.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) > 40) { go(index + (dx < 0 ? 1 : -1)); start(); }
+      startX = null;
+    }, { passive: true });
+
+    go(0);
+    start();
+  });
+
+  /* ---------- Политика конфиденциальности ---------- */
+  const dialog = document.getElementById("privacy-dialog");
+  const closeBtn = document.getElementById("privacy-close");
+
+  if (dialog && typeof dialog.showModal === "function") {
+    document.querySelectorAll("[data-open-privacy]").forEach((trigger) => {
+      trigger.addEventListener("click", (e) => {
+        e.preventDefault();
+        dialog.showModal();
+      });
+    });
+    if (closeBtn) closeBtn.addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+  }
+
+  /* ---------- Лайтбокс с галереей ---------- */
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImage = document.getElementById("lightbox-image");
+  const lightboxClose = document.getElementById("lightbox-close");
+  const lightboxPrev = document.getElementById("lightbox-prev");
+  const lightboxNext = document.getElementById("lightbox-next");
+  const lightboxCounter = document.getElementById("lightbox-counter");
+  const lightboxCaption = document.getElementById("lightbox-caption");
+
+  if (lightbox && lightboxImage && typeof lightbox.showModal === "function") {
+    let items = [];
+    let captions = [];
+    let index = 0;
+
+    const renderLightbox = () => {
+      if (!items[index]) return;
+      lightboxImage.src = items[index];
+      lightboxImage.alt = captions[index] || "";
+      if (lightboxCaption) lightboxCaption.textContent = captions[index] || "";
+      if (lightboxCounter) {
+        lightboxCounter.textContent = items.length > 1 ? index + 1 + " / " + items.length : "";
+      }
+      const multi = items.length > 1;
+      if (lightboxPrev) lightboxPrev.hidden = !multi;
+      if (lightboxNext) lightboxNext.hidden = !multi;
+    };
+
+    const openGallery = (element) => {
+      const raw = element.getAttribute("data-images") || element.getAttribute("data-full") || "";
+      items = raw.split("|").filter(Boolean);
+      const caps = (element.getAttribute("data-captions") || "").split("|");
+      captions = items.map((_, i) => caps[i] || "");
+      index = 0;
+      renderLightbox();
+      lightbox.showModal();
+    };
+
+    const step = (delta) => {
+      if (items.length < 2) return;
+      index = (index + delta + items.length) % items.length;
+      renderLightbox();
+    };
+
+    document.querySelectorAll("[data-images], [data-full]").forEach((element) => {
+      element.addEventListener("click", () => openGallery(element));
+    });
+
+    if (lightboxClose) lightboxClose.addEventListener("click", () => lightbox.close());
+    if (lightboxPrev) lightboxPrev.addEventListener("click", () => step(-1));
+    if (lightboxNext) lightboxNext.addEventListener("click", () => step(1));
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) lightbox.close();
+    });
+    lightbox.addEventListener("close", () => {
+      lightboxImage.removeAttribute("src");
+      items = [];
+    });
+    document.addEventListener("keydown", (e) => {
+      if (!lightbox.open) return;
+      if (e.key === "ArrowRight") step(1);
+      if (e.key === "ArrowLeft") step(-1);
+    });
+  }
+
+  /* ---------- Год в подвале ---------- */
+  const yearEl = document.getElementById("year");
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+})();
