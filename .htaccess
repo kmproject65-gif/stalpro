@@ -1,15 +1,12 @@
-# СтальПРО — stalpro.ru
+# СтальПРО — stalpro-sakhalin.ru
 RewriteEngine On
 
-# https и без www
 RewriteCond %{HTTPS} !=on
-RewriteRule ^ https://stalpro.ru%{REQUEST_URI} [L,R=301]
-RewriteCond %{HTTP_HOST} ^www\.stalpro\.ru$ [NC]
-RewriteRule ^ https://stalpro.ru%{REQUEST_URI} [L,R=301]
-
-# старый домен stal.pro -> stalpro.ru
-RewriteCond %{HTTP_HOST} stal\.pro$ [NC]
-RewriteRule ^ https://stalpro.ru%{REQUEST_URI} [L,R=301]
+RewriteRule ^ https://stalpro-sakhalin.ru%{REQUEST_URI} [L,R=301]
+RewriteCond %{HTTP_HOST} ^www\.stalpro-sakhalin\.ru$ [NC]
+RewriteRule ^ https://stalpro-sakhalin.ru%{REQUEST_URI} [L,R=301]
+RewriteCond %{HTTP_HOST} (^|\.)stalpro\.ru$ [NC]
+RewriteRule ^ https://stalpro-sakhalin.ru%{REQUEST_URI} [L,R=301]
 
 <IfModule mod_expires.c>
   ExpiresActive On
