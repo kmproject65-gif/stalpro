@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Страница не найдена — СтальПРО</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="assets/favicon.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .err {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 60px 0;
+      background:
+        radial-gradient(ellipse at 20% 20%, rgba(11, 165, 224, 0.18), transparent 60%),
+        #0d1116;
+      color: #fff;
+    }
+    .err__inner { max-width: 560px; }
+    .err__logo { display: inline-block; margin-bottom: 28px; }
+    .err__logo img { width: 196px; height: auto; }
+    .err__code {
+      font-size: clamp(72px, 14vw, 128px);
+      line-height: 0.9;
+      font-weight: 800;
+      letter-spacing: -0.05em;
+      color: #2e3742;
+      margin: 0 0 8px;
+    }
+    .err h1 { font-size: clamp(24px, 3vw, 34px); letter-spacing: -0.02em; margin: 0 0 12px; }
+    .err p { color: #b7c3d0; font-size: 17px; margin: 0 0 28px; }
+    .err__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+    .err__contacts { font-size: 15px; color: #9fadb9; }
+    .err__contacts a { color: #7fd4f2; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <main class="err">
+    <div class="container">
+      <div class="err__inner">
+        <a class="err__logo" href="/" aria-label="СтальПРО — на главную">
+          <img src="assets/logo.png" alt="СтальПРО" width="196" height="69" />
+        </a>
+        <p class="err__code">404</p>
+        <h1>Такой страницы нет</h1>
+        <p>Возможно, ссылка устарела или в адресе опечатка. Вернитесь на главную — там всё, что нужно: разделы, объекты и расчёт стоимости.</p>
+        <div class="err__actions">
+          <a class="btn btn--primary btn--lg" href="/">На главную</a>
+          <a class="btn btn--ghost btn--lg" href="/#request">Отправить чертежи</a>
+        </div>
+        <p class="err__contacts">Или позвоните: <a href="tel:+74242608545">+7 (4242) 60-85-45</a> · <a href="mailto:office@stalpro.pro">office@stalpro.pro</a></p>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
