@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /preview/
 
-Sitemap: https://stalpro.ru/sitemap.xml
+Sitemap: https://stalpro-sakhalin.ru/sitemap.xml
