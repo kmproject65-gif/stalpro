@@ -713,6 +713,37 @@
     renderFields();
   })();
 
+
+  /* ---------- Металлоёмкость здания ---------- */
+  (function () {
+    const type = document.getElementById("cap-type");
+    const area = document.getElementById("cap-area");
+    const rate = document.getElementById("cap-rate");
+    const out = document.getElementById("cap-tons");
+    const sub = document.getElementById("cap-sub");
+    if (!type || !area || !rate || !out) return;
+
+    const fmt = (n, d) => n.toLocaleString("ru-RU", { minimumFractionDigits: d, maximumFractionDigits: d });
+
+    function applyType() {
+      const [lo, hi] = type.value.split(",").map(Number);
+      rate.value = Math.round((lo + hi) / 2);
+      calc();
+    }
+
+    function calc() {
+      const s = Math.max(0, parseFloat(area.value) || 0);
+      const r = Math.max(0, parseFloat(rate.value) || 0);
+      const tons = (s * r) / 1000;
+      out.textContent = fmt(tons, tons >= 100 ? 0 : 1);
+      sub.textContent = "≈ " + fmt(r, 0) + " кг/м² · " + fmt(s, 0) + " м²";
+    }
+
+    type.addEventListener("change", applyType);
+    [area, rate].forEach((el) => el.addEventListener("input", calc));
+    calc();
+  })();
+
   /* ---------- Слайдер «Подход» ---------- */
   document.querySelectorAll("[data-slider], #approach-slider").forEach((slider) => {
     const track = slider.querySelector(".slider__track");

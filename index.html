@@ -573,6 +573,44 @@
           </aside>
         </div>
 
+        <div class="capacity">
+          <div class="capacity__head">
+            <h3 class="capacity__title">Сколько металла в вашем здании</h3>
+            <p class="capacity__lead">Ориентир по массе каркаса: площадь × удельный расход. Показатели — средние для зданий такого типа, точную цифру даём после расчёта.</p>
+          </div>
+
+          <div class="capacity__body">
+            <label class="calc__label">
+              <span>Тип объекта</span>
+              <select class="calc__select" id="cap-type">
+                <option value="35,50">Склад, логистика</option>
+                <option value="50,80" selected>Производственный цех</option>
+                <option value="45,65">Торговый центр, офис</option>
+                <option value="20,35">Навес, эстакада</option>
+                <option value="60,90">Спортивный объект, большой пролёт</option>
+              </select>
+            </label>
+
+            <label class="calc__label">
+              <span>Площадь, м²</span>
+              <input id="cap-area" type="number" min="0" step="10" value="1000" inputmode="numeric" />
+            </label>
+
+            <label class="calc__label">
+              <span>Расход, кг/м²</span>
+              <input id="cap-rate" type="number" min="5" step="1" value="65" inputmode="numeric" />
+            </label>
+          </div>
+
+          <div class="capacity__result">
+            <div>
+              <p class="capacity__value"><span id="cap-tons">65</span> <em>т</em></p>
+              <p class="capacity__sub" id="cap-sub">≈ 65 кг/м² · 1 000 м²</p>
+            </div>
+            <a class="btn btn--primary" href="#request">Уточнить по проекту</a>
+          </div>
+        </div>
+
         <p class="calc__source">Сортамент приведён по действующим стандартам: ГОСТ 35087-2024 (двутавры), ГОСТ 8240-97 (швеллеры), ГОСТ 8509-93 (уголки), ГОСТ 8239-89 (двутавры с уклоном полок), ГОСТ 30245-2003 (профильные трубы). ГОСТ 8240-2026 и ГОСТ 8509-2026 вводятся с 01.04.2027, ГОСТ 8239-89 действует до 15.06.2027.</p>
       </div>
     </section>
