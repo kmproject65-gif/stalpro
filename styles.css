@@ -3045,6 +3045,12 @@ body {
 .tq-steps .tq-steps__num { color: #fff; }
 
 /* ---------- Лого: фирменный цвет + блик ---------- */
+.logo__frame {
+  position: relative;
+  display: inline-block;
+  line-height: 0;
+}
+
 .logo__img {
   display: block;
   width: 190px;
@@ -3054,39 +3060,26 @@ body {
 
 .logo__shine {
   position: absolute;
-  inset: 0;
-  display: block;
+  top: 0;
+  left: 0;
+  width: 190px;
+  height: 67px;
   pointer-events: none;
-  background: linear-gradient(100deg,
-      transparent 26%,
-      rgba(255, 255, 255, 0.18) 40%,
-      rgba(255, 255, 255, 0.72) 47%,
-      rgba(255, 255, 255, 1) 51%,
-      rgba(255, 255, 255, 0.72) 55%,
-      rgba(255, 255, 255, 0.18) 62%,
-      transparent 74%);
-  background-size: 260% 100%;
-  background-repeat: no-repeat;
-  background-position: -160% 0;
-  animation: logoShine 4.6s cubic-bezier(0.45, 0.05, 0.35, 1) infinite;
-  mix-blend-mode: screen;
-  -webkit-mask-image: url("assets/logo.png");
+  background: url("assets/logo-white.png") left center / contain no-repeat;
+  -webkit-mask-image: linear-gradient(100deg, transparent 36%, #000 47%, #000 53%, transparent 64%);
   -webkit-mask-repeat: no-repeat;
-  -webkit-mask-position: center;
-  -webkit-mask-size: 100% 100%;
-  mask-image: url("assets/logo.png");
+  -webkit-mask-size: 300% 100%;
+  -webkit-mask-position: -70% 0;
+  mask-image: linear-gradient(100deg, transparent 36%, #000 47%, #000 53%, transparent 64%);
   mask-repeat: no-repeat;
-  mask-position: center;
-  mask-size: 100% 100%;
-  -webkit-mask-mode: alpha;
-  mask-mode: alpha;
+  mask-size: 300% 100%;
+  mask-position: -70% 0;
+  animation: logoShine 4.6s cubic-bezier(0.45, 0.05, 0.35, 1) infinite;
 }
 
 @keyframes logoShine {
-  0%   { background-position: -160% 0; }
-  18%  { background-position: -160% 0; }
-  46%  { background-position: 260% 0; }
-  100% { background-position: 260% 0; }
+  0%, 20%   { -webkit-mask-position: -70% 0; mask-position: -70% 0; }
+  50%, 100% { -webkit-mask-position: 170% 0; mask-position: 170% 0; }
 }
 
 .logo:hover .logo__img {
@@ -3094,10 +3087,10 @@ body {
 }
 
 @media (max-width: 1200px) {
-  .logo__img { width: 168px; }
+  .logo__img, .logo__shine { width: 168px; height: 59px; }
 }
 @media (max-width: 860px) {
-  .logo__img { width: 148px; }
+  .logo__img, .logo__shine { width: 148px; height: 52px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
