@@ -2276,7 +2276,7 @@ body {
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: #b6c4d1;
 }
 .calc__select,
 .calc__label input {
@@ -2343,7 +2343,7 @@ body {
 }
 .calc__list b { color: #fff; font-weight: 700; }
 .calc__cta { width: 100%; justify-content: center; }
-.calc__note { margin: 14px 0 0; font-size: 12px; line-height: 1.5; color: #7f8d9c; }
+.calc__note { margin: 14px 0 0; font-size: 12.5px; line-height: 1.55; color: #a3b1bf; }
 
 @media (max-width: 1080px) {
   .calc { grid-template-columns: 1fr; }
@@ -2436,9 +2436,9 @@ body {
 
 .calc__source {
   margin: 20px 0 0;
-  font-size: 12.5px;
+  font-size: 13px;
   line-height: 1.6;
-  color: #8593a2;
+  color: #aab8c6;
   max-width: 900px;
 }
 
@@ -2625,8 +2625,8 @@ body {
 }
 .beam__card b.is-bad { color: #ff9d7a; }
 .beam__card b.is-good { color: #7fe0b0; }
-.beam__sub { display: block; margin-top: 4px; font-size: 12.5px; color: #9fadb9; line-height: 1.4; }
-.capacity__note { margin: 16px 0 0; font-size: 12px; line-height: 1.5; color: #7f8d9c; }
+.beam__sub { display: block; margin-top: 4px; font-size: 12.5px; color: #b3c0cd; line-height: 1.4; }
+.capacity__note { margin: 16px 0 0; font-size: 12.5px; line-height: 1.55; color: #a3b1bf; }
 
 @media (max-width: 900px) {
   .beam__results { grid-template-columns: 1fr; }
@@ -2916,17 +2916,18 @@ body {
   flex: 0 0 auto;
   display: grid;
   place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(255, 255, 255, 0.06);
-  font-size: 13px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--brand);
+  color: #fff;
+  font-size: 13.5px;
   font-weight: 800;
-  color: #7fd4f2;
+  box-shadow: 0 8px 20px -10px rgba(11, 165, 224, 0.9);
 }
 .tq-steps b { display: block; font-size: 14.5px; font-weight: 800; color: #fff; }
-.tq-steps span { display: block; margin-top: 2px; font-size: 13px; line-height: 1.45; color: #a8b5c3; }
+.tq-steps li div span { display: block; margin-top: 2px; font-size: 13px; line-height: 1.45; color: #b9c6d2; }
 
 /* ---------- Поля в две колонки ---------- */
 .form__row {
@@ -3041,3 +3042,5 @@ body {
   .calc-gallery { grid-template-columns: 1fr; }
   .calc-gallery__item img { height: auto; }
 }
+
+.tq-steps .tq-steps__num { color: #fff; }
