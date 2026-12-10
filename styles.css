@@ -2766,3 +2766,62 @@ body {
 
 /* нормативная база — продолжение расчётного раздела */
 #norms.section { padding-top: 8px; }
+
+/* ---------- Алгоритм разрешения на строительство ---------- */
+.alg { list-style: none; margin: 0; padding: 0; }
+.alg__step {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 18px;
+  padding: 22px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+.alg__step:last-child { border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+.alg__num {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #7fd4f2;
+  padding-top: 4px;
+}
+.alg__step h3 {
+  margin: 0 0 6px;
+  font-size: 18.5px;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  color: #fff;
+}
+.alg__step p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #a8b5c3;
+  max-width: 840px;
+}
+.alg__note {
+  margin: 22px 0 0;
+  max-width: 840px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #7f8d9c;
+}
+
+/* ---------- Подгруппы документов ---------- */
+.docs__subgroup { margin: 22px 0 0; }
+.docs__subtitle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 8px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #71828f;
+}
+#normative { padding-top: 0; }
+
+@media (max-width: 640px) {
+  .alg__step { grid-template-columns: 40px minmax(0, 1fr); gap: 12px; padding: 18px 0; }
+  .alg__step h3 { font-size: 17px; }
+}
