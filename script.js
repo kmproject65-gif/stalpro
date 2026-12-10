@@ -45,23 +45,34 @@
 
   /* ---------- Активный пункт меню ---------- */
   const navLinks = Array.from(document.querySelectorAll(".nav__list a"));
-  const sections = navLinks
-    .map((link) => document.querySelector(link.getAttribute("href")))
-    .filter(Boolean);
+  const navSections = navLinks
+    .map((link) => ({
+      link,
+      id: link.getAttribute("href"),
+      el: document.querySelector(link.getAttribute("href")),
+    }))
+    .filter((item) => item.el);
 
-  if ("IntersectionObserver" in window && sections.length) {
-    const navObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          navLinks.forEach((link) => {
-            link.classList.toggle("is-active", link.getAttribute("href") === "#" + entry.target.id);
-          });
-        });
-      },
-      { rootMargin: "-45% 0px -50% 0px", threshold: 0 }
-    );
-    sections.forEach((section) => navObserver.observe(section));
+  if (navSections.length) {
+    let navTick = false;
+    const syncNav = () => {
+      navTick = false;
+      const probe = window.scrollY + window.innerHeight * 0.35;
+      let current = null;
+      navSections.forEach((item) => {
+        const top = item.el.getBoundingClientRect().top + window.scrollY;
+        if (top <= probe) current = item;
+      });
+      navLinks.forEach((link) => link.classList.remove("is-active"));
+      if (window.scrollY > 120 && current) current.link.classList.add("is-active");
+    };
+    window.addEventListener("scroll", () => {
+      if (navTick) return;
+      navTick = true;
+      requestAnimationFrame(syncNav);
+    }, { passive: true });
+    window.addEventListener("resize", syncNav);
+    syncNav();
   }
 
   /* ---------- Появление блоков ---------- */
