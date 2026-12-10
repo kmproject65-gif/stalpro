@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261210c" />
+  <link rel="stylesheet" href="styles.css?v=20261210d" />
 </head>
 <body>
   <!-- Фоновый видеоряд из визуалов узлов -->
@@ -750,6 +750,78 @@
           <p class="capacity__note">N = min(βf · kf · lw · Rwf ; βz · kf · lw · Rwz), где Rwz = 0,45 · Run, но не более табличных значений СП. Коэффициент условий работы γc = 1. Расчёт для угловых швов; тавровые и стыковые — по отдельным методикам.</p>
         </div>
 
+        <div class="beam bolt">
+          <div class="capacity__head">
+            <h3 class="capacity__title">Болтовое соединение</h3>
+            <p class="capacity__lead">Несущая способность болта на срез и на смятие соединяемых элементов по СП 16.13330. Считаем оба условия, берём меньшее и количество болтов на узел.</p>
+          </div>
+
+          <div class="capacity__body capacity__body--grid">
+            <label class="calc__label">
+              <span>Усилие N, кН</span>
+              <input id="bolt-n" type="number" min="1" step="10" value="200" inputmode="decimal" />
+            </label>
+            <label class="calc__label">
+              <span>Диаметр болта</span>
+              <select class="calc__select" id="bolt-d">
+                <option value="12,113.1">М12</option>
+                <option value="16,201.1">М16</option>
+                <option value="20,314.2" selected>М20</option>
+                <option value="24,452.4">М24</option>
+                <option value="30,706.9">М30</option>
+              </select>
+            </label>
+            <label class="calc__label">
+              <span>Класс прочности</span>
+              <select class="calc__select" id="bolt-class">
+                <option value="200">5.8 — Rbs 200 МПа</option>
+                <option value="320" selected>8.8 — Rbs 320 МПа</option>
+                <option value="350">10.9 — Rbs 350 МПа</option>
+              </select>
+            </label>
+            <label class="calc__label">
+              <span>Плоскостей среза</span>
+              <select class="calc__select" id="bolt-ns">
+                <option value="1" selected>1 — одинарный срез</option>
+                <option value="2">2 — двойной срез</option>
+              </select>
+            </label>
+            <label class="calc__label">
+              <span>Толщина элемента, мм</span>
+              <input id="bolt-t" type="number" min="2" step="1" value="10" inputmode="decimal" />
+            </label>
+            <label class="calc__label">
+              <span>Сталь и класс точности</span>
+              <select class="calc__select" id="bolt-steel">
+                <option value="576" selected>С245/С255, точность A — Rbp 576 МПа</option>
+                <option value="486">С245/С255, точность B — Rbp 486 МПа</option>
+                <option value="768">С345/С355, точность A — Rbp 768 МПа</option>
+                <option value="648">С345/С355, точность B — Rbp 648 МПа</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="beam__results">
+            <div class="beam__card">
+              <span class="beam__label">Болтов на узел</span>
+              <b id="bolt-count">0 шт</b>
+              <span class="beam__sub" id="bolt-load">—</span>
+            </div>
+            <div class="beam__card">
+              <span class="beam__label">На срез</span>
+              <b id="bolt-shear">0 кН</b>
+              <span class="beam__sub" id="bolt-shear-note">—</span>
+            </div>
+            <div class="beam__card">
+              <span class="beam__label">На смятие</span>
+              <b id="bolt-bearing">0 кН</b>
+              <span class="beam__sub" id="bolt-bearing-note">—</span>
+            </div>
+          </div>
+
+          <p class="capacity__note">Nbs = Rbs · Ab · ns, Nbp = Rbp · db · Σt, Nb = min(Nbs; Nbp), число болтов = ⌈N / Nb⌉. Rbp = 1,6 · Ru для класса точности A и 1,35 · Ru для класса B (СП 16.13330, таблица 5). γc = 1, γb = 1.</p>
+        </div>
+
         <p class="calc__source">Сортамент приведён по действующим стандартам: ГОСТ 35087-2024 (двутавры), ГОСТ 8240-97 (швеллеры), ГОСТ 8509-93 (уголки), ГОСТ 8239-89 (двутавры с уклоном полок), ГОСТ 30245-2003 (профильные трубы). ГОСТ 8240-2026 и ГОСТ 8509-2026 вводятся с 01.04.2027, ГОСТ 8239-89 действует до 15.06.2027.</p>
       </div>
     </section>
@@ -1174,7 +1246,7 @@
     </figure>
   </dialog>
 
-  <script src="assets/assortment.js?v=20261210c"></script>
-  <script src="script.js?v=20261210c"></script>
+  <script src="assets/assortment.js?v=20261210d"></script>
+  <script src="script.js?v=20261210d"></script>
 </body>
 </html>

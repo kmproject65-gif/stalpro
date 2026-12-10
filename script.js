@@ -757,6 +757,52 @@
     calc();
   })();
 
+  /* ---------- Болтовое соединение ---------- */
+  (function () {
+    const nEl = document.getElementById("bolt-n");
+    const dEl = document.getElementById("bolt-d");
+    const cEl = document.getElementById("bolt-class");
+    const nsEl = document.getElementById("bolt-ns");
+    const tEl = document.getElementById("bolt-t");
+    const stEl = document.getElementById("bolt-steel");
+    if (!nEl || !dEl || !cEl || !nsEl || !tEl || !stEl) return;
+
+    const outCount = document.getElementById("bolt-count");
+    const outLoad = document.getElementById("bolt-load");
+    const outShear = document.getElementById("bolt-shear");
+    const outShearNote = document.getElementById("bolt-shear-note");
+    const outBearing = document.getElementById("bolt-bearing");
+    const outBearingNote = document.getElementById("bolt-bearing-note");
+
+    const fmt = (n, d) => n.toLocaleString("ru-RU", { minimumFractionDigits: d, maximumFractionDigits: d });
+
+    function calc() {
+      const N = Math.max(0, parseFloat(nEl.value) || 0);
+      const [d, Ab] = dEl.value.split(",").map(Number);
+      const Rbs = parseFloat(cEl.value);
+      const ns = parseInt(nsEl.value, 10);
+      const t = Math.max(0, parseFloat(tEl.value) || 0);
+      const Rbp = parseFloat(stEl.value);
+
+      const Nbs = (Rbs * Ab * ns) / 1000;
+      const Nbp = (Rbp * d * t) / 1000;
+      const Nb = Math.min(Nbs, Nbp);
+      const count = Nb > 0 ? Math.ceil(N / Nb) : 0;
+      const load = count > 0 ? (N / (count * Nb)) * 100 : 0;
+
+      outCount.textContent = count + " шт";
+      outLoad.textContent = "загрузка узла " + fmt(load, 0) + " %";
+      outShear.textContent = fmt(Nbs, 1) + " кН";
+      outShearNote.textContent = "Rbs " + fmt(Rbs, 0) + " · Ab " + fmt(Ab, 1) + " · ns " + ns;
+      outBearing.textContent = fmt(Nbp, 1) + " кН";
+      outBearingNote.textContent = "Rbp " + fmt(Rbp, 0) + " · d " + d + " · t " + fmt(t, 0);
+    }
+
+    [nEl, tEl].forEach((el) => el.addEventListener("input", calc));
+    [dEl, cEl, nsEl, stEl].forEach((el) => el.addEventListener("change", calc));
+    calc();
+  })();
+
   /* ---------- Балка: прогиб и подбор сечения ---------- */
   (function () {
     const ASSORT = window.STALPRO_ASSORTMENT || {};
