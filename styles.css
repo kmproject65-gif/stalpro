@@ -2503,3 +2503,49 @@ body {
   .capacity__body { grid-template-columns: 1fr; }
   .capacity__value { font-size: 32px; }
 }
+
+/* ---------- Отраслевая страница ---------- */
+.industry__facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 28px 0 0;
+}
+.industry__facts div {
+  padding: 20px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.035);
+}
+.industry__facts b {
+  display: block;
+  font-size: clamp(24px, 2.4vw, 30px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+.industry__facts span {
+  display: block;
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #9fadb9;
+}
+.industry__cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+.industry__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 22px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--brand-600);
+}
+.industry__link:hover { color: var(--brand); }
+
+@media (max-width: 900px) {
+  .industry__facts { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) {
+  .industry__facts { grid-template-columns: 1fr; }
+}
