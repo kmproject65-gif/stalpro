@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261211b" />
+  <link rel="stylesheet" href="styles.css?v=20261211c" />
 </head>
 <body>
   <!-- Фоновый видеоряд из визуалов узлов -->
@@ -128,59 +128,6 @@
       </div>
     </section>
 
-    <!-- STAGES -->
-    <section class="section section--dark stages" id="stages">
-      <div class="container">
-        <div class="section__head section__head--dark">
-          <div>
-            <p class="eyebrow">Стадии проекта</p>
-            <h2 class="section__title">КМ, КМД, П, Р — что входит в каждую</h2>
-          </div>
-          <p class="section__lead">Ведём объект по стадиям: КМ, КМД, П и Р. Каждая следующая опирается на предыдущую, поэтому документация сходится без переделок на стройке.</p>
-        </div>
-
-        <div class="stages__grid">
-          <article class="stage">
-            <span class="stage__code">КМ</span>
-            <h3>Конструкции металлические</h3>
-            <p>Расчётная схема, материал, сечения и узлы под сочетания действующих нагрузок. Считаем каркас методом конечных элементов, узлы — компонентным методом: находим баланс между надёжностью и стоимостью.</p>
-          </article>
-
-          <article class="stage">
-            <span class="stage__code">КМД</span>
-            <h3>Деталировка для завода</h3>
-            <p>Отправочные марки, монтажные схемы, ведомости и спецификации прямо из 3D-модели Tekla. Завод получает комплект, по которому можно резать и варить без досборки на месте.</p>
-          </article>
-
-          <article class="stage">
-            <span class="stage__code">П</span>
-            <h3>Проектная документация</h3>
-            <p>Комплект по постановлению Правительства РФ № 87 — в объёме, достаточном для экспертизы и получения разрешения на строительство по статье 51 ГрК РФ.</p>
-          </article>
-
-          <article class="stage">
-            <span class="stage__code">Р</span>
-            <h3>Рабочая документация</h3>
-            <p>Чертежи для стройки: узлы, спецификации, ведомости, монтажные схемы. Дальше — авторский надзор по СП 246.1325800.2023, пока объект не сдан.</p>
-          </article>
-        </div>
-
-        <div class="stages__note">
-          <p><strong>Экономия в строительстве начинается на стадии проекта.</strong> В структуре затрат проектирование занимает около 3 %, а решения, заложенные в проект, определяют 46 % — стоимость материалов и металла.</p>
-          <ul class="stages__costs">
-            <li><b>46 %</b><span>строительные материалы</span></li>
-            <li><b>22 %</b><span>фонд оплаты труда</span></li>
-            <li><b>15 %</b><span>аренда машин и механизмов</span></li>
-            <li><b>12 %</b><span>сметная прибыль</span></li>
-            <li><b>3 %</b><span>проектные работы</span></li>
-            <li><b>2 %</b><span>инженерные изыскания</span></li>
-          </ul>
-        </div>
-
-        <p class="next-link"><a href="#process">Как проходит работа — пять этапов ↓</a></p>
-      </div>
-    </section>
-
     <!-- FUNNEL -->
     <section class="funnel" aria-label="Как получить расчёт">
       <div class="container funnel__inner">
@@ -264,6 +211,42 @@
             <p>Выезжаем на объект, проверяем соответствие работ проекту, фиксируем замечания и выдаём решения.</p>
             <a class="direction__link" href="#request">Обсудить →</a>
           </article>
+        </div>
+
+        <div class="phases">
+          <div class="phases__head">
+            <h3 class="phases__title">Две стадии документации — П и Р</h3>
+            <p class="phases__lead">Проектную делают для экспертизы и разрешения на строительство, рабочую — для стройки и завода. Разница в детализации, а не в составе разделов.</p>
+          </div>
+
+          <div class="phases__grid">
+            <article class="phase">
+              <span class="phase__code">П</span>
+              <div>
+                <h4>Проектная документация</h4>
+                <p>Комплект по постановлению Правительства РФ № 87 — в объёме, достаточном для экспертизы и получения разрешения на строительство по статье 51 ГрК РФ.</p>
+              </div>
+            </article>
+            <article class="phase">
+              <span class="phase__code">Р</span>
+              <div>
+                <h4>Рабочая документация</h4>
+                <p>Чертежи для стройки: узлы, спецификации, ведомости, монтажные схемы. Дальше — авторский надзор по СП 246.1325800.2023, пока объект не сдан.</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="stages__note">
+            <p><strong>Экономия в строительстве начинается на стадии проекта.</strong> В структуре затрат проектирование занимает около 3 %, а решения, заложенные в проект, определяют 46 % — стоимость материалов и металла.</p>
+            <ul class="stages__costs">
+              <li><b>46 %</b><span>строительные материалы</span></li>
+              <li><b>22 %</b><span>фонд оплаты труда</span></li>
+              <li><b>15 %</b><span>аренда машин и механизмов</span></li>
+              <li><b>12 %</b><span>сметная прибыль</span></li>
+              <li><b>3 %</b><span>проектные работы</span></li>
+              <li><b>2 %</b><span>инженерные изыскания</span></li>
+            </ul>
+          </div>
         </div>
 
         <p class="next-link"><a href="#process">Дальше — как проходит работа ↓</a></p>
@@ -1324,7 +1307,7 @@
     </figure>
   </dialog>
 
-  <script src="assets/assortment.js?v=20261211b"></script>
-  <script src="script.js?v=20261211b"></script>
+  <script src="assets/assortment.js?v=20261211c"></script>
+  <script src="script.js?v=20261211c"></script>
 </body>
 </html>

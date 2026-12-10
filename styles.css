@@ -2954,3 +2954,35 @@ body {
   .header__phone { display: none; }
   .header__cta { font-size: 12px; padding: 11px 12px; }
 }
+
+/* ---------- Стадии П и Р внутри направлений ---------- */
+.phases { margin: 44px 0 0; padding-top: 34px; border-top: 1px solid rgba(255, 255, 255, 0.1); }
+.phases__head { display: flex; flex-wrap: wrap; gap: 8px 40px; align-items: baseline; justify-content: space-between; }
+.phases__title { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; color: #fff; }
+.phases__lead { margin: 0; max-width: 520px; font-size: 13.5px; line-height: 1.55; color: #9fadb9; }
+.phases__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 22px 0 0; }
+.phase {
+  display: flex;
+  gap: 16px;
+  padding: 22px 24px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.03);
+}
+.phase__code {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--brand);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 800;
+}
+.phase h4 { margin: 0 0 6px; font-size: 16.5px; font-weight: 800; color: #fff; }
+.phase p { margin: 0; font-size: 13.5px; line-height: 1.55; color: #a8b5c3; }
+@media (max-width: 860px) {
+  .phases__grid { grid-template-columns: 1fr; }
+}
