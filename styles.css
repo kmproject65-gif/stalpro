@@ -2433,3 +2433,11 @@ body {
   .doc__name { grid-column: 1 / -1; font-size: 14px; }
   .docs__search { height: 50px; font-size: 14px; }
 }
+
+.calc__source {
+  margin: 20px 0 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: #8593a2;
+  max-width: 900px;
+}
