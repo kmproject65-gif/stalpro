@@ -379,8 +379,8 @@ button { font-family: inherit; }
 
 .hero__facts {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px 40px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px 26px;
   margin-top: 46px;
   padding-top: 26px;
   border-top: 1px solid rgba(255, 255, 255, 0.16);
