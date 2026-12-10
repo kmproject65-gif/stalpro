@@ -714,37 +714,6 @@
   })();
 
 
-  /* ---------- Металлоёмкость здания ---------- */
-  (function () {
-    const type = document.getElementById("cap-type");
-    const area = document.getElementById("cap-area");
-    const rate = document.getElementById("cap-rate");
-    const out = document.getElementById("cap-tons");
-    const sub = document.getElementById("cap-sub");
-    if (!type || !area || !rate || !out) return;
-
-    const fmt = (n, d) => n.toLocaleString("ru-RU", { minimumFractionDigits: d, maximumFractionDigits: d });
-
-    function applyType() {
-      const [lo, hi] = type.value.split(",").map(Number);
-      rate.value = Math.round((lo + hi) / 2);
-      calc();
-    }
-
-    function calc() {
-      const s = Math.max(0, parseFloat(area.value) || 0);
-      const r = Math.max(0, parseFloat(rate.value) || 0);
-      const tons = (s * r) / 1000;
-      out.textContent = fmt(tons, tons >= 100 ? 0 : 1);
-      sub.textContent = "≈ " + fmt(r, 0) + " кг/м² · " + fmt(s, 0) + " м²";
-    }
-
-    type.addEventListener("change", applyType);
-    [area, rate].forEach((el) => el.addEventListener("input", calc));
-    calc();
-  })();
-
-
   /* ---------- Балка: прогиб и подбор сечения ---------- */
   (function () {
     const ASSORT = window.STALPRO_ASSORTMENT || {};
@@ -808,7 +777,51 @@
     }
 
     [select, span, load].forEach((el) => el.addEventListener("input", calc));
-    [select].forEach((el) => el.addEventListener("change", calc));
+    select.addEventListener("change", calc);
+    calc();
+  })();
+
+  /* ---------- Металлоёмкость здания ---------- */
+  (function () {
+    const ids = ["cap-length", "cap-width", "cap-height", "cap-snow", "cap-wind", "cap-crane"];
+    const el = {};
+    ids.forEach((id) => { el[id] = document.getElementById(id); });
+    const outTons = document.getElementById("cap-tons");
+    const outSub = document.getElementById("cap-sub");
+    const outRate = document.getElementById("cap-rate-out");
+    const outArea = document.getElementById("cap-area-out");
+    if (!el["cap-length"] || !outTons) return;
+
+    const fmt = (n, d) => n.toLocaleString("ru-RU", { minimumFractionDigits: d, maximumFractionDigits: d });
+    const val = (id) => Math.max(0, parseFloat(el[id].value) || 0);
+
+    function calc() {
+      const L = val("cap-length");
+      const B = val("cap-width");
+      const H = val("cap-height");
+      const snow = val("cap-snow");
+      const wind = val("cap-wind");
+      const crane = val("cap-crane");
+
+      const area = L * B;
+      const rate = 26 + 0.6 * B + 6.0 * snow + 4.0 * wind * H + crane;
+      const tons = (area * rate) / 1000;
+      const spread = tons * 0.15;
+
+      outTons.textContent = fmt(tons, tons >= 100 ? 0 : 1);
+      outSub.textContent = "≈ " + fmt(rate, 0) + " кг/м² × " + fmt(area, 0) + " м²";
+      outRate.textContent = fmt(rate, 0) + " кг/м²";
+      outArea.textContent = fmt(area, 0) + " м²";
+      const range = document.getElementById("cap-range");
+      if (range) {
+        range.textContent = "±" + fmt(spread, 1) + " т";
+      }
+    }
+
+    ids.forEach((id) => {
+      el[id].addEventListener("input", calc);
+      el[id].addEventListener("change", calc);
+    });
     calc();
   })();
 

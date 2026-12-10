@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v20261210a" />
+  <link rel="stylesheet" href="styles.css?v=20261210b" />
 </head>
 <body>
   <!-- Фоновый видеоряд из визуалов узлов -->
@@ -575,40 +575,74 @@
 
         <div class="capacity">
           <div class="capacity__head">
-            <h3 class="capacity__title">Сколько металла в вашем здании</h3>
-            <p class="capacity__lead">Ориентир по массе каркаса: площадь × удельный расход. Показатели — средние для зданий такого типа, точную цифру даём после расчёта.</p>
+            <h3 class="capacity__title">Металлоёмкость здания</h3>
+            <p class="capacity__lead">Оценка по габаритам, высоте, снеговому и ветровому району. Считаем удельный расход металла на квадратный метр и общую массу каркаса.</p>
           </div>
 
-          <div class="capacity__body">
+          <div class="capacity__body capacity__body--grid">
             <label class="calc__label">
-              <span>Тип объекта</span>
-              <select class="calc__select" id="cap-type">
-                <option value="35,50">Склад, логистика</option>
-                <option value="50,80" selected>Производственный цех</option>
-                <option value="45,65">Торговый центр, офис</option>
-                <option value="20,35">Навес, эстакада</option>
-                <option value="60,90">Спортивный объект, большой пролёт</option>
+              <span>Длина, м</span>
+              <input id="cap-length" type="number" min="6" step="1" value="60" inputmode="numeric" />
+            </label>
+            <label class="calc__label">
+              <span>Ширина (пролёт), м</span>
+              <input id="cap-width" type="number" min="6" step="1" value="24" inputmode="numeric" />
+            </label>
+            <label class="calc__label">
+              <span>Высота до низа балок, м</span>
+              <input id="cap-height" type="number" min="3" step="0.5" value="8" inputmode="decimal" />
+            </label>
+            <label class="calc__label">
+              <span>Снеговой район</span>
+              <select class="calc__select" id="cap-snow">
+                <option value="0.5">I — 0,5 кН/м²</option>
+                <option value="1.0">II — 1,0 кН/м²</option>
+                <option value="1.5" selected>III — 1,5 кН/м²</option>
+                <option value="2.0">IV — 2,0 кН/м²</option>
+                <option value="2.5">V — 2,5 кН/м²</option>
+                <option value="3.0">VI — 3,0 кН/м²</option>
+                <option value="3.5">VII — 3,5 кН/м²</option>
+                <option value="4.0">VIII — 4,0 кН/м²</option>
               </select>
             </label>
-
             <label class="calc__label">
-              <span>Площадь, м²</span>
-              <input id="cap-area" type="number" min="0" step="10" value="1000" inputmode="numeric" />
+              <span>Ветровой район</span>
+              <select class="calc__select" id="cap-wind">
+                <option value="0.17">I — 0,17 кПа</option>
+                <option value="0.30">II — 0,30 кПа</option>
+                <option value="0.38" selected>III — 0,38 кПа</option>
+                <option value="0.48">IV — 0,48 кПа</option>
+                <option value="0.60">V — 0,60 кПа</option>
+                <option value="0.73">VI — 0,73 кПа</option>
+                <option value="0.85">VII — 0,85 кПа</option>
+              </select>
             </label>
-
             <label class="calc__label">
-              <span>Расход, кг/м²</span>
-              <input id="cap-rate" type="number" min="5" step="1" value="65" inputmode="numeric" />
+              <span>Мостовые краны</span>
+              <select class="calc__select" id="cap-crane">
+                <option value="0" selected>Без кранов</option>
+                <option value="6">До 10 т</option>
+                <option value="12">10–20 т</option>
+                <option value="20">Свыше 20 т</option>
+              </select>
             </label>
           </div>
 
           <div class="capacity__result">
             <div>
-              <p class="capacity__value"><span id="cap-tons">65</span> <em>т</em></p>
-              <p class="capacity__sub" id="cap-sub">≈ 65 кг/м² · 1 000 м²</p>
+              <p class="capacity__value"><span id="cap-tons">0</span> <em>т</em></p>
+              <p class="capacity__sub" id="cap-sub">—</p>
             </div>
             <a class="btn btn--primary" href="#request">Уточнить по проекту</a>
           </div>
+
+          <ul class="capacity__stats">
+            <li><span>Удельный расход</span><b id="cap-rate-out">—</b></li>
+            <li><span>Площадь</span><b id="cap-area-out">—</b></li>
+            <li><span>Разброс оценки</span><b id="cap-range">±15 %</b></li>
+          </ul>
+
+          <p class="capacity__note">Модель: кг/м² = 26 + 0,6 · пролёт + 6,0 · S<sub>сн</sub> + 4,0 · W<sub>в</sub> · H + поправка на краны. Оценка предварительная, точность ±15 %, не заменяет расчёт по СП 16.13330 и СП 20.13330.</p>
         </div>
 
         <div class="beam">
@@ -1077,7 +1111,7 @@
     </figure>
   </dialog>
 
-  <script src="assets/assortment.js?v20261210a"></script>
-  <script src="script.js?v20261210a"></script>
+  <script src="assets/assortment.js?v=20261210b"></script>
+  <script src="script.js?v=20261210b"></script>
 </body>
 </html>

@@ -2634,3 +2634,38 @@ body {
 @media (max-width: 560px) {
   .beam { padding: 20px; }
 }
+
+.capacity__body--grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.capacity__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.capacity__stats li {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  font-size: 13px;
+  color: #9fadb9;
+}
+.capacity__stats b { color: #fff; font-weight: 700; white-space: nowrap; }
+.capacity__note {
+  margin: 16px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #7f8d9c;
+}
+@media (max-width: 1080px) {
+  .capacity__body--grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .capacity__body--grid { grid-template-columns: 1fr; }
+  .capacity__stats { grid-template-columns: 1fr; }
+}
