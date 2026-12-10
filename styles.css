@@ -2715,7 +2715,7 @@ body {
   letter-spacing: 0.02em;
 }
 .direction h3 {
-  margin: 18px 0 10px;
+  margin: 0 0 10px;
   font-size: 21px;
   line-height: 1.22;
   font-weight: 800;
@@ -2991,4 +2991,53 @@ body {
   font-size: clamp(19px, 1.9vw, 24px);
   letter-spacing: -0.02em;
   line-height: 1.15;
+}
+
+/* ---------- Миниатюры направлений ---------- */
+.direction__thumb {
+  display: block;
+  margin: 16px 0 16px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #0e1318;
+}
+.direction__thumb img {
+  display: block;
+  width: 100%;
+  height: 148px;
+  object-fit: cover;
+  opacity: 0.9;
+  transition: opacity 0.2s ease, transform 0.4s ease;
+}
+.direction:hover .direction__thumb img { opacity: 1; transform: scale(1.03); }
+
+/* ---------- Галерея расчётов ---------- */
+.calc-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0 0 26px;
+}
+.calc-gallery__item {
+  margin: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.03);
+}
+.calc-gallery__item img {
+  display: block;
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+}
+.calc-gallery__item figcaption {
+  padding: 12px 14px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: #9fadb9;
+}
+@media (max-width: 900px) {
+  .calc-gallery { grid-template-columns: 1fr; }
+  .calc-gallery__item img { height: auto; }
 }
