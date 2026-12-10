@@ -744,6 +744,68 @@
     calc();
   })();
 
+
+  /* ---------- Балка: прогиб и подбор сечения ---------- */
+  (function () {
+    const ASSORT = window.STALPRO_ASSORTMENT || {};
+    const select = document.getElementById("beam-profile");
+    const span = document.getElementById("beam-span");
+    const load = document.getElementById("beam-load");
+    if (!select || !span || !load || !ASSORT.ibeam) return;
+
+    const ITEMS = ASSORT.ibeam.items.filter((i) => i.Ix && i.Wx);
+    const SORTED = ITEMS.slice().sort((a, b) => a.Wx - b.Wx);
+
+    const outF = document.getElementById("beam-deflection");
+    const outFNote = document.getElementById("beam-deflection-note");
+    const outMin = document.getElementById("beam-min");
+    const outMinNote = document.getElementById("beam-min-note");
+    const outMass = document.getElementById("beam-mass");
+
+    const fmt = (n, d) => n.toLocaleString("ru-RU", { minimumFractionDigits: d, maximumFractionDigits: d });
+
+    select.innerHTML = SORTED.map((i) => '<option value="' + i.n + '">' + i.n + " — Ix " + fmt(i.Ix, 0) + " см⁴</option>").join("");
+    select.value = "20Б1";
+
+    function calc() {
+      const L = Math.max(0, parseFloat(span.value) || 0);
+      const q = Math.max(0, parseFloat(load.value) || 0);
+      if (!L || !q) {
+        outF.textContent = "—";
+        outMin.textContent = "—";
+        outMass.textContent = "—";
+        return;
+      }
+
+      const item = ITEMS.find((i) => i.n === select.value) || ITEMS[0];
+      const Lmm = L * 1000;
+      const qNmm = q; // кН/м == Н/мм
+      const f = (5 * qNmm * Math.pow(Lmm, 4)) / (384 * 206000 * (item.Ix * 1e4));
+      const norm = Lmm / 250;
+
+      outF.textContent = fmt(f, 1) + " мм";
+      outF.classList.toggle("is-good", f <= norm);
+      outF.classList.toggle("is-bad", f > norm);
+      outFNote.textContent = "норма " + fmt(norm, 1) + " мм (L/250) · " + (f <= norm ? "проходит" : "не проходит");
+
+      const M = (q * L * L) / 8; // кН·м
+      const Wreq = (M * 1e6) / (240 * 1000); // см³
+      const BEAMS = SORTED.filter((i) => /^\d+Б\d/.test(i.n));
+      const fit = BEAMS.find((i) => {
+        if (i.Wx < Wreq) return false;
+        const fi = (5 * qNmm * Math.pow(Lmm, 4)) / (384 * 206000 * (i.Ix * 1e4));
+        return fi <= norm;
+      });
+      outMin.textContent = fit ? fit.n : "нет в сортаменте";
+      outMinNote.textContent = "W ≥ " + fmt(Wreq, 1) + " см³ и прогиб ≤ " + fmt(norm, 1) + " мм";
+      outMass.textContent = fmt(item.m * L, 0) + " кг";
+    }
+
+    [select, span, load].forEach((el) => el.addEventListener("input", calc));
+    [select].forEach((el) => el.addEventListener("change", calc));
+    calc();
+  })();
+
   /* ---------- Слайдер «Подход» ---------- */
   document.querySelectorAll("[data-slider], #approach-slider").forEach((slider) => {
     const track = slider.querySelector(".slider__track");

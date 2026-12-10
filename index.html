@@ -611,6 +611,48 @@
           </div>
         </div>
 
+        <div class="beam">
+          <div class="capacity__head">
+            <h3 class="capacity__title">Балка: прогиб и подбор сечения</h3>
+            <p class="capacity__lead">Шарнирно опёртая балка под равномерной нагрузкой. Считаем прогиб по СП 20.13330 и подбираем минимальный двутавр по прочности.</p>
+          </div>
+
+          <div class="capacity__body">
+            <label class="calc__label">
+              <span>Профиль</span>
+              <select class="calc__select" id="beam-profile"></select>
+            </label>
+            <label class="calc__label">
+              <span>Пролёт, м</span>
+              <input id="beam-span" type="number" min="0.5" step="0.1" value="6" inputmode="decimal" />
+            </label>
+            <label class="calc__label">
+              <span>Нагрузка, кН/м</span>
+              <input id="beam-load" type="number" min="0.1" step="0.5" value="10" inputmode="decimal" />
+            </label>
+          </div>
+
+          <div class="beam__results">
+            <div class="beam__card">
+              <span class="beam__label">Прогиб</span>
+              <b id="beam-deflection">0 мм</b>
+              <span class="beam__sub" id="beam-deflection-note">—</span>
+            </div>
+            <div class="beam__card">
+              <span class="beam__label">Минимальный двутавр</span>
+              <b id="beam-min">—</b>
+              <span class="beam__sub" id="beam-min-note">—</span>
+            </div>
+            <div class="beam__card">
+              <span class="beam__label">Масса балки</span>
+              <b id="beam-mass">0 кг</b>
+              <span class="beam__sub" id="beam-mass-note">по всей длине</span>
+            </div>
+          </div>
+
+          <p class="capacity__note">Справочно: Ry = 240 МПа, E = 206 000 МПа, норма прогиба L/250. Нагрузка — нормативная, без коэффициентов. Для расчёта по проекту пришлите схему.</p>
+        </div>
+
         <p class="calc__source">Сортамент приведён по действующим стандартам: ГОСТ 35087-2024 (двутавры), ГОСТ 8240-97 (швеллеры), ГОСТ 8509-93 (уголки), ГОСТ 8239-89 (двутавры с уклоном полок), ГОСТ 30245-2003 (профильные трубы). ГОСТ 8240-2026 и ГОСТ 8509-2026 вводятся с 01.04.2027, ГОСТ 8239-89 действует до 15.06.2027.</p>
       </div>
     </section>
