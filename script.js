@@ -714,6 +714,49 @@
   })();
 
 
+  /* ---------- Угловой сварной шов ---------- */
+  (function () {
+    const kfEl = document.getElementById("weld-kf");
+    const lwEl = document.getElementById("weld-lw");
+    const elEl = document.getElementById("weld-electrode");
+    const mEl = document.getElementById("weld-method");
+    const stEl = document.getElementById("weld-steel");
+    if (!kfEl || !lwEl || !elEl || !mEl || !stEl) return;
+
+    const outN = document.getElementById("weld-n");
+    const outNote = document.getElementById("weld-note");
+    const outNf = document.getElementById("weld-nf");
+    const outNfNote = document.getElementById("weld-nf-note");
+    const outNz = document.getElementById("weld-nz");
+    const outNzNote = document.getElementById("weld-nz-note");
+
+    const fmt = (n, d) => n.toLocaleString("ru-RU", { minimumFractionDigits: d, maximumFractionDigits: d });
+
+    function calc() {
+      const kf = Math.max(0, parseFloat(kfEl.value) || 0);
+      const lw = Math.max(0, parseFloat(lwEl.value) || 0);
+      const Rwf = parseFloat(elEl.value);
+      const [bf, bz] = mEl.value.split(",").map(Number);
+      const Run = parseFloat(stEl.value);
+      const Rwz = 0.45 * Run;
+
+      const Nf = (bf * kf * lw * Rwf) / 1000;
+      const Nz = (bz * kf * lw * Rwz) / 1000;
+      const N = Math.min(Nf, Nz);
+
+      outN.textContent = fmt(N, 1) + " кН";
+      outNote.textContent = Nf <= Nz ? "определяет металл шва" : "определяет граница сплавления";
+      outNf.textContent = fmt(Nf, 1) + " кН";
+      outNfNote.textContent = "βf " + fmt(bf, 2) + " · Rwf " + fmt(Rwf, 0) + " МПа";
+      outNz.textContent = fmt(Nz, 1) + " кН";
+      outNzNote.textContent = "βz " + fmt(bz, 2) + " · Rwz " + fmt(Rwz, 1) + " МПа";
+    }
+
+    [kfEl, lwEl].forEach((el) => el.addEventListener("input", calc));
+    [elEl, mEl, stEl].forEach((el) => el.addEventListener("change", calc));
+    calc();
+  })();
+
   /* ---------- Балка: прогиб и подбор сечения ---------- */
   (function () {
     const ASSORT = window.STALPRO_ASSORTMENT || {};

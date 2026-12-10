@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261210b" />
+  <link rel="stylesheet" href="styles.css?v=20261210c" />
 </head>
 <body>
   <!-- Фоновый видеоряд из визуалов узлов -->
@@ -687,6 +687,69 @@
           <p class="capacity__note">Справочно: Ry = 240 МПа, E = 206 000 МПа, норма прогиба L/250. Нагрузка — нормативная, без коэффициентов. Для расчёта по проекту пришлите схему.</p>
         </div>
 
+        <div class="beam weld">
+          <div class="capacity__head">
+            <h3 class="capacity__title">Угловой сварной шов</h3>
+            <p class="capacity__lead">Несущая способность по металлу шва и по металлу границы сплавления — по СП 16.13330. Считаем оба условия и берём меньшее.</p>
+          </div>
+
+          <div class="capacity__body capacity__body--grid">
+            <label class="calc__label">
+              <span>Катет шва kf, мм</span>
+              <input id="weld-kf" type="number" min="3" step="1" value="6" inputmode="numeric" />
+            </label>
+            <label class="calc__label">
+              <span>Длина шва lw, мм</span>
+              <input id="weld-lw" type="number" min="20" step="10" value="200" inputmode="numeric" />
+            </label>
+            <label class="calc__label">
+              <span>Тип электрода</span>
+              <select class="calc__select" id="weld-electrode">
+                <option value="180" selected>Э42 — 180 МПа</option>
+                <option value="200">Э46 — 200 МПа</option>
+                <option value="215">Э50 — 215 МПа</option>
+                <option value="240">Э60 — 240 МПа</option>
+              </select>
+            </label>
+            <label class="calc__label">
+              <span>Способ сварки</span>
+              <select class="calc__select" id="weld-method">
+                <option value="0.7,1.0" selected>Ручная — βf 0,7 / βz 1,0</option>
+                <option value="0.8,1.0">Полуавтомат — βf 0,8 / βz 1,0</option>
+                <option value="1.1,1.15">Автомат под флюсом — βf 1,1 / βz 1,15</option>
+              </select>
+            </label>
+            <label class="calc__label">
+              <span>Марка стали</span>
+              <select class="calc__select" id="weld-steel">
+                <option value="370" selected>С245 / С255 — Run 370 МПа</option>
+                <option value="490">С345 / С355 — Run 490 МПа</option>
+                <option value="510">С390 — Run 510 МПа</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="beam__results">
+            <div class="beam__card">
+              <span class="beam__label">Несущая способность</span>
+              <b id="weld-n">0 кН</b>
+              <span class="beam__sub" id="weld-note">—</span>
+            </div>
+            <div class="beam__card">
+              <span class="beam__label">По металлу шва</span>
+              <b id="weld-nf">0 кН</b>
+              <span class="beam__sub" id="weld-nf-note">—</span>
+            </div>
+            <div class="beam__card">
+              <span class="beam__label">По границе сплавления</span>
+              <b id="weld-nz">0 кН</b>
+              <span class="beam__sub" id="weld-nz-note">—</span>
+            </div>
+          </div>
+
+          <p class="capacity__note">N = min(βf · kf · lw · Rwf ; βz · kf · lw · Rwz), где Rwz = 0,45 · Run, но не более табличных значений СП. Коэффициент условий работы γc = 1. Расчёт для угловых швов; тавровые и стыковые — по отдельным методикам.</p>
+        </div>
+
         <p class="calc__source">Сортамент приведён по действующим стандартам: ГОСТ 35087-2024 (двутавры), ГОСТ 8240-97 (швеллеры), ГОСТ 8509-93 (уголки), ГОСТ 8239-89 (двутавры с уклоном полок), ГОСТ 30245-2003 (профильные трубы). ГОСТ 8240-2026 и ГОСТ 8509-2026 вводятся с 01.04.2027, ГОСТ 8239-89 действует до 15.06.2027.</p>
       </div>
     </section>
@@ -1111,7 +1174,7 @@
     </figure>
   </dialog>
 
-  <script src="assets/assortment.js?v=20261210b"></script>
-  <script src="script.js?v=20261210b"></script>
+  <script src="assets/assortment.js?v=20261210c"></script>
+  <script src="script.js?v=20261210c"></script>
 </body>
 </html>
