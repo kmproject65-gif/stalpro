@@ -1093,7 +1093,6 @@ button { font-family: inherit; }
 @keyframes pinPulse {
   0% { transform: scale(0.7); opacity: 1; }
   100% { transform: scale(1.6); opacity: 0; }
-}
 .map__credit {
   position: absolute;
   top: 10px;
@@ -3044,3 +3043,67 @@ body {
 }
 
 .tq-steps .tq-steps__num { color: #fff; }
+
+/* ---------- Металлическое лого ---------- */
+.logo__metal {
+  position: relative;
+  display: block;
+  width: 152px;
+  height: 54px;
+  background:
+    linear-gradient(102deg,
+      #55616d 0%,
+      #97a6b4 14%,
+      #e6eef5 27%,
+      #7b8b99 38%,
+      #c9d6e1 50%,
+      #f2f7fb 58%,
+      #8494a2 70%,
+      #d3dfe8 84%,
+      #5d6a76 100%);
+  -webkit-mask-image: url("assets/logo.png");
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: left center;
+  -webkit-mask-size: contain;
+  mask-image: url("assets/logo.png");
+  mask-repeat: no-repeat;
+  mask-position: left center;
+  mask-size: contain;
+  -webkit-mask-mode: alpha;
+  mask-mode: alpha;
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.9)) drop-shadow(0 1px 2px rgba(18, 26, 34, 0.25));
+  transition: filter 0.25s ease;
+}
+
+/* блик, идущий слева направо */
+.logo__shine {
+  position: absolute;
+  inset: 0;
+  display: block;
+  background: linear-gradient(100deg,
+      transparent 30%,
+      rgba(255, 255, 255, 0.15) 42%,
+      rgba(255, 255, 255, 0.95) 50%,
+      rgba(255, 255, 255, 0.15) 58%,
+      transparent 70%);
+  background-size: 260% 100%;
+  background-repeat: no-repeat;
+  background-position: -160% 0;
+  animation: logoShine 4.6s cubic-bezier(0.45, 0.05, 0.35, 1) infinite;
+  mix-blend-mode: screen;
+}
+
+@keyframes logoShine {
+  0%   { background-position: -160% 0; }
+  18%  { background-position: -160% 0; }
+  46%  { background-position: 260% 0; }
+  100% { background-position: 260% 0; }
+}
+
+.logo:hover .logo__metal {
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.9)) drop-shadow(0 2px 6px rgba(11, 165, 224, 0.45));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo__shine { animation: none; opacity: 0; }
+}
