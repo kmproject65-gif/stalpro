@@ -812,7 +812,7 @@
     if (!select || !span || !load || !ASSORT.ibeam) return;
 
     const ITEMS = (ASSORT.ibeam ? ASSORT.ibeam.items : []).filter((i) => i.Ix && i.Wx);
-    const SORTED = ITEMS.slice().sort((a, b) => a.Wx - b.Wx);
+    const BY_WX = ITEMS.slice().sort((a, b) => a.Wx - b.Wx);
 
     const outF = document.getElementById("beam-deflection");
     const outFNote = document.getElementById("beam-deflection-note");
@@ -822,14 +822,33 @@
 
     const fmt = (n, d) => n.toLocaleString("ru-RU", { minimumFractionDigits: d, maximumFractionDigits: d });
 
-    if (!SORTED.length) {
+    if (!ITEMS.length) {
       select.innerHTML = '<option value="">Нет данных — обновите страницу</option>';
       select.disabled = true;
       return;
     }
 
-    select.innerHTML = SORTED.map((i) => '<option value="' + i.n + '">' + i.n + " — Ix " + fmt(i.Ix, 0) + " см⁴</option>").join("");
-    if (SORTED.some((i) => i.n === "20Б1")) select.value = "20Б1";
+    // порядок сортамента: Б, Ш, К, С, ДБ, ДК — как в ГОСТ
+    const TYPE_NAMES = { "Б": "Б — нормальные", "Ш": "Ш — широкополочные", "К": "К — колонные", "С": "С — специальные", "ДБ": "ДБ — дополнительная серия", "ДК": "ДК — дополнительная колонная" };
+    const option = (i) => '<option value="' + i.n + '">' + i.n + " — Ix " + fmt(i.Ix, 0) + " см⁴</option>";
+    const buckets = new Map();
+    ITEMS.forEach((i) => {
+      const m = /^\d+([А-Я]+)\d/.exec(i.n);
+      const key = m ? m[1] : "";
+      if (!buckets.has(key)) buckets.set(key, []);
+      buckets.get(key).push(i);
+    });
+
+    if (buckets.size > 1) {
+      let html = "";
+      buckets.forEach((list, key) => {
+        html += '<optgroup label="' + (TYPE_NAMES[key] || key || "Профили") + " · " + list.length + '">' + list.map(option).join("") + "</optgroup>";
+      });
+      select.innerHTML = html;
+    } else {
+      select.innerHTML = ITEMS.map(option).join("");
+    }
+    if (ITEMS.some((i) => i.n === "20Б1")) select.value = "20Б1";
 
     function calc() {
       const L = Math.max(0, parseFloat(span.value) || 0);
@@ -854,7 +873,7 @@
 
       const M = (q * L * L) / 8; // кН·м
       const Wreq = (M * 1e6) / (240 * 1000); // см³
-      const BEAMS = SORTED.filter((i) => /^\d+Б\d/.test(i.n));
+      const BEAMS = BY_WX.filter((i) => /^\d+Б\d/.test(i.n));
       const fit = BEAMS.find((i) => {
         if (i.Wx < Wreq) return false;
         const fi = (5 * qNmm * Math.pow(Lmm, 4)) / (384 * 206000 * (i.Ix * 1e4));
