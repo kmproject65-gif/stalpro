@@ -34,7 +34,7 @@
   --shadow-lg: 0 40px 80px -40px rgba(27, 31, 36, 0.45);
 
   --container: 1180px;
-  --header-h: 84px;
+  --header-h: 96px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --font: "Manrope", "Inter", -apple-system, "Segoe UI", system-ui, sans-serif;
 }
@@ -220,7 +220,7 @@ button { font-family: inherit; }
 }
 
 .logo { display: inline-flex; align-items: center; flex-shrink: 0; }
-.logo img { width: 152px; height: auto; }
+.logo img { width: 230px; height: auto; }
 
 .nav { margin-left: auto; }
 .nav__list { display: flex; align-items: center; gap: 2px; }
@@ -2043,7 +2043,7 @@ body {
 .logo__plate img {
   position: relative;
   z-index: 1;
-  width: 196px;
+  width: 230px;
   height: auto;
   filter: saturate(1.5) contrast(1.15) brightness(1.02);
 }
@@ -2101,7 +2101,7 @@ body {
 .logo__sparks i:nth-child(15) { --x: 2%;   --y: 26%;  --dx: -22px; --dy: -10px; animation-delay: 0.57s; }
 .logo__sparks i:nth-child(16) { --x: 88%;  --y: 10%;  --dx: 20px;  --dy: -18px; animation-delay: 0.61s; }
 .logo__sparks i:nth-child(n+9) { width: 3px; height: 3px; }
-@media (max-width: 1280px) { .logo__plate img { width: 168px; } }
+@media (max-width: 1280px) { .logo__plate img { width: 184px; } }
 
 @keyframes sparkFly {
   0% { opacity: 0; transform: translate(0, 0) scale(0.5); }
@@ -2117,7 +2117,7 @@ body {
 }
 
 @media (max-width: 860px) {
-  .logo__plate img { width: 148px; }
+  .logo__plate img { width: 150px; }
   .logo__sparks { inset: -14px -16px; }
   .objects__group-head { flex-direction: column; align-items: flex-start; gap: 4px; }
   .objects__hint { text-align: left; }
@@ -3048,12 +3048,15 @@ body {
 .logo__frame {
   position: relative;
   display: inline-block;
+  flex: 0 0 auto;
   line-height: 0;
 }
 
 .logo__img {
   display: block;
-  width: 190px;
+  flex: 0 0 auto;
+  width: 230px;
+  max-width: none;
   height: auto;
   filter: saturate(1.35) contrast(1.06);
 }
@@ -3062,8 +3065,8 @@ body {
   position: absolute;
   top: 0;
   left: 0;
-  width: 190px;
-  height: 67px;
+  width: 230px;
+  height: 66px;
   pointer-events: none;
   background: url("assets/logo-white.png") left center / contain no-repeat;
   -webkit-mask-image: linear-gradient(100deg, transparent 36%, #000 47%, #000 53%, transparent 64%);
@@ -3087,12 +3090,18 @@ body {
 }
 
 @media (max-width: 1200px) {
-  .logo__img, .logo__shine { width: 168px; height: 59px; }
+  .logo__img, .logo__shine { width: 184px; height: 53px; }
 }
 @media (max-width: 860px) {
-  .logo__img, .logo__shine { width: 148px; height: 52px; }
+  .logo__img, .logo__shine { width: 150px; height: 43px; }
+  :root { --header-h: 72px; }
+  .logo__plate img { width: 150px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .logo__shine { animation: none; opacity: 0; }
 }
+
+/* лого не сжимается флексом */
+.logo, .logo__plate { flex-shrink: 0; }
+.logo__plate img { max-width: none; }
