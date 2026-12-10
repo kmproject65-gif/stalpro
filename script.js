@@ -753,7 +753,7 @@
     const load = document.getElementById("beam-load");
     if (!select || !span || !load || !ASSORT.ibeam) return;
 
-    const ITEMS = ASSORT.ibeam.items.filter((i) => i.Ix && i.Wx);
+    const ITEMS = (ASSORT.ibeam ? ASSORT.ibeam.items : []).filter((i) => i.Ix && i.Wx);
     const SORTED = ITEMS.slice().sort((a, b) => a.Wx - b.Wx);
 
     const outF = document.getElementById("beam-deflection");
@@ -764,8 +764,14 @@
 
     const fmt = (n, d) => n.toLocaleString("ru-RU", { minimumFractionDigits: d, maximumFractionDigits: d });
 
+    if (!SORTED.length) {
+      select.innerHTML = '<option value="">Нет данных — обновите страницу</option>';
+      select.disabled = true;
+      return;
+    }
+
     select.innerHTML = SORTED.map((i) => '<option value="' + i.n + '">' + i.n + " — Ix " + fmt(i.Ix, 0) + " см⁴</option>").join("");
-    select.value = "20Б1";
+    if (SORTED.some((i) => i.n === "20Б1")) select.value = "20Б1";
 
     function calc() {
       const L = Math.max(0, parseFloat(span.value) || 0);
