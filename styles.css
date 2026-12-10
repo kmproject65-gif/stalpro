@@ -2986,3 +2986,9 @@ body {
 @media (max-width: 860px) {
   .phases__grid { grid-template-columns: 1fr; }
 }
+
+.hero__facts .hero__fact-wide {
+  font-size: clamp(19px, 1.9vw, 24px);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
