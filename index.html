@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261211c" />
+  <link rel="stylesheet" href="styles.css?v=20261211d" />
 </head>
 <body>
   <!-- Фоновый видеоряд из визуалов узлов -->
@@ -128,27 +128,48 @@
       </div>
     </section>
 
-    <!-- FUNNEL -->
-    <section class="funnel" aria-label="Как получить расчёт">
-      <div class="container funnel__inner">
-        <ol class="funnel__steps">
-          <li>
-            <span class="funnel__num">01</span>
-            <strong>Пришлите чертежи</strong>
-            <span>КМ, архитектуру или эскиз — PDF, DWG, ZIP</span>
-          </li>
-          <li>
-            <span class="funnel__num">02</span>
-            <strong>Считаем объём</strong>
-            <span>Металлоёмкость, трудозатраты, состав работ</span>
-          </li>
-          <li>
-            <span class="funnel__num">03</span>
-            <strong>КП за 24 часа</strong>
-            <span>Стоимость, сроки и что входит в комплект</span>
-          </li>
-        </ol>
-        <a class="btn btn--primary" href="#request">Отправить чертежи</a>
+    <!-- INTRO -->
+    <section class="section section--dark" id="about-design">
+      <div class="container">
+        <div class="section__head section__head--dark">
+          <div>
+            <p class="eyebrow">Проектирование</p>
+            <h2 class="section__title">Проект — это расчёт, а не картинка</h2>
+          </div>
+          <p class="section__lead">Документация определяет, сколько металла уйдёт в каркас, как быстро его соберут и пройдёт ли объект экспертизу. Поэтому начинаем с расчёта, а не с чертежа.</p>
+        </div>
+
+        <div class="stages__grid">
+          <article class="stage">
+            <span class="stage__code">01</span>
+            <h3>Считаем, а не подбираем на глаз</h3>
+            <p>Расчётная схема, нагрузки и сейсмика, сечения и узлы. Каркас считаем методом конечных элементов, узлы — компонентным методом: находим баланс между надёжностью и стоимостью.</p>
+          </article>
+
+          <article class="stage">
+            <span class="stage__code">02</span>
+            <h3>Комплект сходится</h3>
+            <p>КМ, КМД, КЖ, АР и ПОС выходят из одной модели, поэтому завод и стройка не находят противоречий, а экспертиза — расхождений между разделами.</p>
+          </article>
+
+          <article class="stage">
+            <span class="stage__code">03</span>
+            <h3>Документация под задачу</h3>
+            <p>Проектная стадия П — для экспертизы и разрешения на строительство. Рабочая стадия Р — для завода и монтажа. Состав и глубину определяем под объект.</p>
+          </article>
+        </div>
+
+        <div class="stages__note">
+          <p><strong>Экономия в строительстве начинается на стадии проекта.</strong> В структуре затрат проектирование занимает около 3 %, а решения, заложенные в проект, определяют 46 % — стоимость материалов и металла.</p>
+          <ul class="stages__costs">
+          <li><b>46 %</b><span>строительные материалы</span></li>
+          <li><b>22 %</b><span>фонд оплаты труда</span></li>
+          <li><b>15 %</b><span>аренда машин и механизмов</span></li>
+          <li><b>12 %</b><span>сметная прибыль</span></li>
+          <li><b>3 %</b><span>проектные работы</span></li>
+          <li><b>2 %</b><span>инженерные изыскания</span></li>
+          </ul>
+          </div>
       </div>
     </section>
 
@@ -236,17 +257,6 @@
             </article>
           </div>
 
-          <div class="stages__note">
-            <p><strong>Экономия в строительстве начинается на стадии проекта.</strong> В структуре затрат проектирование занимает около 3 %, а решения, заложенные в проект, определяют 46 % — стоимость материалов и металла.</p>
-            <ul class="stages__costs">
-              <li><b>46 %</b><span>строительные материалы</span></li>
-              <li><b>22 %</b><span>фонд оплаты труда</span></li>
-              <li><b>15 %</b><span>аренда машин и механизмов</span></li>
-              <li><b>12 %</b><span>сметная прибыль</span></li>
-              <li><b>3 %</b><span>проектные работы</span></li>
-              <li><b>2 %</b><span>инженерные изыскания</span></li>
-            </ul>
-          </div>
         </div>
 
         <p class="next-link"><a href="#process">Дальше — как проходит работа ↓</a></p>
@@ -1307,7 +1317,7 @@
     </figure>
   </dialog>
 
-  <script src="assets/assortment.js?v=20261211c"></script>
-  <script src="script.js?v=20261211c"></script>
+  <script src="assets/assortment.js?v=20261211d"></script>
+  <script src="script.js?v=20261211d"></script>
 </body>
 </html>
