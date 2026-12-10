@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261211a" />
+  <link rel="stylesheet" href="styles.css?v=20261211b" />
 </head>
 <body>
   <!-- Фоновый видеоряд из визуалов узлов -->
@@ -64,7 +64,7 @@
           <span class="header__phone-label">Пн–Пт, 8:00–17:00</span>
           <span class="header__phone-number">+7 (4242) 60-85-45</span>
         </a>
-        <button class="btn btn--primary header__cta" type="button" data-open-quiz>Рассчитать стоимость</button>
+        <a class="btn btn--primary header__cta" href="#request">Технико-коммерческое предложение</a>
         <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav">
           <span></span><span></span><span></span>
         </button>
@@ -85,11 +85,11 @@
       <div class="container hero__inner">
         <div class="hero__content">
           <p class="eyebrow">КМ · КМД · КЖ · АР — проектирование по всей России</p>
-          <h1 class="hero__title">Чертежи, по которым <span class="accent">собирают</span></h1>
+          <h1 class="hero__title">От проекта до <span class="accent">завершённого объекта</span></h1>
           <p class="hero__lead">Разрабатываем КМ и КМД для заводов и монтажных организаций: считаем узлы, выпускаем деталировку из 3D-модели и сопровождаем до сборки. Пришлите чертежи — оценим объём и стоимость в течение рабочего дня.</p>
 
           <div class="hero__actions">
-            <button class="btn btn--primary btn--lg" type="button" data-open-quiz>Рассчитать стоимость</button>
+            <a class="btn btn--primary btn--lg" href="#request">Технико-коммерческое предложение</a>
             <a class="btn btn--ghost btn--lg" href="#request">Отправить чертежи</a>
           </div>
 
@@ -133,8 +133,8 @@
       <div class="container">
         <div class="section__head section__head--dark">
           <div>
-            <p class="eyebrow">Стадии</p>
-            <h2 class="section__title">От проекта до завершённого объекта</h2>
+            <p class="eyebrow">Стадии проекта</p>
+            <h2 class="section__title">КМ, КМД, П, Р — что входит в каждую</h2>
           </div>
           <p class="section__lead">Ведём объект по стадиям: КМ, КМД, П и Р. Каждая следующая опирается на предыдущую, поэтому документация сходится без переделок на стройке.</p>
         </div>
@@ -945,30 +945,24 @@
     <section class="section request" id="request">
       <div class="container request__inner">
         <div class="request__content">
-          <p class="eyebrow eyebrow--light">Расчёт за 24 часа</p>
-          <h2 class="request__title">Пришлите чертежи — посчитаем</h2>
-          <p class="request__lead">Оставьте контакты и приложите файлы: КМ, архитектуру или эскиз. Инженер уточнит детали и вернётся с вилкой стоимости и сроками в течение рабочего дня.</p>
+          <p class="eyebrow eyebrow--light">Технико-коммерческое предложение</p>
+          <h2 class="request__title">Технико-коммерческое предложение — за 24 часа</h2>
+          <p class="request__lead">Опишите объект — пришлём ориентир по стоимости, срокам и составу работ. Без звонков и навязчивых писем.</p>
 
-          <ul class="request__points">
+          <ol class="tq-steps">
             <li>
-              <span class="request__check" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-              </span>
-              Оценка задачи и вилка стоимости
+              <span class="tq-steps__num">1</span>
+              <div><b>Получаем заявку</b><span>Подключаем профильного руководителя направления</span></div>
             </li>
             <li>
-              <span class="request__check" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-              </span>
-              Понятный состав документации
+              <span class="tq-steps__num">2</span>
+              <div><b>Готовим ТКП</b><span>Срок, стоимость, состав работ — за 24 часа</span></div>
             </li>
             <li>
-              <span class="request__check" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-              </span>
-              Данные не передаём третьим лицам
+              <span class="tq-steps__num">3</span>
+              <div><b>Стартуем</b><span>Договор и постановка задач команде</span></div>
             </li>
-          </ul>
+          </ol>
 
           <div class="request__contacts">
             <a href="tel:+74242608545">+7 (4242) 60-85-45</a>
@@ -978,7 +972,7 @@
 
         <div class="request__form-wrap">
           <form class="form" id="lead-form" novalidate>
-            <h3 class="form__title">Заявка на расчёт</h3>
+            <h3 class="form__title">Заявка на ТКП</h3>
 
             <div class="field">
               <label for="name">Имя <span aria-hidden="true">*</span></label>
@@ -998,19 +992,45 @@
               <span class="field__error" data-error-for="email"></span>
             </div>
 
-            <div class="field">
-              <label for="service">Что нужно спроектировать</label>
-              <select id="service" name="service">
-                <option>Комплект документации</option>
-                <option>КМ — металлоконструкции</option>
-                <option>КМД — деталировка</option>
-                <option>КЖ — железобетон</option>
-                <option>АР — архитектура</option>
-                <option>ПЗУ — планировка участка</option>
-                <option>ПОС — организация строительства</option>
-                <option>РНС — разрешение на строительство</option>
-                <option>АН — авторский надзор</option>
-              </select>
+            <div class="form__row">
+              <div class="field">
+                <label for="object-type">Тип объекта</label>
+                <select id="object-type" name="object_type">
+                  <option>Промышленное здание</option>
+                  <option>Склад, логистика</option>
+                  <option>Торговый центр, офис</option>
+                  <option>Спортивный объект</option>
+                  <option>Водоснабжение, ВЗУ</option>
+                  <option>АПК, элеватор</option>
+                  <option>Объект ТЭК</option>
+                  <option>Другое</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="stage">Стадия</label>
+                <select id="stage" name="stage">
+                  <option>Не определена</option>
+                  <option>КМ — конструкции металлические</option>
+                  <option>КМД — деталировка</option>
+                  <option>П — проектная документация</option>
+                  <option>Р — рабочая документация</option>
+                  <option>Комплект целиком</option>
+                  <option>Консультация</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form__row">
+              <div class="field">
+                <label for="city">Город реализации</label>
+                <input type="text" id="city" name="city" placeholder="Например, Южно-Сахалинск" />
+              </div>
+
+              <div class="field">
+                <label for="company">Компания</label>
+                <input type="text" id="company" name="company" placeholder="ООО «…»" autocomplete="organization" />
+              </div>
             </div>
 
             <div class="field">
@@ -1031,7 +1051,7 @@
 
             <div class="field">
               <label for="comment">Задача</label>
-              <textarea id="comment" name="comment" rows="3" placeholder="Кратко: тип объекта, площадь, что уже есть"></textarea>
+              <textarea id="comment" name="comment" rows="3" placeholder="Площадь, назначение, особенности, что уже есть"></textarea>
             </div>
 
             <label class="checkbox">
@@ -1304,7 +1324,7 @@
     </figure>
   </dialog>
 
-  <script src="assets/assortment.js?v=20261211a"></script>
-  <script src="script.js?v=20261211a"></script>
+  <script src="assets/assortment.js?v=20261211b"></script>
+  <script src="script.js?v=20261211b"></script>
 </body>
 </html>
