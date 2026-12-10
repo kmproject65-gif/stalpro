@@ -615,9 +615,27 @@
         fields.hidden = true;
         fields.innerHTML = "";
         if (group) {
-          sizeSelect.innerHTML = group.items
-            .map((item) => '<option value="' + item.n + '">' + item.n + " — " + fmt(item.m, item.m < 10 ? 2 : 1) + " кг/м</option>")
-            .join("");
+          const TYPE_NAMES = { "Б": "Б — нормальные", "Ш": "Ш — широкополочные", "К": "К — колонные", "С": "С — специальные", "ДБ": "ДБ — дополнительная серия", "ДК": "ДК — дополнительная колонная" };
+          const option = (item) => '<option value="' + item.n + '">' + item.n + " — " + fmt(item.m, item.m < 10 ? 2 : 1) + " кг/м</option>";
+
+          const buckets = new Map();
+          group.items.forEach((item) => {
+            const match = /^\d+([А-Я]+)\d/.exec(item.n);
+            const key = match ? match[1] : "";
+            if (!buckets.has(key)) buckets.set(key, []);
+            buckets.get(key).push(item);
+          });
+
+          if (buckets.size > 1) {
+            let html = "";
+            buckets.forEach((list, key) => {
+              const title = TYPE_NAMES[key] || key || "Профили";
+              html += '<optgroup label="' + title + " · " + list.length + '">' + list.map(option).join("") + "</optgroup>";
+            });
+            sizeSelect.innerHTML = html;
+          } else {
+            sizeSelect.innerHTML = group.items.map(option).join("");
+          }
         }
       } else {
         const profile = PROFILES[value];
