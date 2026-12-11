@@ -253,6 +253,51 @@
     }
   });
 
+
+  /* ---------- Переключатель разделов КМ / КЖ ---------- */
+  function pluralSheets(n) {
+    if (n % 10 === 1 && n % 100 !== 11) return "лист";
+    if (n % 2 === 0 && n % 10 >= 2 && n % 10 <= 4 && !(n % 100 >= 12 && n % 100 <= 14)) return "листа";
+    if (n % 10 >= 2 && n % 10 <= 4 && !(n % 100 >= 12 && n % 100 <= 14)) return "листа";
+    return "листов";
+  }
+
+  document.addEventListener("click", function (e) {
+    var tab = e.target.closest(".project__switch button");
+    if (!tab) return;
+    var card = tab.closest(".project");
+    if (!card) return;
+    var code = tab.getAttribute("data-tab");
+
+    card.querySelectorAll(".project__switch button").forEach(function (b) {
+      b.setAttribute("aria-selected", b === tab ? "true" : "false");
+    });
+    card.querySelectorAll("[data-panel]").forEach(function (panel) {
+      panel.hidden = panel.getAttribute("data-panel") !== code;
+    });
+
+    var panel = card.querySelector('[data-panel="' + code + '"]');
+    if (!panel) return;
+    var openBtn = panel.querySelector("[data-gallery]");
+    var cover = card.querySelector(".project__cover");
+    if (!openBtn || !cover) return;
+
+    var key = openBtn.getAttribute("data-gallery");
+    var sheets = DATA[key] || [];
+    if (!sheets.length) return;
+
+    cover.setAttribute("data-gallery", key);
+    cover.setAttribute("data-index", "0");
+    var title = card.querySelector(".project__title");
+    var img = cover.querySelector("img");
+    img.src = sheets[0].src.replace("/gallery/", "/gallery/thumbs/");
+    img.alt = (title ? title.textContent.trim() : "") + " — " + (sheets[0].caption || "лист чертежа");
+    var count = cover.querySelector("[data-count]");
+    if (count) count.textContent = sheets.length + " " + pluralSheets(sheets.length);
+    var openLabel = openBtn.querySelector ? openBtn : null;
+    openBtn.textContent = "Смотреть " + sheets.length + " " + pluralSheets(sheets.length);
+  });
+
   window.addEventListener("resize", function () {
     if (viewer.hidden) return;
     var keepZoom = zoom;
