@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="app-3.css" />
+  <link rel="stylesheet" href="app-4.css" />
 </head>
 <body>
   <!-- Фоновый видеоряд из визуалов узлов -->
@@ -112,18 +112,18 @@
     </section>
 
     <!-- MARQUEE -->
-    <section class="marquee" aria-label="Разделы проектной документации">
+    <section class="marquee" aria-label="Разделы и услуги">
       <div class="container marquee__inner">
-        <span class="marquee__label">Разделы</span>
+        <span class="marquee__label">Разделы и услуги</span>
         <ul class="marquee__list">
-          <li>КМ</li>
-          <li>КМД</li>
-          <li>КЖ</li>
-          <li>АР</li>
-          <li>ПЗУ</li>
-          <li>ПОС</li>
-          <li>РНС</li>
-          <li>АН</li>
+          <li><a href="#dir-km" aria-label="КМ — конструкции металлические: каркасы, фермы, связи">КМ</a></li>
+          <li><a href="#dir-kmd" aria-label="КМД — деталировка и монтажные схемы">КМД</a></li>
+          <li><a href="#dir-kzh" aria-label="КЖ — конструкции железобетонные">КЖ</a></li>
+          <li><a href="#dir-ar" aria-label="АР — архитектурные решения">АР</a></li>
+          <li><a href="#dir-pzu" aria-label="ПЗУ — план организации земельного участка">ПЗУ</a></li>
+          <li><a href="#dir-pos" aria-label="ПОС — проект организации строительства">ПОС</a></li>
+          <li><a href="documents.html#docs" aria-label="РНС — разрешение на строительство: порядок действий">РНС</a></li>
+          <li><a href="#dir-an" aria-label="АН — авторский надзор и обследование">АН</a></li>
         </ul>
       </div>
     </section>
@@ -189,7 +189,8 @@
             <span class="direction__label">Конструкции</span>
             <span class="direction__num">01</span>
             <span class="direction__thumb"><img src="assets/struct/km.jpg?v=2" alt="Узел стального каркаса с болтовым соединением" width="600" height="400" loading="lazy" /></span><h3>Конструкции металлические и деталировочные</h3>
-            <p>КМ и КМД: каркасы, фермы, связи, площадки обслуживания. Считаем узлы с учётом сейсмики, выпускаем деталировку для завода из 3D-модели Tekla.</p>
+            <p id="dir-km"><strong>КМ</strong> — каркасы, фермы, связи, площадки обслуживания. Расчёт с учётом сейсмики.</p>
+            <p id="dir-kmd"><strong>КМД</strong> — деталировка для завода, монтажные схемы и ведомости из 3D-модели Tekla.</p>
             <a class="direction__link" href="#works">Смотреть проекты →</a>
           </article>
 
@@ -201,7 +202,7 @@
             <a class="direction__link" href="#request">Обсудить →</a>
           </article>
 
-          <article class="direction">
+          <article class="direction" id="dir-pos">
             <span class="direction__label">Организация</span>
             <span class="direction__num">03</span>
             <span class="direction__thumb"><img src="assets/struct/montazh-karkasa.jpg?v=2" alt="Монтаж стального каркаса краном на объекте" width="600" height="400" loading="lazy" /></span><h3>ППР, ПОС и&nbsp;технологические карты</h3>
@@ -209,7 +210,7 @@
             <a class="direction__link" href="#request">Обсудить →</a>
           </article>
 
-          <article class="direction">
+          <article class="direction" id="dir-kzh">
             <span class="direction__label">Железобетон</span>
             <span class="direction__num">04</span>
             <span class="direction__thumb"><img src="assets/struct/kj.jpg?v=2" alt="Армирование узла сопряжения колонны и плиты" width="600" height="400" loading="lazy" /></span><h3>Конструкции железобетонные</h3>
@@ -221,11 +222,12 @@
             <span class="direction__label">Архитектура</span>
             <span class="direction__num">05</span>
             <span class="direction__thumb"><img src="assets/struct/ar.jpg?v=2" alt="Архитектурный элемент из литого металла" width="600" height="400" loading="lazy" /></span><h3>АР, ПЗУ и разрешения</h3>
-            <p>Планировки, фасады, посадка здания на рельеф, благоустройство и получение разрешения на строительство.</p>
+            <p id="dir-ar"><strong>АР</strong> — планировки, фасады, разрезы, ведомости отделки.</p>
+            <p id="dir-pzu"><strong>ПЗУ</strong> — посадка здания на рельеф, проезды, благоустройство, разрешение на строительство.</p>
             <a class="direction__link" href="#request">Обсудить →</a>
           </article>
 
-          <article class="direction">
+          <article class="direction" id="dir-an">
             <span class="direction__label">Надзор</span>
             <span class="direction__num">06</span>
             <span class="direction__thumb"><img src="assets/struct/osmotr-uzla.jpg?v=2" alt="Осмотр конструкции на объекте" width="600" height="400" loading="lazy" /></span><h3>Авторский надзор и обследование</h3>
@@ -430,158 +432,317 @@
       <div class="container">
         <div class="section__head section__head--dark">
           <div>
-            <p class="eyebrow">Выполненные объекты</p>
-            <h2 class="section__title">Каркасы, которые уже собраны</h2>
+            <p class="eyebrow">Выполненные проекты</p>
+            <h2 class="section__title">Выполненные проекты</h2>
           </div>
-          <p class="section__lead">Две группы проектов: КМ и КЖ — что и насколько сложно было спроектировать; КМД — что уходило на завод и сколько отправочных марок. Нажмите на картинку, чтобы открыть галерею листов.</p>
+          <p class="section__lead">Чертежи подтверждают состав документации по объектам — от каркасов и фундаментов до деталировки. Нажмите на лист, чтобы открыть его целиком и рассмотреть обозначения.</p>
         </div>
 
         <div class="objects__group-head">
-          <h3 class="objects__group">КМ — металлоконструкции</h3>
-          <p class="objects__hint">Сложность объекта и конструктивные особенности</p>
+          <h3 class="objects__group">Объекты — КМ, КМД, КЖ и КР</h3>
+          <p class="objects__hint">Масса металла, класс бетона, число отправочных марок — по спецификациям комплектов</p>
         </div>
 
-        <div class="objects">
-          <article class="object">
-            <button class="object__media" type="button" data-images="assets/objects/mfc-1.jpg|assets/objects/mfc-2.jpg|assets/objects/mfc-3.jpg" data-captions="Аксонометрия каркаса|Схемы по осям|Узлы 3–5" aria-label="Открыть галерею: Многофункциональный комплекс">
-              <img src="assets/objects/mfc-1.jpg" alt="Многофункциональный комплекс — аксонометрия каркаса" width="1500" height="1067" loading="lazy" />
-              <span class="object__count">3 листа</span>
-            </button>
-            <div class="object__body">
-              <span class="object__tag">КМ · 23 листа</span>
-              <h3>Многофункциональный комплекс</h3>
-              <p>Одноэтажный цех с административно-бытовой пристройкой. Каркас запроектирован под монтаж без остановки соседних производств.</p>
-              <dl class="object__stats"><div><dt>Металл</dt><dd>172 т</dd></div><div><dt>Марок</dt><dd>28</dd></div><div><dt>Высота</dt><dd>до 12 м</dd></div></dl>
-              <p class="object__note"><strong>Конструктив:</strong> рамно-связевой каркас, стропильные фермы, фахверк. <strong>Сложность:</strong> средняя — два пролёта, антресоль и пристройка.</p>
-            </div>
-          </article>
-
-          <article class="object">
-            <button class="object__media" type="button" data-images="assets/objects/tsc-1.jpg|assets/objects/tsc-2.jpg|assets/objects/tsc-3.jpg" data-captions="Аксонометрия каркаса|Схемы каркаса|Узлы 1–2" aria-label="Открыть галерею: Торгово-складской комплекс">
-              <img src="assets/objects/tsc-1.jpg" alt="Торгово-складской комплекс — аксонометрия каркаса" width="1500" height="1067" loading="lazy" />
-              <span class="object__count">3 листа</span>
-            </button>
-            <div class="object__body">
-              <span class="object__tag">КМ · 38 листов</span>
-              <h3>Торгово-складской комплекс</h3>
-              <p>Три блока в одном комплекте: торговый зал, склад и технические помещения. Каркас увязан с генпланом и проездами.</p>
-              <dl class="object__stats"><div><dt>Металл</dt><dd>140 т</dd></div><div><dt>Марок</dt><dd>25</dd></div><div><dt>Блоков</dt><dd>3</dd></div></dl>
-              <p class="object__note"><strong>Конструктив:</strong> четырёхпролётная схема, покрытие по прогонам из профлиста, парапеты и фахверк. <strong>Сложность:</strong> высокая — три блока с разными нагрузками.</p>
-            </div>
-          </article>
-
-          <article class="object">
-            <button class="object__media" type="button" data-images="assets/objects/ramp-1.jpg|assets/objects/ramp-2.jpg|assets/objects/ramp-3.jpg" data-captions="Аксонометрия эстакады|Монтажные схемы|Узлы крепления" aria-label="Открыть галерею: Сливо-наливная эстакада">
-              <img src="assets/objects/ramp-1.jpg" alt="Сливо-наливная эстакада — аксонометрия эстакады" width="1500" height="1067" loading="lazy" />
-              <span class="object__count">3 листа</span>
-            </button>
-            <div class="object__body">
-              <span class="object__tag">КМ · 9 листов</span>
-              <h3>Сливо-наливная эстакада</h3>
-              <p>Реконструкция эстакады светлых нефтепродуктов на действующем объекте. Опоры опираются на существующие фундаменты.</p>
-              <dl class="object__stats"><div><dt>Металл</dt><dd>171 т</dd></div><div><dt>Нитей</dt><dd>2</dd></div><div><dt>Пролёт</dt><dd>до 24 м</dd></div></dl>
-              <p class="object__note"><strong>Конструктив:</strong> две нитки на существующих фундаментах, узлы крепления трубопроводов, связи по нижнему поясу. <strong>Сложность:</strong> выше средней — стеснённая площадка и действующее производство.</p>
-            </div>
-          </article>
+        <div class="projects">
+        <article class="project" id="pr-mfc">
+          <button class="project__cover" type="button" data-gallery="mfc-km" data-index="0" aria-label="Открыть галерею: Многофункциональный комплекс, КМ">
+            <img src="assets/gallery/thumbs/multi-steel-p003.webp" alt="Многофункциональный комплекс — Аксонометрия цеха" loading="lazy" width="900" height="600" />
+            <span class="project__count" data-count>3 листа</span>
+          </button>
+          <div class="project__body">
+            <h3 class="project__title">Многофункциональный комплекс</h3>
+            <p class="project__desc">Цех и административно-бытовое здание. Колонны, стропильные конструкции, фахверк и входные группы; свайные поля, монолитные ростверки, армирование пола.</p>
+          <div class="project__switch" role="tablist" aria-label="Раздел документации"><button type="button" role="tab" aria-selected="true" aria-controls="panel-mfc-km" data-tab="km">КМ</button><button type="button" role="tab" aria-selected="false" aria-controls="panel-mfc-kzh" data-tab="kzh">КЖ</button></div>
+          <div class="project__panel" id="panel-mfc-km" role="tabpanel" data-panel="km">
+            <p class="project__metric"><span>Масса металла</span><b>188,79 т</b><em>цех — 171,84 т, АБК — 16,95 т</em></p>
+            <button class="project__open" type="button" data-gallery="mfc-km" data-index="0">Смотреть 3 листа</button>
+          </div>
+          <div class="project__panel" id="panel-mfc-kzh" role="tabpanel" data-panel="kzh" hidden>
+            <p class="project__metric"><span>Класс бетона фундаментов</span><b>В25</b></p>
+            <button class="project__open" type="button" data-gallery="mfc-kzh" data-index="0">Смотреть 3 листа</button>
+          </div>
+          </div>
+        </article>
+        <article class="project" id="pr-trade">
+          <button class="project__cover" type="button" data-gallery="trade-km" data-index="0" aria-label="Открыть галерею: Торгово-складской комплекс, КМ">
+            <img src="assets/gallery/thumbs/trade-steel-p003.webp" alt="Торгово-складской комплекс — Аксонометрия блока А" loading="lazy" width="900" height="600" />
+            <span class="project__count" data-count>3 листа</span>
+          </button>
+          <div class="project__body">
+            <h3 class="project__title">Торгово-складской комплекс</h3>
+            <p class="project__desc">Три блока — А, Б и В. Каркасы блоков, покрытие, пристройки и пожарные лестницы; фундаменты ФМ1 и ФМ2, цокольные стены, плиты и колонны.</p>
+          <div class="project__switch" role="tablist" aria-label="Раздел документации"><button type="button" role="tab" aria-selected="true" aria-controls="panel-trade-km" data-tab="km">КМ</button><button type="button" role="tab" aria-selected="false" aria-controls="panel-trade-kzh" data-tab="kzh">КЖ</button></div>
+          <div class="project__panel" id="panel-trade-km" role="tabpanel" data-panel="km">
+            <p class="project__metric"><span>Масса металла</span><b>695,52 т</b><em>блок А — 277,53 т, Б — 277,53 т, В — 140,46 т</em></p>
+            <button class="project__open" type="button" data-gallery="trade-km" data-index="0">Смотреть 3 листа</button>
+          </div>
+          <div class="project__panel" id="panel-trade-kzh" role="tabpanel" data-panel="kzh" hidden>
+            <p class="project__metric"><span>Класс бетона фундаментов</span><b>В25</b></p>
+            <button class="project__open" type="button" data-gallery="trade-kzh" data-index="0">Смотреть 3 листа</button>
+          </div>
+          </div>
+        </article>
+        <article class="project" id="pr-loading-rack">
+          <button class="project__cover" type="button" data-gallery="loading-rack-km" data-index="0" aria-label="Открыть галерею: Сливо-наливная эстакада с навесом, КМ">
+            <img src="assets/gallery/thumbs/loading-rack-p003.webp" alt="Сливо-наливная эстакада с навесом — Аксонометрические виды навеса" loading="lazy" width="900" height="600" />
+            <span class="project__count" data-count>3 листа</span>
+          </button>
+          <div class="project__body">
+            <h3 class="project__title">Сливо-наливная эстакада с навесом</h3>
+            <p class="project__desc">Реконструкция эстакады. Базы колонн, стропильная система и прогоны навеса, схемы каркаса по двум осям и узлы соединений.</p>
+          <div class="project__panel" id="panel-loading-rack-km" role="tabpanel" data-panel="km">
+            <p class="project__metric"><span>Масса металла</span><b>171,25 т</b></p>
+            <button class="project__open" type="button" data-gallery="loading-rack-km" data-index="0">Смотреть 3 листа</button>
+          </div>
+          </div>
+        </article>
+        <article class="project" id="pr-lighting-mast">
+          <button class="project__cover" type="button" data-gallery="lighting-mast-kmd" data-index="0" aria-label="Открыть галерею: Мачта освещения высотой 16 м, КМД">
+            <img src="assets/gallery/thumbs/lighting-mast-p011.webp" alt="Мачта освещения высотой 16 м — Визуализация мачты" loading="lazy" width="900" height="600" />
+            <span class="project__count" data-count>3 листа</span>
+          </button>
+          <div class="project__body">
+            <h3 class="project__title">Мачта освещения высотой 16 м</h3>
+            <p class="project__desc">Металлическая мачта для освещения полигона ТБО: две секции опоры, корона для светильников, кабель-канал и анкерный блок.</p>
+          <div class="project__panel" id="panel-lighting-mast-kmd" role="tabpanel" data-panel="kmd">
+            <p class="project__metric"><span>Уникальных отправочных марок</span><b>5</b><em>масса пяти изделий — 2 039,7 кг</em></p>
+            <button class="project__open" type="button" data-gallery="lighting-mast-kmd" data-index="0">Смотреть 3 листа</button>
+          </div>
+          </div>
+        </article>
+        <article class="project" id="pr-greenhouse-hub">
+          <button class="project__cover" type="button" data-gallery="greenhouse-hub-kmd" data-index="0" aria-label="Открыть галерею: Распределительный центр тепличного комплекса, КМД">
+            <img src="assets/gallery/thumbs/greenhouse-hub-p053.webp" alt="Распределительный центр тепличного комплекса — Аксонометрия корпуса" loading="lazy" width="900" height="600" />
+            <span class="project__count" data-count>3 листа</span>
+          </button>
+          <div class="project__body">
+            <h3 class="project__title">Распределительный центр тепличного комплекса</h3>
+            <p class="project__desc">Производственный корпус с административно-бытовой частью и тёплым переходом. Монтажные схемы покрытия, перекрытий, фахверка и лестниц.</p>
+          <div class="project__panel" id="panel-greenhouse-hub-kmd" role="tabpanel" data-panel="kmd">
+            <p class="project__metric"><span>Уникальных отправочных марок</span><b>1 164</b></p>
+            <button class="project__open" type="button" data-gallery="greenhouse-hub-kmd" data-index="0">Смотреть 3 листа</button>
+          </div>
+          </div>
+        </article>
+        <article class="project" id="pr-smirnykh">
+          <button class="project__cover" type="button" data-gallery="smirnykh-kmd" data-index="0" aria-label="Открыть галерею: Реконструкция водозабора в Смирных, КМД">
+            <img src="assets/gallery/thumbs/smirnykh-p023.webp" alt="Реконструкция водозабора в Смирных — Аксонометрия каркаса водозабора" loading="lazy" width="900" height="600" />
+            <span class="project__count" data-count>3 листа</span>
+          </button>
+          <div class="project__body">
+            <h3 class="project__title">Реконструкция водозабора в Смирных</h3>
+            <p class="project__desc">Рабочие чертежи металлического каркаса: балки перекрытия, стропильная система, фахверк, лестница и ограждения.</p>
+          <div class="project__panel" id="panel-smirnykh-kmd" role="tabpanel" data-panel="kmd">
+            <p class="project__metric"><span>Уникальных отправочных марок</span><b>229</b><em>всего изделий с повторами — 880</em></p>
+            <button class="project__open" type="button" data-gallery="smirnykh-kmd" data-index="0">Смотреть 3 листа</button>
+          </div>
+          </div>
+        </article>
+        <article class="project" id="pr-warehouse-pobedy">
+          <button class="project__cover" type="button" data-gallery="warehouse-pobedy-km" data-index="0" aria-label="Открыть галерею: Склад на улице Победы, КМ">
+            <img src="assets/gallery/thumbs/warehouse-pobedy-steel-p003.webp" alt="Склад на улице Победы — Аксонометрия склада" loading="lazy" width="900" height="600" />
+            <span class="project__count" data-count>2 листа</span>
+          </button>
+          <div class="project__body">
+            <h3 class="project__title">Склад на улице Победы</h3>
+            <p class="project__desc">Южно-Сахалинск. Стальной каркас: колонны, стропильные балки, прогоны, фахверк; фундамент, армирование пола и цоколя.</p>
+          <div class="project__switch" role="tablist" aria-label="Раздел документации"><button type="button" role="tab" aria-selected="true" aria-controls="panel-warehouse-pobedy-km" data-tab="km">КМ</button><button type="button" role="tab" aria-selected="false" aria-controls="panel-warehouse-pobedy-kzh" data-tab="kzh">КЖ</button></div>
+          <div class="project__panel" id="panel-warehouse-pobedy-km" role="tabpanel" data-panel="km">
+            <p class="project__metric"><span>Масса металла</span><b>44,70 т</b></p>
+            <button class="project__open" type="button" data-gallery="warehouse-pobedy-km" data-index="0">Смотреть 2 листа</button>
+          </div>
+          <div class="project__panel" id="panel-warehouse-pobedy-kzh" role="tabpanel" data-panel="kzh" hidden>
+            <p class="project__metric"><span>Класс бетона пола и цоколя</span><b>В25</b></p>
+            <button class="project__open" type="button" data-gallery="warehouse-pobedy-kzh" data-index="0">Смотреть 1 лист</button>
+          </div>
+          </div>
+        </article>
+        <article class="project" id="pr-warehouse-office">
+          <button class="project__cover" type="button" data-gallery="warehouse-office-kr" data-index="0" aria-label="Открыть галерею: Склад с административно-бытовым корпусом, КР">
+            <img src="assets/gallery/thumbs/warehouse-office-p035.webp" alt="Склад с административно-бытовым корпусом — Аксонометрия склада с АБК" loading="lazy" width="900" height="600" />
+            <span class="project__count" data-count>2 листа</span>
+          </button>
+          <div class="project__body">
+            <h3 class="project__title">Склад с административно-бытовым корпусом</h3>
+            <p class="project__desc">Южно-Сахалинск. Складской блок 18 × 42 м и двухэтажный АБК 18 × 8 м. Фундаменты, железобетонные колонны, перекрытие и стальные конструкции покрытия.</p>
+          <div class="project__panel" id="panel-warehouse-office-kr" role="tabpanel" data-panel="kr">
+            <p class="project__metric"><span>Размеры здания в осях</span><b>50 × 18 м</b></p>
+            <button class="project__open" type="button" data-gallery="warehouse-office-kr" data-index="0">Смотреть 2 листа</button>
+          </div>
+          </div>
+        </article>
+        <article class="project" id="pr-modular">
+          <button class="project__cover" type="button" data-gallery="modular-km" data-index="0" aria-label="Открыть галерею: Сборно-разборное здание 17 × 18 м, КМ">
+            <img src="assets/gallery/thumbs/modular-steel-p007.webp" alt="Сборно-разборное здание 17 × 18 м — Аксонометрия здания" loading="lazy" width="900" height="600" />
+            <span class="project__count" data-count>2 листа</span>
+          </button>
+          <div class="project__body">
+            <h3 class="project__title">Сборно-разборное здание 17 × 18 м</h3>
+            <p class="project__desc">Стальной каркас, связи, прогоны и узлы покрытия; план фундаментов и анкеров, верхняя и нижняя сетки армирования плиты, пандус.</p>
+          <div class="project__switch" role="tablist" aria-label="Раздел документации"><button type="button" role="tab" aria-selected="true" aria-controls="panel-modular-km" data-tab="km">КМ</button><button type="button" role="tab" aria-selected="false" aria-controls="panel-modular-kzh" data-tab="kzh">КЖ</button></div>
+          <div class="project__panel" id="panel-modular-km" role="tabpanel" data-panel="km">
+            <p class="project__metric"><span>Масса металла</span><b>24,57 т</b></p>
+            <button class="project__open" type="button" data-gallery="modular-km" data-index="0">Смотреть 2 листа</button>
+          </div>
+          <div class="project__panel" id="panel-modular-kzh" role="tabpanel" data-panel="kzh" hidden>
+            <p class="project__metric"><span>Класс бетона плиты</span><b>В25</b><em>толщина плиты — 200 мм</em></p>
+            <button class="project__open" type="button" data-gallery="modular-kzh" data-index="0">Смотреть 2 листа</button>
+          </div>
+          </div>
+        </article>
+        <article class="project" id="pr-hydraulic-shop">
+          <button class="project__cover" type="button" data-gallery="hydraulic-shop-kmd" data-index="0" aria-label="Открыть галерею: Цех № 1 комплекса обслуживания гидравлических систем, КМД">
+            <img src="assets/gallery/thumbs/hydraulic-shop-p023.webp" alt="Цех № 1 комплекса обслуживания гидравлических систем — Аксонометрия цеха" loading="lazy" width="900" height="600" />
+            <span class="project__count" data-count>2 листа</span>
+          </button>
+          <div class="project__body">
+            <h3 class="project__title">Цех № 1 комплекса обслуживания гидравлических систем</h3>
+            <p class="project__desc">Южно-Сахалинск. Ригели и подкрановые балки, связи покрытия, тяжи и прогоны.</p>
+          <div class="project__panel" id="panel-hydraulic-shop-kmd" role="tabpanel" data-panel="kmd">
+            <p class="project__metric"><span>Уникальных отправочных марок</span><b>158</b><em>всего изделий с повторами — 1 565</em></p>
+            <button class="project__open" type="button" data-gallery="hydraulic-shop-kmd" data-index="0">Смотреть 2 листа</button>
+          </div>
+          </div>
+        </article>
+        <article class="project" id="pr-technical-base">
+          <button class="project__cover" type="button" data-gallery="technical-base-kmd" data-index="0" aria-label="Открыть галерею: Производственно-техническая база «Сахалин Энерджи», КМД">
+            <img src="assets/gallery/thumbs/technical-base-p026.webp" alt="Производственно-техническая база «Сахалин Энерджи» — Общий вид базы" loading="lazy" width="900" height="600" />
+            <span class="project__count" data-count>2 листа</span>
+          </button>
+          <div class="project__body">
+            <h3 class="project__title">Производственно-техническая база «Сахалин Энерджи»</h3>
+            <p class="project__desc">Первый этап. Общий вид каркаса, схемы колонн и балок перекрытия, покрытия и козырька, чертежи отправочных марок.</p>
+          <div class="project__panel" id="panel-technical-base-kmd" role="tabpanel" data-panel="kmd">
+            <p class="project__metric"><span>Уникальных отправочных марок</span><b>840</b><em>всего изделий с повторами — 9 090</em></p>
+            <button class="project__open" type="button" data-gallery="technical-base-kmd" data-index="0">Смотреть 2 листа</button>
+          </div>
+          </div>
+        </article>
+        <article class="project" id="pr-mendeleevo">
+          <button class="project__cover" type="button" data-gallery="mendeleevo-kmd" data-index="0" aria-label="Открыть галерею: Здание технического персонала, Менделеево, КМД">
+            <img src="assets/gallery/thumbs/mendeleevo-p022.webp" alt="Здание технического персонала, Менделеево — Общий вид здания" loading="lazy" width="900" height="600" />
+            <span class="project__count" data-count>2 листа</span>
+          </button>
+          <div class="project__body">
+            <h3 class="project__title">Здание технического персонала, Менделеево</h3>
+            <p class="project__desc">Стальной каркас здания, фахверк, внутренние лестницы и площадки. На разрезах видно опирание лестничных маршей.</p>
+          <div class="project__panel" id="panel-mendeleevo-kmd" role="tabpanel" data-panel="kmd">
+            <p class="project__metric"><span>Уникальных отправочных марок</span><b>187</b><em>всего изделий с повторами — 414</em></p>
+            <button class="project__open" type="button" data-gallery="mendeleevo-kmd" data-index="0">Смотреть 2 листа</button>
+          </div>
+          </div>
+        </article>
+        <article class="project" id="pr-spiral-stair">
+          <button class="project__cover" type="button" data-gallery="spiral-stair-kmd" data-index="0" aria-label="Открыть галерею: Винтовая лестница, «ИНТРА САХАЛИН», КМД">
+            <img src="assets/gallery/thumbs/spiral-stair-p013.webp" alt="Винтовая лестница, «ИНТРА САХАЛИН» — Аксонометрия винтовой лестницы" loading="lazy" width="900" height="600" />
+            <span class="project__count" data-count>2 листа</span>
+          </button>
+          <div class="project__body">
+            <h3 class="project__title">Винтовая лестница, «ИНТРА САХАЛИН»</h3>
+            <p class="project__desc">Лестница административно-производственного комплекса в нефтегазовом индустриальном парке: геометрия марша, косоуры, ступени, фланцы.</p>
+          <div class="project__panel" id="panel-spiral-stair-kmd" role="tabpanel" data-panel="kmd">
+            <p class="project__metric"><span>Уникальных отправочных марок</span><b>19</b><em>всего изделий с повторами — 96</em></p>
+            <button class="project__open" type="button" data-gallery="spiral-stair-kmd" data-index="0">Смотреть 2 листа</button>
+          </div>
+          </div>
+        </article>
+        <article class="project" id="pr-bolshoy-kamen">
+          <button class="project__cover" type="button" data-gallery="bolshoy-kamen-kmd" data-index="0" aria-label="Открыть галерею: Газовая котельная № 2 в Большом Камне, КМД">
+            <img src="assets/gallery/thumbs/bolshoy-kamen-p039.webp" alt="Газовая котельная № 2 в Большом Камне — Аксонометрия котельной" loading="lazy" width="900" height="600" />
+            <span class="project__count" data-count>2 листа</span>
+          </button>
+          <div class="project__body">
+            <h3 class="project__title">Газовая котельная № 2 в Большом Камне</h3>
+            <p class="project__desc">Основной каркас котельной, площадки обслуживания, лестницы и вытяжные башни. Схема связей по нижнему поясу ферм, план монорельсов.</p>
+          <div class="project__panel" id="panel-bolshoy-kamen-kmd" role="tabpanel" data-panel="kmd">
+            <p class="project__metric"><span>Уникальных отправочных марок</span><b>800</b><em>всего изделий с повторами — 4 005</em></p>
+            <button class="project__open" type="button" data-gallery="bolshoy-kamen-kmd" data-index="0">Смотреть 2 листа</button>
+          </div>
+          </div>
+        </article>
+        <article class="project" id="pr-wash-bay">
+          <button class="project__cover" type="button" data-gallery="wash-bay-kmd" data-index="0" aria-label="Открыть галерею: Автомойка для спецтехники, КМД">
+            <img src="assets/gallery/thumbs/wash-bay-p019.webp" alt="Автомойка для спецтехники — Аксонометрия автомойки" loading="lazy" width="900" height="600" />
+            <span class="project__count" data-count>2 листа</span>
+          </button>
+          <div class="project__body">
+            <h3 class="project__title">Автомойка для спецтехники</h3>
+            <p class="project__desc">Монтажные схемы стального каркаса: стропильные фермы, прогоны, стойки, элементы фахверка и узлы соединения.</p>
+          <div class="project__panel" id="panel-wash-bay-kmd" role="tabpanel" data-panel="kmd">
+            <p class="project__metric"><span>Уникальных отправочных марок</span><b>107</b><em>всего изделий с повторами — 410</em></p>
+            <button class="project__open" type="button" data-gallery="wash-bay-kmd" data-index="0">Смотреть 2 листа</button>
+          </div>
+          </div>
+        </article>
+        <article class="project" id="pr-okha">
+          <button class="project__cover" type="button" data-gallery="okha-kmd" data-index="0" aria-label="Открыть галерею: Станция очистки промывных вод, Оха, КМД">
+            <img src="assets/gallery/thumbs/okha-p022.webp" alt="Станция очистки промывных вод, Оха — Аксонометрия станции" loading="lazy" width="900" height="600" />
+            <span class="project__count" data-count>2 листа</span>
+          </button>
+          <div class="project__body">
+            <h3 class="project__title">Станция очистки промывных вод, Оха</h3>
+            <p class="project__desc">Реконструкция станции: базы колонн, балки перекрытия на отметке +2,400, стропильная система и узлы покрытия.</p>
+          <div class="project__panel" id="panel-okha-kmd" role="tabpanel" data-panel="kmd">
+            <p class="project__metric"><span>Уникальных отправочных марок</span><b>82</b><em>всего изделий с повторами — 471</em></p>
+            <button class="project__open" type="button" data-gallery="okha-kmd" data-index="0">Смотреть 2 листа</button>
+          </div>
+          </div>
+        </article>
+        <article class="project" id="pr-aniva">
+          <button class="project__cover" type="button" data-gallery="aniva-kmd" data-index="0" aria-label="Открыть галерею: Технологическое здание очистных сооружений, Анива, КМД">
+            <img src="assets/gallery/thumbs/aniva-p003.webp" alt="Технологическое здание очистных сооружений, Анива — Общий вид технологического здания" loading="lazy" width="900" height="600" />
+            <span class="project__count" data-count>2 листа</span>
+          </button>
+          <div class="project__body">
+            <h3 class="project__title">Технологическое здание очистных сооружений, Анива</h3>
+            <p class="project__desc">Комплекс очистки хозяйственно-бытовых сточных вод производительностью 3 000 м³/сут. Каркас здания, навесные и подкрановые балки, лестницы.</p>
+          <div class="project__panel" id="panel-aniva-kmd" role="tabpanel" data-panel="kmd">
+            <p class="project__metric"><span>Уникальных отправочных марок</span><b>412</b><em>всего изделий с повторами — 5 620</em></p>
+            <button class="project__open" type="button" data-gallery="aniva-kmd" data-index="0">Смотреть 2 листа</button>
+          </div>
+          </div>
+        </article>
+        <article class="project" id="pr-gastello">
+          <button class="project__cover" type="button" data-gallery="gastello-kmd" data-index="0" aria-label="Открыть галерею: Площадки обслуживания резервуаров, Гастелло, КМД">
+            <img src="assets/gallery/thumbs/gastello-p018.webp" alt="Площадки обслуживания резервуаров, Гастелло — Аксонометрия площадки с лестницами" loading="lazy" width="900" height="600" />
+            <span class="project__count" data-count>2 листа</span>
+          </button>
+          <div class="project__body">
+            <h3 class="project__title">Площадки обслуживания резервуаров, Гастелло</h3>
+            <p class="project__desc">Стальные площадки, лестницы и ограждения для обслуживания двух резервуаров РГСН-25 по 25 м³. Крепление стоек и взаимное положение элементов.</p>
+          <div class="project__panel" id="panel-gastello-kmd" role="tabpanel" data-panel="kmd">
+            <p class="project__metric"><span>Уникальных отправочных марок</span><b>15</b><em>всего изделий с повторами — 20</em></p>
+            <button class="project__open" type="button" data-gallery="gastello-kmd" data-index="0">Смотреть 2 листа</button>
+          </div>
+          </div>
+        </article>
         </div>
 
         <div class="objects__group-head">
-          <h3 class="objects__group">КЖ — железобетон</h3>
-          <p class="objects__hint">Фундаменты, плиты и армирование под металлокаркас</p>
+          <h3 class="objects__group">Светотехнические расчёты</h3>
+          <p class="objects__hint">Материалы расчёта наружного освещения</p>
         </div>
 
-        <div class="objects objects--two">
-          <article class="object">
-            <button class="object__media" type="button" data-images="assets/objects/kj-mfc-1.jpg|assets/objects/kj-mfc-2.jpg|assets/objects/kj-mfc-3.jpg" data-captions="План фундаментов и свай|Разрез 3–3, анкеровка|Узлы 1, 2 и петля П4" aria-label="Открыть галерею: Фундаменты многофункционального комплекса">
-              <img src="assets/objects/kj-mfc-1.jpg" alt="Многофункциональный комплекс — план фундаментов и свай" width="1500" height="1068" loading="lazy" />
-              <span class="object__count">3 листа</span>
-            </button>
-            <div class="object__body">
-              <span class="object__tag">КЖ · 28 листов</span>
-              <h3>Фундаменты многофункционального комплекса</h3>
-              <p>Свайные фундаменты с ростверком, монолитные участки и анкеровка колонн металлокаркаса.</p>
-              <dl class="object__stats">
-                <div><dt>Листов</dt><dd>28</dd></div>
-                <div><dt>Бетон</dt><dd>В25</dd></div>
-                <div><dt>Раздел</dt><dd>КЖ</dd></div>
-              </dl>
-              <p class="object__note"><strong>Конструктив:</strong> сваи с ростверком, монолитные узлы, петли для монтажа. <strong>Сложность:</strong> средняя — увязка с металлокаркасом по отметкам и анкерным группам.</p>
-            </div>
-          </article>
-
-          <article class="object">
-            <button class="object__media" type="button" data-images="assets/objects/kj-tsc-1.jpg|assets/objects/kj-tsc-2.jpg|assets/objects/kj-tsc-3.jpg" data-captions="План армирования плиты|Схемы армирования колонн и ригелей|Анкерные группы под каркас" aria-label="Открыть галерею: Монолитные конструкции торгово-складского комплекса">
-              <img src="assets/objects/kj-tsc-1.jpg" alt="Торгово-складской комплекс — план армирования плиты" width="1500" height="1065" loading="lazy" />
-              <span class="object__count">3 листа</span>
-            </button>
-            <div class="object__body">
-              <span class="object__tag">КЖ · 37 листов</span>
-              <h3>Монолит торгово-складского комплекса</h3>
-              <p>Монолитная плита, колонны и анкерные группы под стальной каркас — три блока в одном комплекте.</p>
-              <dl class="object__stats">
-                <div><dt>Листов</dt><dd>37</dd></div>
-                <div><dt>Бетон</dt><dd>В25</dd></div>
-                <div><dt>Блоков</dt><dd>3</dd></div>
-              </dl>
-              <p class="object__note"><strong>Конструктив:</strong> плита и колонны с рабочим армированием, анкерные группы, деформационные швы между блоками. <strong>Сложность:</strong> высокая — три блока с разными нагрузками и стыковка с металлом.</p>
-            </div>
-          </article>
+        <div class="projects projects--single">
+        <article class="project" id="pr-lighting-study">
+          <button class="project__cover" type="button" data-gallery="lighting-study-calc" data-index="0" aria-label="Открыть галерею: Наружное освещение завода по переработке ТБО, Расчёт">
+            <img src="assets/gallery/thumbs/lighting-study-p004.webp" alt="Наружное освещение завода по переработке ТБО — Модель наружного освещения" loading="lazy" width="900" height="600" />
+            <span class="project__count" data-count>2 листа</span>
+          </button>
+          <div class="project__body">
+            <h3 class="project__title">Наружное освещение завода по переработке ТБО</h3>
+            <p class="project__desc">Светотехническая модель наружной зоны: размещение шести прожекторов, распределение света и расчёт освещённости на рабочей плоскости.</p>
+          <div class="project__panel" id="panel-lighting-study-calc" role="tabpanel" data-panel="calc">
+            <p class="project__metric"><span>Суммарная установленная мощность</span><b>2,4 кВт</b><em>6 прожекторов по 400 Вт</em></p>
+            <button class="project__open" type="button" data-gallery="lighting-study-calc" data-index="0">Смотреть 2 листа</button>
+          </div>
+          </div>
+        </article>
         </div>
-
-        <div class="objects__group-head">
-          <h3 class="objects__group">КМД — деталировка для завода</h3>
-          <p class="objects__hint">Количество отправочных марок и сложность изготовления</p>
-        </div>
-
-        <div class="objects">
-          <article class="object">
-            <button class="object__media object__media--contain" type="button" data-images="assets/objects/mast-1.jpg|assets/objects/mast-2.jpg|assets/objects/mast-3.jpg" data-captions="Мачта, общий вид|Оголовок с 6 светильниками|Анкерный блок АБ-1" aria-label="Открыть галерею: Мачта освещения 16 м">
-              <img src="assets/objects/mast-1.jpg" alt="Мачта освещения 16 м — мачта, общий вид" width="1500" height="1067" loading="lazy" />
-              <span class="object__count">3 листа</span>
-            </button>
-            <div class="object__body">
-              <span class="object__tag">КМД · 14 листов</span>
-              <h3>Мачта освещения 16 м</h3>
-              <p>Деталировка мачты для полигона ТБО: ствол, корона под шесть светильников, анкерный блок и монтажные узлы.</p>
-              <dl class="object__stats"><div><dt>Марок</dt><dd>5</dd></div><div><dt>Масса</dt><dd>20,4 т</dd></div><div><dt>Высота</dt><dd>16 м</dd></div></dl>
-              <p class="object__note"><strong>Сложность:</strong> высокая — гнутая корона с шестью кронштейнами, фланцевые соединения, анкерный блок АБ-1 массой 207,6 кг на 12 болтах М30.</p>
-            </div>
-          </article>
-
-          <article class="object">
-            <button class="object__media" type="button" data-images="assets/objects/green-1.jpg|assets/objects/green-2.jpg|assets/objects/green-3.jpg" data-captions="Аксонометрия каркаса|Монтажные схемы|Узлы сопряжений" aria-label="Открыть галерею: Тепличный комплекс">
-              <img src="assets/objects/green-1.jpg" alt="Тепличный комплекс — аксонометрия каркаса" width="1500" height="1067" loading="lazy" />
-              <span class="object__count">3 листа</span>
-            </button>
-            <div class="object__body">
-              <span class="object__tag">КМД · 94 листа</span>
-              <h3>Тепличный комплекс</h3>
-              <p>Распределительный центр и производственный корпус с административно-бытовой частью и тёплым переходом.</p>
-              <dl class="object__stats"><div><dt>Марок</dt><dd>40+</dd></div><div><dt>Листов</dt><dd>94</dd></div><div><dt>Раздел</dt><dd>КМД</dd></div></dl>
-              <p class="object__note"><strong>Сложность:</strong> высокая — несколько корпусов в одном комплекте, тёплый переход, стыковка каркаса с АБК и технологическим оборудованием.</p>
-            </div>
-          </article>
-
-          <article class="object">
-            <button class="object__media" type="button" data-images="assets/objects/water-1.jpg|assets/objects/water-2.jpg|assets/objects/water-3.jpg" data-captions="Аксонометрия каркаса|Монтажные схемы|Узлы усиления" aria-label="Открыть галерею: Водозабор">
-              <img src="assets/objects/water-1.jpg" alt="Водозабор — аксонометрия каркаса" width="1500" height="1067" loading="lazy" />
-              <span class="object__count">3 листа</span>
-            </button>
-            <div class="object__body">
-              <span class="object__tag">КМД · 37 листов</span>
-              <h3>Водозабор</h3>
-              <p>Реконструкция водозабора: каркас насосной станции и усиление существующих конструкций под новое оборудование.</p>
-              <dl class="object__stats"><div><dt>Марок</dt><dd>50+</dd></div><div><dt>Листов</dt><dd>37</dd></div><div><dt>Год</dt><dd>2025</dd></div></dl>
-              <p class="object__note"><strong>Сложность:</strong> высокая — усиление действующего каркаса, узлы на высокопрочных болтах, работа в стеснённых условиях.</p>
-            </div>
-          </article>
-        </div>
-
-        
       </div>
     </section>
 
-    <!-- CALCULATOR -->
+<!-- CALCULATOR -->
     <section class="section section--soft" id="calculator">
       <div class="container">
         <div class="section__head section__head--dark">
@@ -927,7 +1088,7 @@
         <div class="faq__list">
           <details class="faq__item" open>
             <summary>Сколько стоит проектирование?</summary>
-            <div class="faq__body"><p>Стоимость зависит от площади, типа объекта и набора разделов. Ориентир называем после брифа — обычно это вилка с шагом по объёму. Первичная оценка бесплатна.</p></div>
+            <div class="faq__body"><p>Стоимость зависит от типа и площади объекта, а также от того, какие разделы документации вам нужны. Пришлите описание объекта и чертежи, если они есть. Мы бесплатно оценим объём работ, назовём предварительную стоимость и поясним, что в неё входит.</p></div>
           </details>
           <details class="faq__item">
             <summary>Можно заказать только один раздел?</summary>
@@ -1316,6 +1477,29 @@
     </div>
   </dialog>
 
+  <!-- VIEWER -->
+  <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-labelledby="viewer-title" hidden>
+    <div class="viewer__bar">
+      <p class="viewer__title" id="viewer-title">Просмотр листов</p>
+      <span class="viewer__counter" id="viewer-counter">1 / 1</span>
+      <div class="viewer__tools">
+        <button class="viewer__btn" type="button" id="viewer-prev" aria-label="Предыдущий лист">‹</button>
+        <button class="viewer__btn" type="button" id="viewer-next" aria-label="Следующий лист">›</button>
+        <span class="viewer__sep" aria-hidden="true"></span>
+        <button class="viewer__btn" type="button" id="viewer-zoom-out" aria-label="Уменьшить масштаб">−</button>
+        <output class="viewer__zoom" id="viewer-zoom">100%</output>
+        <button class="viewer__btn" type="button" id="viewer-zoom-in" aria-label="Увеличить масштаб">+</button>
+        <button class="viewer__btn viewer__btn--text" type="button" id="viewer-fit">Вписать</button>
+        <span class="viewer__sep" aria-hidden="true"></span>
+        <button class="viewer__btn" type="button" id="viewer-close" aria-label="Закрыть просмотр">✕</button>
+      </div>
+    </div>
+    <div class="viewer__stage" id="viewer-stage" tabindex="0">
+      <img class="viewer__image" id="viewer-image" alt="" />
+    </div>
+    <p class="viewer__hint">Колесо — прокрутка листа · кнопки − и + — масштаб · Esc — закрыть</p>
+  </div>
+
   <!-- LIGHTBOX -->
   <dialog class="lightbox" id="lightbox" aria-label="Просмотр изображения">
     <button class="lightbox__close" type="button" id="lightbox-close" aria-label="Закрыть">
@@ -1336,5 +1520,7 @@
 
   <script src="assets/assortment.js?v=20261211n"></script>
   <script src="script.js?v=20261211n"></script>
+  <script src="assets/gallery-data.js"></script>
+  <script src="assets/viewer.js"></script>
 </body>
 </html>
