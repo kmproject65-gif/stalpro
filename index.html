@@ -997,6 +997,15 @@
               <span>Нагрузка, кН/м</span>
               <input id="beam-load" type="number" min="0.1" step="0.5" value="10" inputmode="decimal" />
             </label>
+            <label class="calc__label">
+              <span>Сталь — Ry</span>
+              <select class="calc__select" id="beam-steel">
+                <option value="240" selected>С245 — Ry 240 МПа</option>
+                <option value="335">С345 — Ry 335 МПа</option>
+                <option value="380">С390 — Ry 380 МПа</option>
+                <option value="430">С440 — Ry 430 МПа</option>
+              </select>
+            </label>
           </div>
 
           <div class="beam__results">
@@ -1017,7 +1026,7 @@
             </div>
           </div>
 
-          <p class="capacity__note">Справочно: Ry = 240 МПа, E = 206 000 МПа, норма прогиба L/250. Нагрузка — нормативная, без коэффициентов. Для расчёта по проекту пришлите схему.</p>
+          <p class="capacity__note">Справочно: Ry — по выбранной стали (СП 16.13330, табл. В.3), E = 206 000 МПа, норма прогиба L/250. Нагрузка — нормативная, без коэффициентов. Для расчёта по проекту пришлите схему.</p>
         </div>
 
         <div class="beam weld">
@@ -1057,7 +1066,8 @@
               <select class="calc__select" id="weld-steel">
                 <option value="370" selected>С245 / С255 — Run 370 МПа</option>
                 <option value="490">С345 / С355 — Run 490 МПа</option>
-                <option value="510">С390 — Run 510 МПа</option>
+                <option value="520">С390 — Run 520 МПа</option>
+                <option value="540">С440 — Run 540 МПа</option>
               </select>
             </label>
           </div>
@@ -1130,6 +1140,10 @@
                 <option value="486">С245/С255, точность B — Rbp 486 МПа</option>
                 <option value="768">С345/С355, точность A — Rbp 768 МПа</option>
                 <option value="648">С345/С355, точность B — Rbp 648 МПа</option>
+                <option value="808">С390, точность A — Rbp 808 МПа</option>
+                <option value="682">С390, точность B — Rbp 682 МПа</option>
+                <option value="840">С440, точность A — Rbp 840 МПа</option>
+                <option value="709">С440, точность B — Rbp 709 МПа</option>
               </select>
             </label>
           </div>
@@ -1602,8 +1616,8 @@
     </figure>
   </dialog>
 
-  <script src="assets/assortment.js?v=20261211n"></script>
-  <script src="script.js?v=20261211n"></script>
+  <script src="assets/assortment.js?v=20261214a"></script>
+  <script src="script.js?v=20261214a"></script>
   <script src="assets/gallery-data.js"></script>
   <script src="assets/viewer.js"></script>
 </body>

@@ -861,9 +861,12 @@
     }
     if (ITEMS.some((i) => i.n === "20Б1")) select.value = "20Б1";
 
+    const steelEl = document.getElementById("beam-steel");
+
     function calc() {
       const L = Math.max(0, parseFloat(span.value) || 0);
       const q = Math.max(0, parseFloat(load.value) || 0);
+      const Ry = steelEl ? parseFloat(steelEl.value) || 240 : 240;
       if (!L || !q) {
         outF.textContent = "—";
         outMin.textContent = "—";
@@ -883,7 +886,7 @@
       outFNote.textContent = "норма " + fmt(norm, 1) + " мм (L/250) · " + (f <= norm ? "проходит" : "не проходит");
 
       const M = (q * L * L) / 8; // кН·м
-      const Wreq = (M * 1e6) / (240 * 1000); // см³
+      const Wreq = (M * 1e6) / (Ry * 1000); // см³
       const BEAMS = BY_WX.filter((i) => /^\d+Б\d/.test(i.n));
       const fit = BEAMS.find((i) => {
         if (i.Wx < Wreq) return false;
@@ -891,12 +894,14 @@
         return fi <= norm;
       });
       outMin.textContent = fit ? fit.n : "нет в сортаменте";
-      outMinNote.textContent = "W ≥ " + fmt(Wreq, 1) + " см³ и прогиб ≤ " + fmt(norm, 1) + " мм";
+      outMinNote.textContent = "W ≥ " + fmt(Wreq, 1) + " см³ при Ry " + fmt(Ry, 0) + " МПа и прогиб ≤ " + fmt(norm, 1) + " мм";
       outMass.textContent = fmt(item.m * L, 0) + " кг";
     }
 
-    [select, span, load].forEach((el) => el.addEventListener("input", calc));
-    select.addEventListener("change", calc);
+    [select, span, load, steelEl].filter(Boolean).forEach((el) => {
+      el.addEventListener("input", calc);
+      el.addEventListener("change", calc);
+    });
     calc();
   })();
 
