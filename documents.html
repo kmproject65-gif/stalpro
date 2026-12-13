@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://stalpro-sakhalin.ru/documents.html" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Документы и разрешение на строительство — СтальПРО" />
-  <meta property="og:description" content="Алгоритм получения разрешения на строительство и 60 нормативных документов со ссылками." />
+  <meta property="og:description" content="Алгоритм получения разрешения на строительство и 61 нормативный документ со ссылками." />
   <meta property="og:url" content="https://stalpro-sakhalin.ru/documents.html" />
   <meta property="og:image" content="https://stalpro-sakhalin.ru/assets/hero-poster.jpg" />
   <link rel="icon" href="assets/favicon.png" type="image/png" />
@@ -150,7 +150,7 @@
 
         <div class="docs__bar">
           <input class="docs__search" id="docs-search" type="search" placeholder="Найти документ: ГОСТ 8509, сварка, болты…" aria-label="Поиск по документам" />
-          <span class="docs__total" id="docs-total">Всего 60 документов</span>
+          <span class="docs__total" id="docs-total">Всего 61 документ</span>
         </div>
 
         <div class="docs__group" data-group>
@@ -290,7 +290,14 @@
           </div>
         </div>
         <div class="docs__group" data-group>
-          <h2 class="docs__title">Сортамент <span class="docs__count">20</span></h2>
+          <h2 class="docs__title">Сортамент <span class="docs__count">21</span></h2>
+          <div class="docs__list">
+            <a class="doc" href="https://meganorm.ru/mega_doc/norm_update_01042026/gost_gosudarstvennyj-standart/0/gost_19281-2025_mezhgosudarstvennyy_standart_prokat.html" target="_blank" rel="noopener">
+              <span class="doc__code">ГОСТ 19281-2025</span>
+              <span class="doc__name">Прокат повышенной прочности. Общие технические условия</span>
+              <span class="doc__go">Открыть</span>
+            </a>
+          </div>
           <div class="docs__subgroup" data-group>
             <h3 class="docs__subtitle">Балки и двутавры <span class="docs__count">3</span></h3>
             <div class="docs__list">
@@ -584,7 +591,7 @@
       var search = document.getElementById("docs-search");
       var groups = Array.prototype.slice.call(document.querySelectorAll("[data-group]"));
       var totalEl = document.getElementById("docs-total");
-      var totalAll = 60;
+      var totalAll = 61;
 
       function apply() {
         var q = (search.value || "").trim().toLowerCase();
