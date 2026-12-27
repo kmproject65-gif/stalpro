@@ -1,4 +1,4 @@
-/* Металлоёмкость здания: 3D-каркас со скатной кровлей + разбивка массы (по модели удельного расхода) */
+/* Металлоёмкость здания: 3D-каркас со скатной кровлей (стропила/фермы, подкрановые консоли и кран) */
 (function () {
   "use strict";
   var host = document.getElementById("cap3d");
@@ -33,16 +33,19 @@
     var step = B <= 12 ? 6 : (B <= 24 ? 6 : 12);
     var frames = Math.max(2, Math.round(L / step) + 1);
     var share = crane > 0 ? SHARE.crane : SHARE[roof];
+    var isTruss = B > 24;
+    var roofLabel = isTruss ? (roof === "shed" ? "Фермы односкатной кровли" : "Фермы покрытия") : (roof === "shed" ? "Стропильные балки односкатной кровли" : "Стропильные балки покрытия");
+    var roofDetail = (isTruss ? "фермы" : "стропила из двутавра") + " · " + frames + " рам · " + (roof === "shed" ? "односкатная" : "двускатная") + " кровля";
     var groups = [
       { key: "cols", label: "Колонны", share: share.cols, mass: tons * share.cols, detail: "основные колонны каркаса · " + (frames * 2) + " шт" },
-      { key: "roof", label: roof === "shed" ? "Ригели односкатной кровли" : "Фермы и ригели кровли", share: share.roof, mass: tons * share.roof, detail: (roof === "shed" ? "односкатная кровля" : "двускатная кровля") + " · " + frames + " рам" },
+      { key: "roof", label: roofLabel, share: share.roof, mass: tons * share.roof, detail: roofDetail },
       { key: "purlin", label: "Прогоны и связи покрытия", share: share.purlin, mass: tons * share.purlin, detail: "прогоны кровли по скатам" },
       { key: "brace", label: "Связи, фахверк", share: share.brace, mass: tons * share.brace, detail: "вертикальные и горизонтальные связи, торцевые стойки" },
-      { key: "other", label: "Прочее", share: share.other, mass: tons * share.other, detail: "фасонки, закладные, болты, монтажные детали" }
+      { key: "other", label: "Прочее", share: share.other, mass: tons * share.other, detail: "фасонки, закладные, болты, монтажные детали" + (crane > 0 ? ", подкрановые балки" : "") }
     ];
     return {
       L: L, B: B, H: H, snow: val(el.snow), wind: val(el.wind), crane: crane,
-      roof: roof, area: area, rate: rate, tons: tons, step: step, frames: frames, groups: groups
+      roof: roof, area: area, rate: rate, tons: tons, step: step, frames: frames, groups: groups, isTruss: isTruss
     };
   }
 
@@ -75,7 +78,7 @@
     lines.push("  Длина: " + fmt(r.L, 1) + " м");
     lines.push("  Пролёт: " + fmt(r.B, 1) + " м");
     lines.push("  Высота до низа балок: " + fmt(r.H, 1) + " м");
-    lines.push("  Кровля: " + (r.roof === "shed" ? "односкатная" : "двускатная"));
+    lines.push("  Кровля: " + (r.roof === "shed" ? "односкатная" : "двускатная") + (r.isTruss ? ", фермы" : ", стропильные балки"));
     lines.push("  Снеговой район: " + fmt(r.snow, 1) + " кН/м²");
     lines.push("  Ветровой район: " + fmt(r.wind, 2) + " кПа");
     lines.push("  Мостовые краны: " + (r.crane ? "поправка +" + fmt(r.crane, 0) + " кг/м²" : "нет"));
@@ -157,8 +160,8 @@
 
     var scene = new THREE.Scene();
     var camera = new THREE.PerspectiveCamera(40, 1, 0.1, 6000);
-    scene.add(new THREE.HemisphereLight(0xcfe4f5, 0x1a222b, 0.75));
-    var sun = new THREE.DirectionalLight(0xffffff, 0.9);
+    scene.add(new THREE.HemisphereLight(0xd4e6f5, 0x1a222b, 0.8));
+    var sun = new THREE.DirectionalLight(0xffffff, 0.85);
     sun.position.set(-60, 95, 50);
     scene.add(sun);
     var fill = new THREE.DirectionalLight(0x8ab6dc, 0.4);
@@ -167,18 +170,24 @@
 
     var root = new THREE.Group();
     scene.add(root);
-    var ground = null;
+    var ground = null, gridLine = null;
+    var craneGroup = null, craneRange = { from: 0, to: 0 };
 
     var matCol = new THREE.MeshStandardMaterial({ color: 0x8db3cb, metalness: 0.45, roughness: 0.45 });
     var matRoof = new THREE.MeshStandardMaterial({ color: 0xb6d1e2, metalness: 0.4, roughness: 0.45 });
+    var matBeam = new THREE.MeshStandardMaterial({ color: 0xa7c4d8, metalness: 0.5, roughness: 0.4 });
     var matPurlin = new THREE.MeshStandardMaterial({ color: 0x6f95ab, metalness: 0.4, roughness: 0.5 });
     var matGirt = new THREE.MeshStandardMaterial({ color: 0x5f8196, metalness: 0.35, roughness: 0.55 });
-    var matSheet = new THREE.MeshStandardMaterial({ color: 0xa9c6d8, metalness: 0.5, roughness: 0.35, transparent: true, opacity: 0.22, side: THREE.DoubleSide, depthWrite: false });
+    var matSheet = new THREE.MeshStandardMaterial({ color: 0x9dbfd4, metalness: 0.45, roughness: 0.4, transparent: true, opacity: 0.34, side: THREE.DoubleSide, depthWrite: false });
     var matBrace = new THREE.LineBasicMaterial({ color: 0xf0b268, transparent: true, opacity: 0.85 });
+    var matWeb = new THREE.LineBasicMaterial({ color: 0x8fb4cc, transparent: true, opacity: 0.8 });
     var matGround = new THREE.MeshStandardMaterial({ color: 0x151b21, roughness: 0.95, metalness: 0 });
+    var matCrane = new THREE.MeshStandardMaterial({ color: 0xf5b942, metalness: 0.3, roughness: 0.5, transparent: true, opacity: 0.38, depthWrite: false });
+    var matCraneSolid = new THREE.MeshStandardMaterial({ color: 0xf5b942, metalness: 0.35, roughness: 0.45, transparent: true, opacity: 0.75 });
 
-    var cam = { theta: 0.72, phi: 1.05, radius: 90, target: new THREE.Vector3(0, 4, 0) };
-    var SLOPE = 0.15;
+    var cam = { theta: 0.62, phi: 0.9, radius: 90, target: new THREE.Vector3(0, 4, 0) };
+    var SLOPE = 0.18;
+    var startTime = performance.now();
 
     function roofY(r, z) {
       var half = r.B / 2;
@@ -186,11 +195,10 @@
       return r.H + (half - Math.abs(z)) * SLOPE;
     }
 
-    function addBox(w, h, d, x, y, z, mat, rx) {
+    function addBox(w, h, d, x, y, z, mat, parent) {
       var m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
       m.position.set(x, y, z);
-      if (rx) m.rotation.x = rx;
-      root.add(m);
+      (parent || root).add(m);
       return m;
     }
 
@@ -204,30 +212,85 @@
       return m;
     }
 
+    /* двутавровая стропильная балка: полки + стенка */
+    function addIBeam(x, z0, y0, z1, y1, depth, width, mat) {
+      var dz = z1 - z0, dy = y1 - y0;
+      var len = Math.sqrt(dz * dz + dy * dy);
+      var g = new THREE.Group();
+      var fl = Math.max(0.045, depth * 0.1);
+      var tw = Math.max(0.035, width * 0.16);
+      var top = new THREE.Mesh(new THREE.BoxGeometry(width, fl, len), mat);
+      top.position.y = depth / 2 - fl / 2;
+      var bot = new THREE.Mesh(new THREE.BoxGeometry(width, fl, len), mat);
+      bot.position.y = -depth / 2 + fl / 2;
+      var web = new THREE.Mesh(new THREE.BoxGeometry(tw, depth - 2 * fl, len), mat);
+      g.add(top); g.add(bot); g.add(web);
+      g.position.set(x, (y0 + y1) / 2, (z0 + z1) / 2);
+      g.rotation.x = Math.atan2(dy, dz);
+      root.add(g);
+      return g;
+    }
+
+    /* ферма: верхний и нижний пояса + решётка */
+    function addTruss(r, x, half) {
+      var H = r.H;
+      var isShed = r.roof === "shed";
+      var depth = Math.max(1.4, Math.min(3.2, r.B / 9));
+      var yBot = H;
+      var yTopLow = roofY(r, half);
+      var yTopHigh = roofY(r, -half);
+      // нижний пояс
+      addBox(0.16, 0.2, r.B, x, yBot, 0, matBeam);
+      // верхние пояса по скатам
+      if (isShed) {
+        var m = addSlopedBeam(x, -half, yTopHigh, half, yTopLow, 0.16, 0.22, matBeam);
+      } else {
+        addSlopedBeam(x, -half, yTopLow, 0, H + half * SLOPE, 0.16, 0.22, matBeam);
+        addSlopedBeam(x, half, yTopLow, 0, H + half * SLOPE, 0.16, 0.22, matBeam);
+      }
+      // решётка
+      var pos = [];
+      var n = Math.max(6, Math.round(r.B / 2.2));
+      for (var k = 0; k <= n; k++) {
+        var z = -half + (k / n) * r.B;
+        var yT = roofY(r, z);
+        var yB = yBot;
+        if (k > 0 && k < n) pos.push(x, yB, z, x, yT, z);
+        if (k < n) {
+          var z2 = -half + ((k + 1) / n) * r.B;
+          var yT2 = roofY(r, z2);
+          if (k % 2 === 0) pos.push(x, yB, z, x, yT2, z2);
+          else pos.push(x, yT, z, x, yB, z2);
+        }
+      }
+      var lg = new THREE.BufferGeometry();
+      lg.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+      root.add(new THREE.LineSegments(lg, matWeb));
+    }
+
     function dispose() {
       while (root.children.length) {
         var c = root.children.pop();
         if (c.geometry) c.geometry.dispose();
       }
+      craneGroup = null;
     }
 
     function build(r) {
       dispose();
       var L = r.L, B = r.B, H = r.H, half = B / 2;
-      var frames = r.frames;
-      var step = r.step;
+      var frames = r.frames, step = r.step;
       var ridge = r.roof === "gable" ? H + half * SLOPE : H + B * SLOPE;
-      var topY = ridge + 0.6;
+      var topY = ridge + 0.7;
+      var isTruss = B > 24;
 
-      // земля
       if (!ground) {
-        var gg = new THREE.PlaneGeometry(Math.max(160, L * 3), Math.max(160, B * 3));
+        var gg = new THREE.PlaneGeometry(600, 600);
         ground = new THREE.Mesh(gg, matGround);
         ground.rotation.x = -Math.PI / 2;
         ground.position.y = -0.02;
         scene.add(ground);
-        var grid = new THREE.GridHelper(Math.max(160, L * 3), 40, 0x24313c, 0x1b252e);
-        grid.position.y = 0;
+        var grid = new THREE.GridHelper(600, 100, 0x24313c, 0x1b252e);
         scene.add(grid);
       }
 
@@ -235,23 +298,25 @@
 
       for (var i = 0; i < frames; i++) {
         var x = -L / 2 + i * (L / (frames - 1));
-        var yLeft = roofY(r, -half);
-        var yRight = roofY(r, half);
-        // колонны
-        addBox(cs, yLeft, cs, x, yLeft / 2, -half, matCol);
-        addBox(cs, yRight, cs, x, yRight / 2, half, matCol);
+        var yL = roofY(r, -half);
+        var yR = roofY(r, half);
+        addBox(cs, yL, cs, x, yL / 2, -half, matCol);
+        addBox(cs, yR, cs, x, yR / 2, half, matCol);
 
-        if (r.roof === "gable") {
-          addSlopedBeam(x, -half, H, 0, H + half * SLOPE, 0.18, 0.34, matRoof);
-          addSlopedBeam(x, half, H, 0, H + half * SLOPE, 0.18, 0.34, matRoof);
-          // стойка в коньке
-          addBox(0.14, half * SLOPE, 0.14, x, H + half * SLOPE / 2, 0, matPurlin);
+        if (isTruss) {
+          addTruss(r, x, half);
+        } else if (r.roof === "gable") {
+          var depth = Math.max(0.28, Math.min(0.7, B * 0.018));
+          addIBeam(x, -half, H, 0, H + half * SLOPE, depth, 0.22, matBeam);
+          addIBeam(x, half, H, 0, H + half * SLOPE, depth, 0.22, matBeam);
         } else {
-          addSlopedBeam(x, -half, H + B * SLOPE, half, H, 0.18, 0.36, matRoof);
+          var depth2 = Math.max(0.28, Math.min(0.7, B * 0.018));
+          addIBeam(x, -half, H + B * SLOPE, half, H, depth2, 0.22, matBeam);
         }
       }
+
       // коньковый прогон
-      if (r.roof === "gable") addBox(L, 0.16, 0.18, 0, H + half * SLOPE + 0.16, 0, matPurlin);
+      if (r.roof === "gable") addBox(L, 0.16, 0.18, 0, H + half * SLOPE + 0.2, 0, matPurlin);
 
       // прогоны по скатам
       var spacing = 1.5;
@@ -261,27 +326,28 @@
           for (var k = 1; k <= nSide; k++) {
             var z = (s === 0 ? -1 : 1) * (half - (k / nSide) * half);
             if (Math.abs(z) < 0.3) continue;
-            var y = roofY(r, z) + 0.1;
-            addBox(L, 0.12, 0.14, 0, y, z, matPurlin);
+            addBox(L, 0.12, 0.14, 0, roofY(r, z) + 0.12, z, matPurlin);
           }
         }
       } else {
         var nP = Math.max(3, Math.round(B / spacing));
         for (var k2 = 1; k2 < nP; k2++) {
           var z2 = -half + (k2 / nP) * B;
-          addBox(L, 0.12, 0.14, 0, roofY(r, z2) + 0.1, z2, matPurlin);
+          addBox(L, 0.12, 0.14, 0, roofY(r, z2) + 0.12, z2, matPurlin);
         }
       }
 
-      // кровля (полупрозрачные скаты)
+      // кровля
       if (r.roof === "gable") {
-        addSlopedBeam(0, -half, H + 0.36, 0, H + half * SLOPE + 0.36, L, 0.05, matSheet);
-        addSlopedBeam(0, half, H + 0.36, 0, H + half * SLOPE + 0.36, L, 0.05, matSheet);
+        addSlopedBeam(0, -half, H + 0.4, 0, H + half * SLOPE + 0.4, L, 0.04, matSheet);
+        addSlopedBeam(0, half, H + 0.4, 0, H + half * SLOPE + 0.4, L, 0.04, matSheet);
+        // коньковая планка
+        addBox(L, 0.06, 0.5, 0, H + half * SLOPE + 0.45, 0, matSheet);
       } else {
-        addSlopedBeam(0, -half, H + B * SLOPE + 0.36, half, H + 0.36, L, 0.05, matSheet);
+        addSlopedBeam(0, -half, H + B * SLOPE + 0.4, half, H + 0.4, L, 0.04, matSheet);
       }
 
-      // стеновые ригели (фахверк боковых стен)
+      // стеновые ригели
       var nGirts = Math.max(2, Math.floor((Math.min(H, ridge) - 1.2) / 1.8));
       for (var g = 1; g <= nGirts; g++) {
         var gy = 0.8 + g * 1.6;
@@ -289,7 +355,7 @@
         if (gy < roofY(r, half)) addBox(L, 0.1, 0.12, 0, gy, half + 0.02, matGirt);
       }
 
-      // торцевые стойки фахверка
+      // торцевые стойки
       var nEnd = Math.max(2, Math.round(B / 3));
       [-1, 1].forEach(function (sx) {
         for (var e = 1; e < nEnd; e++) {
@@ -299,7 +365,7 @@
         }
       });
 
-      // связи (в крайних ячейках)
+      // связи
       var br = [];
       var bays = Math.max(1, Math.min(2, frames - 1));
       for (var b = 0; b < bays; b++) {
@@ -307,23 +373,74 @@
         var xb = xa + step;
         br.push(xa, 0.3, -half - 0.02, xb, Math.min(H, roofY(r, -half)) - 0.4, -half - 0.02);
         br.push(xb, 0.3, -half - 0.02, xa, Math.min(H, roofY(r, -half)) - 0.4, -half - 0.02);
-        br.push(-xa * 1, 0.3, half + 0.02, -xb, Math.min(H, roofY(r, half)) - 0.4, half + 0.02);
+        br.push(-xa, 0.3, half + 0.02, -xb, Math.min(H, roofY(r, half)) - 0.4, half + 0.02);
         br.push(-xb, 0.3, half + 0.02, -xa, Math.min(H, roofY(r, half)) - 0.4, half + 0.02);
         if (r.roof === "gable") {
-          br.push(xa, H + 0.4, -half, xb, H + 0.4 + half * SLOPE, 0);
-          br.push(xb, H + 0.4, -half, xa, H + half * SLOPE, 0);
-          br.push(xa, H + 0.4, half, xb, H + half * SLOPE, 0);
-          br.push(xb, H + 0.4, half, xa, H + half * SLOPE, 0);
+          br.push(xa, H + 0.45, -half, xb, H + 0.45, 0);
+          br.push(xb, H + 0.45, -half, xa, H + 0.45, 0);
+          br.push(xa, H + 0.45, half, xb, H + 0.45, 0);
+          br.push(xb, H + 0.45, half, xa, H + 0.45, 0);
         } else {
-          br.push(xa, H + 0.4, -half, xb, H + B * SLOPE + 0.4, -half);
-          br.push(xb, H + 0.4, half, xa, H + 0.4, half);
+          br.push(xa, H + 0.45, half, xb, H + 0.45, half);
+          br.push(xb, H + 0.45, half, xa, H + 0.45, half);
         }
       }
       var bg = new THREE.BufferGeometry();
       bg.setAttribute("position", new THREE.Float32BufferAttribute(br, 3));
       root.add(new THREE.LineSegments(bg, matBrace));
 
-      cam.target.set(0, (H + topY) * 0.46, 0);
+      // подкрановые консоли, подкрановые балки и кран
+      if (r.crane > 0) {
+        var yCraneRail = Math.min(H - 1.2, Math.max(3.2, H - 2.4));
+        var zRail = half - 0.42;
+        // консоли у каждой колонны
+        for (var c = 0; c < frames; c++) {
+          var cx = -L / 2 + c * (L / (frames - 1));
+          [-1, 1].forEach(function (side) {
+            var zz = side * half;
+            var dir = side > 0 ? -1 : 1;
+            addBox(0.34, 0.36, 0.9, cx, yCraneRail - 0.45, zz + dir * 0.42, matPurlin);
+            // треугольная подкос-консоль
+            addBox(0.2, 0.2, 0.75, cx, yCraneRail - 0.85, zz + dir * 0.34, matGirt);
+          });
+        }
+        // подкрановые балки
+        [-1, 1].forEach(function (side) {
+          addBox(L, 0.5, 0.28, 0, yCraneRail + 0.25, side * zRail, matBeam);
+        });
+
+        // мостовой кран (полупрозрачный)
+        craneGroup = new THREE.Group();
+        var span = (zRail - 0.15) * 2;
+        // главные балки моста
+        [-0.55, 0.55].forEach(function (off) {
+          var gd = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.75, span), matCraneSolid);
+          gd.position.set(off, yCraneRail + 1.15, 0);
+          craneGroup.add(gd);
+        });
+        // концевые балки
+        [-1, 1].forEach(function (side) {
+          var eb = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.4, 0.5), matCraneSolid);
+          eb.position.set(0, yCraneRail + 0.72, side * span / 2);
+          craneGroup.add(eb);
+        });
+        // тележка
+        var troll = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.5, 1.2), matCrane);
+        troll.position.set(0, yCraneRail + 1.78, 0);
+        craneGroup.add(troll);
+        // крюк
+        var rope = new THREE.Mesh(new THREE.BoxGeometry(0.06, yCraneRail * 0.75, 0.06), matCraneSolid);
+        rope.position.set(0, yCraneRail + 1.5 - yCraneRail * 0.375, 0);
+        craneGroup.add(rope);
+        var hook = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.35, 0.35), matCraneSolid);
+        hook.position.set(0, yCraneRail * 0.5, 0);
+        craneGroup.add(hook);
+        root.add(craneGroup);
+        craneRange.from = -L / 2 + 2.2;
+        craneRange.to = L / 2 - 2.2;
+      }
+
+      cam.target.set(0, (H + topY) * 0.45, 0);
       fitCamera(L, B, topY);
       resize();
     }
@@ -332,7 +449,7 @@
       var R = 0.5 * Math.sqrt(L * L + B * B + T * T);
       var vHalf = camera.fov * Math.PI / 360;
       var hHalf = Math.atan(Math.tan(vHalf) * camera.aspect);
-      cam.radius = R / Math.sin(Math.min(vHalf, hHalf)) * 0.84;
+      cam.radius = R / Math.sin(Math.min(vHalf, hHalf)) * 0.9;
       setCam();
     }
 
@@ -378,7 +495,7 @@
     }, { passive: false });
     if (el.reset) {
       el.reset.addEventListener("click", function () {
-        cam.theta = 0.72; cam.phi = 1.05;
+        cam.theta = 0.62; cam.phi = 0.9;
         if (last) fitCamera(last.L, last.B, last.H + (last.roof === "gable" ? last.B / 2 * SLOPE : last.B * SLOPE) + 0.8);
         setCam();
       });
@@ -387,7 +504,13 @@
     if (window.ResizeObserver) new ResizeObserver(function () { resize(); }).observe(box);
     else window.addEventListener("resize", resize);
 
-    (function loop() {
+    (function loop(now) {
+      if (craneGroup) {
+        var t = ((now || performance.now()) - startTime) / 1000;
+        var spanX = craneRange.to - craneRange.from;
+        var pos = craneRange.from + (Math.sin(t * 0.35) * 0.5 + 0.5) * spanX;
+        craneGroup.position.x = pos;
+      }
       renderer.render(scene, camera);
       requestAnimationFrame(loop);
     })();
