@@ -432,29 +432,141 @@
         }
       });
 
-      /* связи */
-      var br = [];
-      var bays = Math.max(1, Math.min(2, frames - 1));
-      for (var b = 0; b < bays; b++) {
-        var xa = -L / 2 + b * step;
-        var xb = xa + step;
-        br.push(xa, 0.3, -half - 0.02, xb, Math.min(0.9 * columnTop(r, -half), sheetBottom(r, -half)) - 0.4, -half - 0.02);
-        br.push(xb, 0.3, -half - 0.02, xa, Math.min(0.9 * columnTop(r, -half), sheetBottom(r, -half)) - 0.4, -half - 0.02);
-        br.push(-xa, 0.3, half + 0.02, -xb, Math.min(0.9 * columnTop(r, half), sheetBottom(r, half)) - 0.4, half + 0.02);
-        br.push(-xb, 0.3, half + 0.02, -xa, Math.min(0.9 * columnTop(r, half), sheetBottom(r, half)) - 0.4, half + 0.02);
-        if (r.roof === "gable") {
-          br.push(xa, sheetBottom(r, -half) - 0.2, -half, xb, sheetBottom(r, 0) - 0.2, 0);
-          br.push(xb, sheetBottom(r, -half) - 0.2, -half, xa, sheetBottom(r, 0) - 0.2, 0);
-          br.push(xa, sheetBottom(r, half) - 0.2, half, xb, sheetBottom(r, 0) - 0.2, 0);
-          br.push(xb, sheetBottom(r, half) - 0.2, half, xa, sheetBottom(r, 0) - 0.2, 0);
-        } else {
-          br.push(xa, sheetBottom(r, half) - 0.2, half, xb, sheetBottom(r, half) - 0.2, half);
-          br.push(xb, sheetBottom(r, half) - 0.2, half, xa, sheetBottom(r, half) - 0.2, half);
+      /* ---------- узлы каркаса: колонны и точки на верхнем поясе/стропилах ---------- */
+      var xAt = function (i) { return -L / 2 + i * (L / (frames - 1)); };
+      function roofLineY(z) { return structTop(r, z) - frameDepth(r) / 2; }
+
+      var nodes = Object.create(null);
+      var nodeList = [];
+      function N(id, x, y, z) {
+        var v = new THREE.Vector3(x, y, z);
+        nodes[id] = v;
+        nodeList.push(v);
+        return id;
+      }
+      for (var ni = 0; ni < frames; ni++) {
+        var nx = xAt(ni);
+        [-1, 1].forEach(function (side) {
+          var nz = side * half;
+          N("ct" + ni + (side > 0 ? "R" : "L"), nx, columnTop(r, nz), nz);
+          N("cb" + ni + (side > 0 ? "R" : "L"), nx, 0.35, nz);
+        });
+      }
+      function roofNode(i, z, tag) {
+        var id = "rf" + i + "_" + tag + "_" + z.toFixed(3);
+        if (!nodes[id]) N(id, xAt(i), roofLineY(z), z);
+        return id;
+      }
+
+      /* ---------- связи и распорки: каждый стержень — между двумя узлами ---------- */
+      var members = [];
+      var keys = Object.create(null);
+      var dupCount = 0;
+      var degeneratePanels = 0;
+      var nodesUsed = Object.create(null);
+      function addMember(aId, bId) {
+        if (!nodes[aId] || !nodes[bId] || aId === bId) return;
+        var key = aId < bId ? aId + "|" + bId : bId + "|" + aId;
+        if (keys[key]) { dupCount++; return; }
+        keys[key] = true;
+        nodesUsed[aId] = true; nodesUsed[bId] = true;
+        members.push([aId, bId]);
+      }
+
+      /* связевые интервалы: две соседние фактические рамы (первый и последний) */
+      var braceBays = [];
+      if (frames >= 2) {
+        braceBays.push(0);
+        if (frames - 2 >= 1) braceBays.push(frames - 2);
+      }
+
+      /* вертикальные связи по колоннам обоих фасадов */
+      [-1, 1].forEach(function (side) {
+        var sfx = side > 0 ? "R" : "L";
+        braceBays.forEach(function (i) {
+          var j = i + 1;
+          addMember("cb" + i + sfx, "ct" + j + sfx);
+          addMember("ct" + i + sfx, "cb" + j + sfx);
+        });
+      });
+
+      /* связи покрытия: панель = 2 соседние рамы x 2 точки вдоль ската */
+      var panels = 0;
+      function addRoofPanel(i, j, z1, z2, tag) {
+        var width = Math.abs(z2 - z1);
+        var len = Math.abs(xAt(j) - xAt(i));
+        if (width < 1e-6 || len < 1e-6) degeneratePanels++;
+        panels++;
+        var a1 = roofNode(i, z1, tag), a2 = roofNode(i, z2, tag);
+        var b1 = roofNode(j, z1, tag), b2 = roofNode(j, z2, tag);
+        addMember(a1, b2);
+        addMember(a2, b1);
+      }
+      if (r.roof === "gable") {
+        [-1, 1].forEach(function (side) {
+          braceBays.forEach(function (i) {
+            addRoofPanel(i, i + 1, side * half * 0.32, side * half * 0.78, "g" + side);
+          });
+        });
+      } else {
+        braceBays.forEach(function (i) {
+          addRoofPanel(i, i + 1, -half * 0.5, half * 0.5, "s");
+        });
+      }
+
+      /* продольные распорки по верху колонн обоих фасадов */
+      var struts = 0;
+      if (frames >= 2) {
+        for (var si = 0; si < frames - 1; si++) {
+          [-1, 1].forEach(function (side) {
+            var sfx = side > 0 ? "R" : "L";
+            var z = side * half;
+            var y = columnTop(r, z);
+            var len = Math.abs(xAt(si + 1) - xAt(si));
+            if (len > 1e-6) {
+              /* между узлами ct(si) и ct(si+1) отдельного продольного элемента нет — ставим распорку */
+              addBox(len, 0.14, 0.14, (xAt(si) + xAt(si + 1)) / 2, y, z, matGirt);
+              struts++;
+            }
+          });
         }
       }
+
+      /* стержни связей */
+      var bpos = [];
+      members.forEach(function (pair) {
+        var p1 = nodes[pair[0]], p2 = nodes[pair[1]];
+        bpos.push(p1.x, p1.y, p1.z, p2.x, p2.y, p2.z);
+      });
       var bg = new THREE.BufferGeometry();
-      bg.setAttribute("position", new THREE.Float32BufferAttribute(br, 3));
-      root.add(new THREE.LineSegments(bg, matBrace));
+      bg.setAttribute("position", new THREE.Float32BufferAttribute(bpos, 3));
+      var braceObj = new THREE.LineSegments(bg, matBrace);
+      braceObj.name = "braces";
+      root.add(braceObj);
+
+      /* аудит: отклонение концов связей от узлов, дубли, вырожденные панели */
+      var endDev = 0;
+      for (var ei = 0; ei < bpos.length; ei += 3) {
+        var best = 1e9;
+        for (var nj = 0; nj < nodeList.length; nj++) {
+          var d = Math.hypot(bpos[ei] - nodeList[nj].x, bpos[ei + 1] - nodeList[nj].y, bpos[ei + 2] - nodeList[nj].z);
+          if (d < best) best = d;
+        }
+        if (best > 1e-6) endDev++;
+      }
+      var sig = 0;
+      for (var sk = 0; sk < bpos.length; sk++) sig += bpos[sk] * (sk + 1);
+      window.__bboxAudit = {
+        frames: frames,
+        columns: frames * 2,
+        members: members.length,
+        endDeviations: endDev,
+        duplicates: dupCount,
+        panels: panels,
+        degeneratePanels: degeneratePanels,
+        struts: struts,
+        signature: Math.round(sig * 100) / 100
+      };
 
       /* подкрановые консоли, балки и мост крана */
       if (r.crane > 0) {
