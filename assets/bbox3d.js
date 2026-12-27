@@ -7,6 +7,7 @@
   var el = {
     len: $("cap-length"), wid: $("cap-width"), hgt: $("cap-height"),
     snow: $("cap-snow"), wind: $("cap-wind"), crane: $("cap-crane"), roof: $("cap-roof"),
+    sheddir: $("cap-sheddir"), shedWrap: $("cap-sheddir-wrap"),
     tons: $("cap-tons"), canvas: $("cap-canvas"), list: $("cap-list"),
     dl: $("cap-download"), send: $("cap-send"), reset: $("cap-reset"), fallback: $("cap-fallback")
   };
@@ -27,6 +28,8 @@
     var B = val(el.wid), L = val(el.len), H = val(el.hgt);
     var crane = val(el.crane);
     var roof = el.roof ? el.roof.value : "gable";
+    var shedDir = el.sheddir ? (parseFloat(el.sheddir.value) || 1) : 1;
+    if (el.shedWrap) el.shedWrap.hidden = roof !== "shed";
     var area = L * B;
     var rate = 26 + 0.6 * B + 6.0 * val(el.snow) + 4.0 * val(el.wind) * H + crane;
     var tons = area * rate / 1000;
@@ -35,7 +38,8 @@
     var share = crane > 0 ? SHARE.crane : SHARE[roof];
     var isTruss = B > 24;
     var roofLabel = isTruss ? (roof === "shed" ? "Фермы односкатной кровли" : "Фермы покрытия") : (roof === "shed" ? "Стропильные балки односкатной кровли" : "Стропильные балки покрытия");
-    var roofDetail = (isTruss ? "фермы" : "стропила из двутавра") + " · " + frames + " рам · " + (roof === "shed" ? "односкатная" : "двускатная") + " кровля";
+    var shedText = (el.sheddir && parseFloat(el.sheddir.value) < 0) ? "уклон к задней стороне" : "уклон к передней стороне";
+    var roofDetail = (isTruss ? "фермы" : "стропила из двутавра") + " · " + frames + " рам · " + (roof === "shed" ? "односкатная, " + shedText : "двускатная") + " кровля";
     var groups = [
       { key: "cols", label: "Колонны", share: share.cols, mass: tons * share.cols, detail: "основные колонны каркаса · " + (frames * 2) + " шт" },
       { key: "roof", label: roofLabel, share: share.roof, mass: tons * share.roof, detail: roofDetail },
@@ -45,7 +49,7 @@
     ];
     return {
       L: L, B: B, H: H, snow: val(el.snow), wind: val(el.wind), crane: crane,
-      roof: roof, area: area, rate: rate, tons: tons, step: step, frames: frames, groups: groups, isTruss: isTruss
+      roof: roof, shedDir: shedDir, area: area, rate: rate, tons: tons, step: step, frames: frames, groups: groups, isTruss: isTruss
     };
   }
 
@@ -191,7 +195,7 @@
 
     function roofY(r, z) {
       var half = r.B / 2;
-      if (r.roof === "shed") return r.H + (half - z) * SLOPE;
+      if (r.roof === "shed") return r.H + (half - (r.shedDir || 1) * z) * SLOPE;
       return r.H + (half - Math.abs(z)) * SLOPE;
     }
 
@@ -310,8 +314,10 @@
           addIBeam(x, -half, H, 0, H + half * SLOPE, depth, 0.22, matBeam);
           addIBeam(x, half, H, 0, H + half * SLOPE, depth, 0.22, matBeam);
         } else {
+          var shedDir = r.shedDir || 1;
           var depth2 = Math.max(0.28, Math.min(0.7, B * 0.018));
-          addIBeam(x, -half, H + B * SLOPE, half, H, depth2, 0.22, matBeam);
+          if (shedDir > 0) addIBeam(x, -half, H + B * SLOPE, half, H, depth2, 0.22, matBeam);
+          else addIBeam(x, half, H + B * SLOPE, -half, H, depth2, 0.22, matBeam);
         }
       }
 
@@ -344,7 +350,7 @@
         // коньковая планка
         addBox(L, 0.06, 0.5, 0, H + half * SLOPE + 0.45, 0, matSheet);
       } else {
-        addSlopedBeam(0, -half, H + B * SLOPE + 0.4, half, H + 0.4, L, 0.04, matSheet);
+        addSlopedBeam(0, -half, roofY(r, -half) + 0.4, half, roofY(r, half) + 0.4, L, 0.04, matSheet);
       }
 
       // стеновые ригели
@@ -518,7 +524,7 @@
     return { update: function (r) { build(r); } };
   }
 
-  ["len", "wid", "hgt", "snow", "wind", "crane", "roof"].forEach(function (k) {
+  ["len", "wid", "hgt", "snow", "wind", "crane", "roof", "sheddir"].forEach(function (k) {
     if (!el[k]) return;
     el[k].addEventListener("input", update);
     el[k].addEventListener("change", update);
