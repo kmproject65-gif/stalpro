@@ -178,15 +178,15 @@
     var matBeam = new THREE.MeshStandardMaterial({ color: 0xa7c4d8, metalness: 0.5, roughness: 0.4 });
     var matPurlin = new THREE.MeshStandardMaterial({ color: 0x6f95ab, metalness: 0.4, roughness: 0.5 });
     var matGirt = new THREE.MeshStandardMaterial({ color: 0x5f8196, metalness: 0.35, roughness: 0.55 });
-    var matSheet = new THREE.MeshStandardMaterial({ color: 0x9dbfd4, metalness: 0.45, roughness: 0.4, transparent: true, opacity: 0.34, side: THREE.DoubleSide, depthWrite: false });
+    var matSheet = new THREE.MeshStandardMaterial({ color: 0x9dbfd4, metalness: 0.45, roughness: 0.4, transparent: true, opacity: 0.26, side: THREE.DoubleSide, depthWrite: false });
     var matBrace = new THREE.LineBasicMaterial({ color: 0xf0b268, transparent: true, opacity: 0.85 });
     var matWeb = new THREE.LineBasicMaterial({ color: 0x8fb4cc, transparent: true, opacity: 0.8 });
     var matGround = new THREE.MeshStandardMaterial({ color: 0x151b21, roughness: 0.95, metalness: 0 });
-    var matCrane = new THREE.MeshStandardMaterial({ color: 0xf5b942, metalness: 0.3, roughness: 0.5, transparent: true, opacity: 0.38, depthWrite: false });
-    var matCraneSolid = new THREE.MeshStandardMaterial({ color: 0xf5b942, metalness: 0.35, roughness: 0.45, transparent: true, opacity: 0.75 });
+    var matCrane = new THREE.MeshStandardMaterial({ color: 0xffa726, metalness: 0.3, roughness: 0.45, transparent: true, opacity: 0.65, depthWrite: false });
+    var matCraneSolid = new THREE.MeshStandardMaterial({ color: 0xffa726, metalness: 0.4, roughness: 0.4, transparent: true, opacity: 0.92 });
 
-    var cam = { theta: 0.62, phi: 0.9, radius: 90, target: new THREE.Vector3(0, 4, 0) };
-    var SLOPE = 0.18;
+    var cam = { theta: 0.72, phi: 0.62, radius: 90, target: new THREE.Vector3(0, 4, 0) };
+    var SLOPE = 0.2;
     var startTime = performance.now();
 
     function roofY(r, z) {
@@ -495,7 +495,7 @@
     }, { passive: false });
     if (el.reset) {
       el.reset.addEventListener("click", function () {
-        cam.theta = 0.62; cam.phi = 0.9;
+        cam.theta = 0.72; cam.phi = 0.62;
         if (last) fitCamera(last.L, last.B, last.H + (last.roof === "gable" ? last.B / 2 * SLOPE : last.B * SLOPE) + 0.8);
         setCam();
       });
