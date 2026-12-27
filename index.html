@@ -126,7 +126,7 @@
   }
 ]
 </script>
-  <link rel="stylesheet" href="app-6.css" />
+  <link rel="stylesheet" href="app-7.css" />
 </head>
 <body>
   <!-- Фоновый видеоряд из визуалов узлов -->
@@ -919,6 +919,10 @@
               <div class="cap3d__canvas" id="cap-canvas"></div>
               <p class="cap3d__hint">Потяните мышью — повернуть · колесо — масштаб</p>
               <p class="cap3d__fallback" id="cap-fallback" hidden>3D-просмотр недоступен в этом браузере — расчёт справа работает.</p>
+              <div class="cap3d__layers" role="group" aria-label="Слои модели">
+                <button class="cap3d__layer" type="button" id="cap-roof-toggle" aria-pressed="false">Кровля</button>
+                <button class="cap3d__layer" type="button" id="cap-walls-toggle" aria-pressed="false">Наружные стены</button>
+              </div>
               <button class="cap3d__reset" type="button" id="cap-reset">Сбросить вид</button>
             </div>
 
@@ -1653,7 +1657,7 @@
   <script src="script.js?v=20261214a"></script>
   <script src="assets/gallery-data.js"></script>
   <script src="assets/viewer.js"></script>
-  <script src="assets/vendor/three.min.js?v=20261228d"></script>
-  <script src="assets/bbox3d.js?v=20261228d"></script>
+  <script src="assets/vendor/three.min.js?v=20261228e"></script>
+  <script src="assets/bbox3d.js?v=20261228e"></script>
 </body>
 </html>
