@@ -8,9 +8,13 @@
     len: $("cap-length"), wid: $("cap-width"), hgt: $("cap-height"),
     snow: $("cap-snow"), wind: $("cap-wind"), crane: $("cap-crane"), roof: $("cap-roof"),
     sheddir: $("cap-sheddir"), shedWrap: $("cap-sheddir-wrap"),
-    tons: $("cap-tons"), canvas: $("cap-canvas"), list: $("cap-list"),
+    tons: $("cap-tons"), sub: $("cap-sub"), rateOut: $("cap-rate-out"), areaOut: $("cap-area-out"),
+    rangeOut: $("cap-range"), concreteOut: $("cap-concrete-out"), scope: $("cap-scope"),
+    canvas: $("cap-canvas"), list: $("cap-list"),
     dl: $("cap-download"), send: $("cap-send"), reset: $("cap-reset"), fallback: $("cap-fallback"),
-    roofBtn: $("cap-roof-toggle"), wallsBtn: $("cap-walls-toggle")
+    roofBtn: $("cap-roof-toggle"), wallsBtn: $("cap-walls-toggle"),
+    floorRadios: document.querySelectorAll('input[name="cap-floors"]'),
+    floorWrap: $("cap-floorlevel-wrap"), floorLevel: $("cap-floorlevel"), floorMsg: $("cap-floorlevel-msg")
   };
   if (!el.len || !el.canvas) return;
 
@@ -19,6 +23,28 @@
     shed:  { cols: 0.19, roof: 0.43, purlin: 0.14, brace: 0.10, other: 0.14 },
     crane: { cols: 0.25, roof: 0.37, purlin: 0.14, brace: 0.10, other: 0.14 }
   };
+
+  /* ---------- общие размеры пола по грунту и перекрытия ---------- */
+  var SLAB_T = 0.20;          /* толщина бетонной плиты основания, м */
+  var SLAB_MARGIN = 0.25;     /* свес плиты за габарит здания с каждой стороны, м */
+  var FLOOR_SLAB_T = 0.12;    /* толщина плиты межэтажного перекрытия, м */
+  var CONCRETE_DENSITY = 2.4; /* т/м³ */
+
+  function floorBeamDepths(B) {
+    return {
+      mainH: Math.max(0.35, Math.min(0.85, 0.30 + 0.015 * B)),
+      secH: Math.max(0.20, Math.min(0.32, 0.18 + 0.004 * B))
+    };
+  }
+
+  function storeysSelected() {
+    if (el.floorRadios && el.floorRadios.length) {
+      for (var i = 0; i < el.floorRadios.length; i++) {
+        if (el.floorRadios[i].checked) return parseInt(el.floorRadios[i].value, 10) === 2 ? 2 : 1;
+      }
+    }
+    return 1;
+  }
 
   function fmt(n, d) {
     return n.toLocaleString("ru-RU", { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -51,9 +77,71 @@
       { key: "brace", label: "Связи, фахверк", share: share.brace, mass: tons * share.brace, detail: "вертикальные и горизонтальные связи, торцевые стойки" },
       { key: "other", label: "Прочее", share: share.other, mass: tons * share.other, detail: "фасонки, закладные, болты, монтажные детали" + (crane > 0 ? ", подкрановые балки" : "") }
     ];
+
+    /* ---------- этажность, межэтажное перекрытие, бетонная плита основания ---------- */
+    var storeys = storeysSelected();
+    var fd = floorBeamDepths(B);
+    var floorDepth = FLOOR_SLAB_T + fd.secH + fd.mainH;
+    var rawStr = el.floorLevel ? String(el.floorLevel.value) : "";
+    var rawFloor = parseFloat(rawStr.replace(",", "."));
+    if (!isFinite(rawFloor)) rawFloor = 4.5;
+    /* шаг поля 0,1 м: границы тоже кратны 0,1 м */
+    var minFloor = Math.ceil(floorDepth * 10 - 1e-9) / 10;
+    var maxFloor = Math.max(0, Math.floor((H - 0.05) * 10 + 1e-9) / 10);
+    var fit = (maxFloor - minFloor) > 0.05;
+    var level = Math.min(maxFloor, Math.max(minFloor, rawFloor));
+    var floorMsg = "";
+    if (storeys === 2) {
+      if (!fit) {
+        floorMsg = "Недостаточно высоты: до низа покрытия " + fmt(H, 1) +
+          " м, а плите с балками перекрытия нужно не менее " + fmt(minFloor, 1) + " м.";
+      } else if (rawFloor > maxFloor + 1e-9) {
+        floorMsg = "Максимум " + fmt(maxFloor, 1) + " м — выше начинается покрытие (низ балок).";
+      } else if (rawFloor < minFloor - 1e-9) {
+        floorMsg = "Минимум " + fmt(minFloor, 1) + " м — ниже балки перекрытия опустятся под плиту основания.";
+      }
+    }
+    var floor = {
+      on: storeys === 2, fit: fit, top: level, slabT: FLOOR_SLAB_T, secH: fd.secH, mainH: fd.mainH,
+      secTop: level - FLOOR_SLAB_T,
+      mainTop: level - FLOOR_SLAB_T - fd.secH,
+      mainCenter: level - FLOOR_SLAB_T - fd.secH - fd.mainH / 2,
+      minLevel: minFloor, maxLevel: maxFloor, raw: rawFloor, message: floorMsg,
+      secCount: 0, secZ: []
+    };
+    var floorMetal = 0, mainMass = 0, secMass = 0;
+    if (storeys === 2 && fit) {
+      var secCount = Math.max(2, Math.round(B / 2) - 1);
+      var mainKgM = 22 + Math.max(0, fd.mainH - 0.2) * 235;
+      var secKgM = 22 + Math.max(0, fd.secH - 0.2) * 235;
+      mainMass = frames * B * mainKgM / 1000;
+      secMass = secCount * L * secKgM / 1000;
+      floorMetal = mainMass + secMass;
+      floor.secCount = secCount;
+      for (var fz = 1; fz <= secCount; fz++) floor.secZ.push(-B / 2 + (fz / (secCount + 1)) * B);
+      groups.push({
+        key: "floor",
+        label: "Межэтажное перекрытие — 2-й этаж (дополнительно)",
+        share: null,
+        mass: floorMetal,
+        detail: "главные балки: " + fmt(mainMass, 1) + " т (" + frames + " шт. поперёк здания, пролёт " +
+          fmt(B, 1) + " м) · второстепенные балки: " + fmt(secMass, 1) + " т (" + secCount + " шт. вдоль здания) · " +
+          "плита " + fmt(FLOOR_SLAB_T * 1000, 0) + " мм (бетон в металлоёмкость не входит)"
+      });
+    }
+    var metalTotal = tons + floorMetal;
+    var slabWidth = L + 2 * SLAB_MARGIN;
+    var slabDepth = B + 2 * SLAB_MARGIN;
+    var concreteVolume = slabWidth * slabDepth * SLAB_T;
+    var concrete = {
+      width: slabWidth, depth: slabDepth, thick: SLAB_T,
+      volume: concreteVolume, massT: concreteVolume * CONCRETE_DENSITY
+    };
     return {
       L: L, B: B, H: H, snow: val(el.snow), wind: val(el.wind), crane: crane,
-      roof: roof, shedDir: shedDir, area: area, rate: rate, tons: tons, step: step, frames: frames, groups: groups, isTruss: isTruss
+      roof: roof, shedDir: shedDir, area: area, rate: rate, tons: tons, step: step, frames: frames, groups: groups, isTruss: isTruss,
+      storeys: storeys, floor: floor, floorMetal: floorMetal, mainMass: mainMass, secMass: secMass,
+      metalTotal: metalTotal, concrete: concrete
     };
   }
 
@@ -63,6 +151,7 @@
     el.list.innerHTML = "";
     r.groups.forEach(function (g) {
       var li = document.createElement("li");
+      if (g.key === "floor") li.className = "fgroup--extra";
       li.innerHTML = '<span class="fgroup__name">' + g.label + '</span>' +
         '<b class="fgroup__mass">' + fmt(g.mass, 1) + ' т</b>' +
         '<em class="fgroup__detail">' + g.detail + '</em>';
@@ -70,12 +159,66 @@
     });
   }
 
+  function renderOutputs(r) {
+    if (el.tons) el.tons.textContent = fmt(r.metalTotal, r.metalTotal >= 100 ? 0 : 1);
+    if (el.sub) {
+      if (r.storeys === 2) {
+        el.sub.textContent = r.floor.fit
+          ? "Каркас ≈ " + fmt(r.tons, 1) + " т + перекрытие 2-го этажа ≈ " + fmt(r.floorMetal, 1) + " т"
+          : "Оценка каркаса; перекрытие не размещено — недостаточно высоты";
+      } else {
+        el.sub.textContent = "≈ " + fmt(r.rate, 0) + " кг/м² × " + fmt(r.area, 0) + " м²";
+      }
+    }
+    if (el.rateOut) el.rateOut.textContent = fmt(r.rate, 0) + " кг/м²" + (r.storeys === 2 && r.floor.fit ? " (каркас)" : "");
+    if (el.areaOut) el.areaOut.textContent = fmt(r.area, 0) + " м²";
+    if (el.rangeOut) el.rangeOut.textContent = "±" + fmt(r.metalTotal * 0.15, 1) + " т";
+    if (el.concreteOut) {
+      el.concreteOut.textContent = fmt(r.concrete.massT, 0) + " т · " + fmt(r.concrete.volume, 1) + " м³";
+    }
+    if (el.scope) {
+      if (r.storeys === 2) {
+        el.scope.hidden = false;
+        el.scope.textContent = r.floor.fit
+          ? "Двухэтажный режим. Итог = оценка одноэтажного каркаса по удельной модели (" + fmt(r.tons, 1) +
+            " т) + отдельная оценка металла межэтажного перекрытия (" + fmt(r.floorMetal, 1) +
+            " т). Бетон плит в металлоёмкость не входит и показан отдельно."
+          : "Двухэтажный режим. Перекрытие не размещено из-за недостаточной высоты; показана только оценка каркаса.";
+      } else {
+        el.scope.hidden = true;
+        el.scope.textContent = "";
+      }
+    }
+  }
+
+  function syncFloorUI(r) {
+    var two = r.storeys === 2;
+    if (el.floorWrap) el.floorWrap.hidden = !two;
+    if (!el.floorLevel) return;
+    if (two) {
+      el.floorLevel.min = r.floor.minLevel.toFixed(2);
+      el.floorLevel.max = r.floor.maxLevel.toFixed(2);
+      el.floorLevel.classList.toggle("is-invalid", !!r.floor.message);
+      el.floorLevel.setAttribute("aria-invalid", r.floor.message ? "true" : "false");
+    } else {
+      el.floorLevel.classList.remove("is-invalid");
+      el.floorLevel.removeAttribute("aria-invalid");
+    }
+    if (el.floorMsg) {
+      el.floorMsg.hidden = !(two && r.floor.message);
+      el.floorMsg.textContent = two ? r.floor.message : "";
+    }
+  }
+
   function update() {
     var r = params();
     last = r;
+    syncFloorUI(r);
+    renderOutputs(r);
     renderList(r);
     if (window.STALPRO_BBOX_3D) window.STALPRO_BBOX_3D.update(r);
   }
+  window.STALPRO_BBOX_CALC = { refresh: function () { update(); } };
 
   /* слои: кровля и наружные стены */
   var layers = { roof: false, walls: false };
@@ -103,6 +246,9 @@
     lines.push("  Длина: " + fmt(r.L, 1) + " м");
     lines.push("  Пролёт: " + fmt(r.B, 1) + " м");
     lines.push("  Высота до низа балок: " + fmt(r.H, 1) + " м");
+    lines.push("  Этажность: " + (r.storeys === 2
+      ? "2 этажа, отметка пола второго этажа " + fmt(r.floor.top, 2) + " м" + (r.floor.fit ? "" : " (перекрытие не размещено — недостаточно высоты)")
+      : "1 этаж"));
     lines.push("  Кровля: " + (r.roof === "shed" ? "односкатная" : "двускатная") + (r.isTruss ? ", фермы" : ", стропильные балки"));
     lines.push("  Снеговой район: " + fmt(r.snow, 1) + " кН/м²");
     lines.push("  Ветровой район: " + fmt(r.wind, 2) + " кПа");
@@ -118,7 +264,14 @@
       lines.push("  " + g.label + ": " + fmt(g.mass, 1) + " т (" + g.detail + ")");
     });
     lines.push("");
-    lines.push("ИТОГО: " + fmt(r.tons, 1) + " т");
+    lines.push("ИТОГО металл: " + fmt(r.metalTotal, 1) + " т");
+    if (r.storeys === 2) {
+      lines.push("  в том числе: каркас " + fmt(r.tons, 1) + " т" +
+        (r.floor.fit ? "; перекрытие 2-го этажа " + fmt(r.floorMetal, 1) + " т" : "; перекрытие не размещено"));
+    }
+    lines.push("Бетон плиты основания (справочно, не входит в металлоёмкость): " +
+      fmt(r.concrete.massT, 0) + " т (" + fmt(r.concrete.volume, 1) + " м³, плита " +
+      fmt(r.concrete.width, 2) + " × " + fmt(r.concrete.depth, 2) + " × " + fmt(r.concrete.thick, 2) + " м)");
     lines.push("");
     lines.push("Оценка предварительная, точность ±15 %. Не заменяет проектную документацию и расчёт по СП 16.13330, СП 20.13330.");
     return lines.join("\r\n");
@@ -142,9 +295,12 @@
       if (!last) return;
       var r = last;
       var text = "Прошу уточнить металлоёмкость и стоимость каркаса.\n" +
-        "Здание: " + fmt(r.L, 0) + " × " + fmt(r.B, 0) + " м, высота " + fmt(r.H, 1) + " м, кровля " + (r.roof === "shed" ? "односкатная" : "двускатная") + ".\n" +
+        "Здание: " + fmt(r.L, 0) + " × " + fmt(r.B, 0) + " м, высота до низа балок " + fmt(r.H, 1) + " м, кровля " + (r.roof === "shed" ? "односкатная" : "двускатная") + ".\n" +
+        "Этажность: " + (r.storeys === 2 ? "2 этажа, отметка пола второго этажа " + fmt(r.floor.top, 2) + " м" : "1 этаж") + ".\n" +
         "Снеговой район: " + fmt(r.snow, 1) + " кН/м²; ветровой: " + fmt(r.wind, 2) + " кПа; краны: " + (r.crane ? "есть" : "нет") + ".\n" +
-        "Предварительная оценка: около " + fmt(r.tons, 1) + " т (" + fmt(r.rate, 0) + " кг/м²).\n" +
+        "Предварительная оценка металла: около " + fmt(r.metalTotal, 1) + " т" +
+        (r.storeys === 2 && r.floor.fit ? " (каркас " + fmt(r.tons, 1) + " т + перекрытие 2-го этажа " + fmt(r.floorMetal, 1) + " т)" : "") + ".\n" +
+        "Бетон плиты основания (справочно): " + fmt(r.concrete.massT, 0) + " т (" + fmt(r.concrete.volume, 1) + " м³).\n" +
         "Прошу подготовить расчёт по СП 16.13330 и СП 20.13330.";
       var comment = document.getElementById("comment");
       if (comment) {
@@ -196,8 +352,11 @@
     var root = new THREE.Group();
     scene.add(root);
     var ground = null;
+    var groundGrid = null;
     var craneGroup = null, craneRange = { from: 0, to: 0 };
     var roofGroup = null, wallGroup = null;
+    var floorGroup = null, foundationSlab = null, strutGroup = null;
+    var strutData = [];
 
     var matCol = new THREE.MeshStandardMaterial({ color: 0x8db3cb, metalness: 0.45, roughness: 0.45 });
     var matRoof = new THREE.MeshStandardMaterial({ color: 0xb6d1e2, metalness: 0.4, roughness: 0.45 });
@@ -209,6 +368,10 @@
     var matBrace = new THREE.LineBasicMaterial({ color: 0xf0b268, transparent: true, opacity: 0.85 });
     var matWeb = new THREE.LineBasicMaterial({ color: 0x8fb4cc, transparent: true, opacity: 0.8 });
     var matGround = new THREE.MeshStandardMaterial({ color: 0x151b21, roughness: 0.95, metalness: 0 });
+    var matConcrete = new THREE.MeshStandardMaterial({ color: 0x807b74, roughness: 0.96, metalness: 0 });
+    var matFloorSlab = new THREE.MeshStandardMaterial({
+      color: 0x99938c, roughness: 0.93, metalness: 0, transparent: true, opacity: 0.6
+    });
     var matCrane = new THREE.MeshStandardMaterial({ color: 0xffa726, metalness: 0.3, roughness: 0.45, transparent: true, opacity: 0.65, depthWrite: false });
     var matCraneSolid = new THREE.MeshStandardMaterial({ color: 0xffa726, metalness: 0.4, roughness: 0.4, transparent: true, opacity: 0.92 });
 
@@ -274,6 +437,23 @@
       return g;
     }
 
+    /* горизонтальная балка-двутавр вдоль оси X: x0..x1, центр по Y, координата Z */
+    function addIBeamX(x0, x1, yCenter, z, depth, width, mat, parent) {
+      var len = Math.abs(x1 - x0);
+      var g = new THREE.Group();
+      var fl = Math.max(0.04, depth * 0.1);
+      var tw = Math.max(0.03, width * 0.16);
+      var top = new THREE.Mesh(new THREE.BoxGeometry(len, fl, width), mat);
+      top.position.y = depth / 2 - fl / 2;
+      var bot = new THREE.Mesh(new THREE.BoxGeometry(len, fl, width), mat);
+      bot.position.y = -depth / 2 + fl / 2;
+      var web = new THREE.Mesh(new THREE.BoxGeometry(len, depth - 2 * fl, tw), mat);
+      g.add(top); g.add(bot); g.add(web);
+      g.position.set((x0 + x1) / 2, yCenter, z);
+      (parent || root).add(g);
+      return g;
+    }
+
     function addTruss(r, x, half) {
       var isShed = r.roof === "shed";
       var yBottomCenter = r.H + 0.1;
@@ -311,6 +491,7 @@
         if (c.traverse) c.traverse(function (o) { if (o.geometry) o.geometry.dispose(); });
       }
       craneGroup = null; roofGroup = null; wallGroup = null;
+      floorGroup = null; foundationSlab = null; strutGroup = null; strutData = [];
     }
 
     function build(r) {
@@ -318,21 +499,32 @@
       var L = r.L, B = r.B, H = r.H, half = B / 2;
       var frames = r.frames, step = r.step;
       var isTruss = B > 24;
+      var hasFloor = !!(r.floor && r.floor.on && r.floor.fit);
+      var xAt = function (i) { return -L / 2 + i * (L / (frames - 1)); };
 
       if (!ground) {
         var gg = new THREE.PlaneGeometry(600, 600);
         ground = new THREE.Mesh(gg, matGround);
         ground.rotation.x = -Math.PI / 2;
-        ground.position.y = -0.02;
+        ground.position.y = -SLAB_T - 0.03;
         scene.add(ground);
-        scene.add(new THREE.GridHelper(600, 100, 0x24313c, 0x1b252e));
+        groundGrid = new THREE.GridHelper(600, 100, 0x24313c, 0x1b252e);
+        groundGrid.position.y = -SLAB_T - 0.02;
+        scene.add(groundGrid);
       }
+
+      /* бетонная плита пола по грунту: верх на 0,000, толщина отложена вниз */
+      var slabGeo = new THREE.BoxGeometry(r.concrete.width, r.concrete.thick, r.concrete.depth);
+      foundationSlab = new THREE.Mesh(slabGeo, matConcrete);
+      foundationSlab.position.set(0, -r.concrete.thick / 2, 0);
+      foundationSlab.name = "foundationSlab";
+      root.add(foundationSlab);
 
       var cs = 0.34;
       var d = beamDepth(r);
 
       for (var i = 0; i < frames; i++) {
-        var x = -L / 2 + i * (L / (frames - 1));
+        var x = xAt(i);
         var yL = columnTop(r, -half);
         var yR = columnTop(r, half);
         addBox(cs, yL, cs, x, yL / 2, -half, matCol);
@@ -346,6 +538,29 @@
         } else {
           addIBeam(x, -half, columnTop(r, -half) + d / 2, half, columnTop(r, half) + d / 2, d, 0.22, matBeam);
         }
+      }
+
+      /* межэтажное перекрытие второго этажа */
+      if (hasFloor) {
+        var fTop = r.floor.top, fSlabT = r.floor.slabT, fSecH = r.floor.secH, fMainH = r.floor.mainH;
+        floorGroup = new THREE.Group();
+        floorGroup.name = "floorGroup";
+        root.add(floorGroup);
+
+        var fSlab = new THREE.Mesh(new THREE.BoxGeometry(L, fSlabT, B), matFloorSlab);
+        fSlab.position.set(0, fTop - fSlabT / 2, 0);
+        fSlab.name = "floorSlab";
+        floorGroup.add(fSlab);
+
+        for (var fmi = 0; fmi < frames; fmi++) {
+          var mainBeam = addIBeam(xAt(fmi), -half, r.floor.mainCenter, half, r.floor.mainCenter, fMainH, 0.22, matBeam, floorGroup);
+          mainBeam.name = "floorMainBeam";
+        }
+        var secCenter = r.floor.secTop - fSecH / 2;
+        r.floor.secZ.forEach(function (fz2) {
+          var secBeam = addIBeamX(-L / 2, L / 2, secCenter, fz2, fSecH, 0.14, matPurlin, floorGroup);
+          secBeam.name = "floorSecondaryBeam";
+        });
       }
 
       /* прогоны — на верхней поверхности балок/ферм */
@@ -433,7 +648,6 @@
       });
 
       /* ---------- узлы каркаса: колонны и точки на верхнем поясе/стропилах ---------- */
-      var xAt = function (i) { return -L / 2 + i * (L / (frames - 1)); };
       function roofLineY(z) { return structTop(r, z) - frameDepth(r) / 2; }
 
       var nodes = Object.create(null);
@@ -450,6 +664,9 @@
           var nz = side * half;
           N("ct" + ni + (side > 0 ? "R" : "L"), nx, columnTop(r, nz), nz);
           N("cb" + ni + (side > 0 ? "R" : "L"), nx, 0.35, nz);
+          if (hasFloor) {
+            N("mf" + ni + (side > 0 ? "R" : "L"), nx, r.floor.mainCenter, nz);
+          }
         });
       }
       function roofNode(i, z, tag) {
@@ -485,8 +702,16 @@
         var sfx = side > 0 ? "R" : "L";
         braceBays.forEach(function (i) {
           var j = i + 1;
-          addMember("cb" + i + sfx, "ct" + j + sfx);
-          addMember("ct" + i + sfx, "cb" + j + sfx);
+          if (hasFloor) {
+            /* двухэтажный каркас: ярусы связей разбиты узлом на уровне перекрытия */
+            addMember("cb" + i + sfx, "mf" + j + sfx);
+            addMember("mf" + i + sfx, "cb" + j + sfx);
+            addMember("mf" + i + sfx, "ct" + j + sfx);
+            addMember("ct" + i + sfx, "mf" + j + sfx);
+          } else {
+            addMember("cb" + i + sfx, "ct" + j + sfx);
+            addMember("ct" + i + sfx, "cb" + j + sfx);
+          }
         });
       });
 
@@ -514,19 +739,27 @@
         });
       }
 
-      /* продольные распорки по верху колонн обоих фасадов */
-      var struts = 0;
+      /* продольные балки-распорки по верху колонн обоих фасадов.
+         Это самостоятельная геометрия корневого уровня: она не входит ни в слой кровли,
+         ни в слой наружных стен и не зависит от их видимости. */
+      strutGroup = new THREE.Group();
+      strutGroup.name = "strutGroup";
+      root.add(strutGroup);
+      var strutDepth = 0.20;
       if (frames >= 2) {
         for (var si = 0; si < frames - 1; si++) {
           [-1, 1].forEach(function (side) {
             var sfx = side > 0 ? "R" : "L";
             var z = side * half;
-            var y = columnTop(r, z);
+            var yTop = columnTop(r, z);           /* фактическая отметка верха колонны этой рамы */
             var len = Math.abs(xAt(si + 1) - xAt(si));
             if (len > 1e-6) {
-              /* между узлами ct(si) и ct(si+1) отдельного продольного элемента нет — ставим распорку */
-              addBox(len, 0.14, 0.14, (xAt(si) + xAt(si + 1)) / 2, y, z, matGirt);
-              struts++;
+              var strut = addIBeamX(xAt(si), xAt(si + 1), yTop - strutDepth / 2, z, strutDepth, 0.16, matBeam, strutGroup);
+              strut.name = "strut" + sfx + "_" + si;
+              strutData.push({
+                side: sfx, index: si, x0: xAt(si), x1: xAt(si + 1),
+                yTop: yTop, yCenter: yTop - strutDepth / 2, z: z
+              });
             }
           });
         }
@@ -564,7 +797,24 @@
         duplicates: dupCount,
         panels: panels,
         degeneratePanels: degeneratePanels,
-        struts: struts,
+        struts: strutData.length,
+        strutsLeft: strutData.filter(function (s) { return s.side === "L"; }).length,
+        strutsRight: strutData.filter(function (s) { return s.side === "R"; }).length,
+        strutData: strutData.map(function (s) {
+          return { side: s.side, index: s.index, x0: s.x0, x1: s.x1, yTop: s.yTop, z: s.z };
+        }),
+        slab: {
+          top: 0, thickness: r.concrete.thick, width: r.concrete.width, depth: r.concrete.depth,
+          volume: r.concrete.volume, massT: r.concrete.massT
+        },
+        floor: {
+          on: hasFloor, requested: r.storeys === 2, top: hasFloor ? r.floor.top : null,
+          thickness: FLOOR_SLAB_T, mainH: r.floor.mainH, secH: r.floor.secH,
+          mainBeams: hasFloor ? frames : 0, secondaryBeams: hasFloor ? r.floor.secCount : 0,
+          baseMetal: r.tons, extraMetal: r.floorMetal, totalMetal: r.metalTotal, message: r.floor.message,
+          min: r.floor.minLevel, max: r.floor.maxLevel, fit: r.floor.fit
+        },
+        layers: { roof: layers.roof, walls: layers.walls },
         signature: Math.round(sig * 100) / 100
       };
 
@@ -683,6 +933,18 @@
     if (window.ResizeObserver) new ResizeObserver(function () { resize(); }).observe(box);
     else window.addEventListener("resize", resize);
 
+    function setCamera(x, y, z, tx, ty, tz) {
+      userMoved = true;
+      cam.target.set(tx || 0, ty || 0, tz || 0);
+      camera.position.set(x, y, z);
+      camera.lookAt(cam.target);
+      var dx = x - cam.target.x, dy = y - cam.target.y, dz = z - cam.target.z;
+      cam.radius = Math.sqrt(dx * dx + dy * dy + dz * dz) || cam.radius;
+      cam.phi = Math.acos(Math.max(-1, Math.min(1, dy / cam.radius)));
+      cam.theta = Math.atan2(dz, dx);
+      setCam();
+    }
+
     (function loop(now) {
       if (craneGroup) {
         var t = ((now || performance.now()) - startTime) / 1000;
@@ -696,7 +958,47 @@
 
     return {
       update: function (r) { build(r); },
-      setLayers: function (l) { layers.roof = !!l.roof; layers.walls = !!l.walls; applyVisibility(); }
+      setLayers: function (l) { layers.roof = !!l.roof; layers.walls = !!l.walls; applyVisibility(); },
+      setCamera: setCamera,
+      getDebug: function () {
+        function vis(o) {
+          while (o) { if (!o.visible) return false; o = o.parent; }
+          return true;
+        }
+        var dbg = {
+          layers: { roof: !!(roofGroup && roofGroup.visible), walls: !!(wallGroup && wallGroup.visible) },
+          foundation: null, floor: null, struts: null
+        };
+        if (foundationSlab) {
+          var p = foundationSlab.geometry.parameters;
+          dbg.foundation = {
+            visible: vis(foundationSlab), name: foundationSlab.name,
+            top: foundationSlab.position.y + p.height / 2, thickness: p.height,
+            width: p.width, depth: p.depth
+          };
+        }
+        if (strutGroup) {
+          var left = 0, right = 0;
+          strutGroup.children.forEach(function (c) {
+            if (c.name.indexOf("strutL_") === 0) left++;
+            if (c.name.indexOf("strutR_") === 0) right++;
+          });
+          dbg.struts = { visible: vis(strutGroup), total: strutGroup.children.length, left: left, right: right };
+        }
+        if (floorGroup) {
+          var mainCount = 0, secCount = 0, hasSlab = false;
+          floorGroup.children.forEach(function (c) {
+            if (c.name === "floorMainBeam") mainCount++;
+            if (c.name === "floorSecondaryBeam") secCount++;
+            if (c.name === "floorSlab") hasSlab = true;
+          });
+          dbg.floor = {
+            visible: vis(floorGroup), children: floorGroup.children.length,
+            mainBeams: mainCount, secondaryBeams: secCount, slab: hasSlab
+          };
+        }
+        return dbg;
+      }
     };
   }
 
@@ -705,6 +1007,15 @@
     el[k].addEventListener("input", update);
     el[k].addEventListener("change", update);
   });
+  if (el.floorRadios) {
+    Array.prototype.forEach.call(el.floorRadios, function (rad) {
+      rad.addEventListener("change", update);
+    });
+  }
+  if (el.floorLevel) {
+    el.floorLevel.addEventListener("input", update);
+    el.floorLevel.addEventListener("change", update);
+  }
 
   update();
   applyLayers();

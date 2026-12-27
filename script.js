@@ -920,6 +920,10 @@
     const val = (id) => Math.max(0, parseFloat(el[id].value) || 0);
 
     function calc() {
+      /* Полный расчёт (этажность, перекрытие, бетонное основание) ведёт assets/bbox3d.js.
+         Здесь оставлен только резервный расчёт одноэтажного каркаса на случай,
+         если 3D-модуль не загрузился. */
+      if (window.STALPRO_BBOX_CALC) return;
       const L = val("cap-length");
       const B = val("cap-width");
       const H = val("cap-height");

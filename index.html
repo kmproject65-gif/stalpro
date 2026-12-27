@@ -126,7 +126,7 @@
   }
 ]
 </script>
-  <link rel="stylesheet" href="app-7.css" />
+  <link rel="stylesheet" href="app-7.css?v=20261228a" />
 </head>
 <body>
   <!-- Фоновый видеоряд из визуалов узлов -->
@@ -940,6 +940,24 @@
                   <span>Высота до низа балок, м</span>
                   <input id="cap-height" type="number" min="3" step="0.5" value="8" inputmode="decimal" />
                 </label>
+                <div class="calc__label cap3d__storey" id="cap-storeys-wrap">
+                  <span id="cap-storeys-label">Этажность</span>
+                  <div class="cap3d__seg" role="radiogroup" aria-labelledby="cap-storeys-label">
+                    <label class="cap3d__seg-opt">
+                      <input type="radio" name="cap-floors" id="cap-floors-1" value="1" checked />
+                      <span>1 этаж</span>
+                    </label>
+                    <label class="cap3d__seg-opt">
+                      <input type="radio" name="cap-floors" id="cap-floors-2" value="2" />
+                      <span>2 этажа</span>
+                    </label>
+                  </div>
+                </div>
+                <label class="calc__label cap3d__floorfield" id="cap-floorlevel-wrap" hidden>
+                  <span>Отметка пола второго этажа, м</span>
+                  <input id="cap-floorlevel" type="number" min="0" step="0.1" value="4.5" inputmode="decimal" aria-describedby="cap-floorlevel-msg" />
+                  <em class="cap3d__fieldnote" id="cap-floorlevel-msg" role="alert" hidden></em>
+                </label>
                 <label class="calc__label">
                   <span>Тип кровли</span>
                   <select class="calc__select" id="cap-roof">
@@ -998,11 +1016,13 @@
               </div>
 
               <ul class="cap3d__list" id="cap-list"></ul>
+              <p class="cap3d__scope" id="cap-scope" hidden></p>
 
               <ul class="capacity__stats">
                 <li><span>Удельный расход</span><b id="cap-rate-out">—</b></li>
                 <li><span>Площадь</span><b id="cap-area-out">—</b></li>
                 <li><span>Разброс оценки</span><b id="cap-range">±15 %</b></li>
+                <li><span>Бетон плиты основания</span><b id="cap-concrete-out">—</b></li>
               </ul>
 
               <div class="cap3d__actions">
@@ -1010,7 +1030,7 @@
                 <button class="btn btn--ghost" type="button" id="cap-download">Скачать данные</button>
               </div>
 
-              <p class="capacity__note">Модель: кг/м² = 26 + 0,6 · пролёт + 6,0 · S<sub>сн</sub> + 4,0 · W<sub>в</sub> · H + поправка на краны. До 24 м покрытие — стропильные балки из двутавра, свыше 24 м — фермы. При кранах показаны консоли, подкрановые балки и мостовой кран. Распределение по группам ориентировочное. Оценка предварительная, точность ±15 %, не заменяет расчёт по СП 16.13330 и СП 20.13330.</p>
+              <p class="capacity__note">Модель: кг/м² = 26 + 0,6 · пролёт + 6,0 · S<sub>сн</sub> + 4,0 · W<sub>в</sub> · H + поправка на краны. До 24 м покрытие — стропильные балки из двутавра, свыше 24 м — фермы. При кранах показаны консоли, подкрановые балки и мостовой кран. В режиме «2 этажа» к оценке одноэтажного каркаса добавляется отдельная строка — оценка металла межэтажного перекрытия; бетон плиты основания (толщиной 200 мм) и плиты перекрытия в металлоёмкость не входит и показывается справочно. Распределение по группам ориентировочное. Оценка предварительная, точность ±15 %, не заменяет расчёт по СП 16.13330 и СП 20.13330.</p>
             </div>
           </div>
         </div>
@@ -1654,10 +1674,10 @@
   </dialog>
 
   <script src="assets/assortment.js?v=20261214a"></script>
-  <script src="script.js?v=20261214a"></script>
+  <script src="script.js?v=20261228a"></script>
   <script src="assets/gallery-data.js"></script>
   <script src="assets/viewer.js"></script>
   <script src="assets/vendor/three.min.js?v=20261228f"></script>
-  <script src="assets/bbox3d.js?v=20261228f"></script>
+  <script src="assets/bbox3d.js?v=20261228a"></script>
 </body>
 </html>
