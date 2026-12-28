@@ -301,7 +301,21 @@
             errEl.setAttribute("role", "alert");
             form.appendChild(errEl);
           }
-          errEl.textContent = "Не удалось отправить заявку. Напишите нам на office@stalpro.pro или позвоните +7 (4242) 60-85-45.";
+          const lines = [
+            "Заявка с сайта СтальПРО (форма не отправилась автоматически)",
+            "",
+            "Имя: " + fields.name.value.trim(),
+            "Телефон: " + fields.phone.value.trim(),
+            "E-mail: " + (fields.email.value.trim() || "не указан"),
+            "Задача: " + (form.querySelector("#comment") ? form.querySelector("#comment").value.trim() : ""),
+            "Страница: " + window.location.href
+          ];
+          const mailto = "mailto:kmproject65@mail.ru?subject=" +
+            encodeURIComponent("Заявка на ТКП с сайта СтальПРО") +
+            "&body=" + encodeURIComponent(lines.join("\n"));
+          errEl.innerHTML = "Не удалось отправить заявку автоматически. " +
+            '<a href="' + mailto + '">Отправьте её письмом</a> или напишите на kmproject65@mail.ru, ' +
+            "а также можно позвонить: +7 (4242) 60-85-45.";
         })
         .finally(() => {
           if (submitBtn) {
