@@ -3787,3 +3787,15 @@ body {
     .capacity--3d .capacity__stats { grid-template-columns: minmax(0, 1fr); }
   }
 }
+
+/* сообщение об ошибке отправки */
+.form__error {
+  margin: 14px 0 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 96, 96, 0.5);
+  background: rgba(255, 70, 70, 0.12);
+  color: #ffd6d6;
+  font-size: 13px;
+  line-height: 1.45;
+}

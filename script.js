@@ -260,31 +260,54 @@
         submitBtn.textContent = "Отправляем…";
       }
 
-      const payload = {
-        name: fields.name.value.trim(),
-        phone: fields.phone.value.trim(),
-        email: fields.email.value.trim(),
-        service: form.querySelector("#service") ? form.querySelector("#service").value : "",
-        comment: form.querySelector("#comment").value.trim(),
-        files: Array.from(attachments.files).map((file) => file.name),
-        createdAt: new Date().toISOString(),
-      };
+      const formData = new FormData(form);
+      formData.append("_subject", "Заявка на ТКП с сайта СтальПРО");
+      formData.append("_template", "table");
+      formData.append("_captcha", "false");
+      formData.append("_replyto", fields.email.value.trim() || "office@stalpro.pro");
+      formData.append("Страница", window.location.href);
+      formData.append("Отправлено", new Date().toLocaleString("ru-RU"));
 
-      // Демо-режим: здесь подключается реальный обработчик (backend, CRM, e-mail).
-      console.info("[lead-form] Заявка (демо):", payload);
-
-      window.setTimeout(() => {
-        form.hidden = true;
-        success.hidden = false;
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.textContent = "Отправить заявку";
-        }
-        success.scrollIntoView({
-          behavior: prefersReducedMotion ? "auto" : "smooth",
-          block: "center",
+      fetch("https://formsubmit.co/ajax/office@stalpro.pro", {
+        method: "POST",
+        body: formData,
+        headers: { Accept: "application/json" },
+      })
+        .then((res) => res.json().then((data) => ({ ok: res.ok, data })).catch(() => ({ ok: res.ok, data: null })))
+        .then(({ ok, data }) => {
+          const accepted = ok && data && (data.success === true || data.success === "true");
+          if (!accepted) {
+            throw new Error((data && data.message) || "Сервер отправки вернул ошибку");
+          }
+          form.hidden = true;
+          success.hidden = false;
+          var successNote = document.getElementById("form-success-note");
+          if (successNote && data && data.message && /confirm|activate|подтверд/i.test(String(data.message))) {
+            successNote.textContent = data.message;
+          }
+          success.scrollIntoView({
+            behavior: prefersReducedMotion ? "auto" : "smooth",
+            block: "center",
+          });
+        })
+        .catch((err) => {
+          console.error("[lead-form] Не удалось отправить:", err);
+          let errEl = document.getElementById("form-error");
+          if (!errEl) {
+            errEl = document.createElement("p");
+            errEl.id = "form-error";
+            errEl.className = "form__error";
+            errEl.setAttribute("role", "alert");
+            form.appendChild(errEl);
+          }
+          errEl.textContent = "Не удалось отправить заявку. Напишите нам на office@stalpro.pro или позвоните +7 (4242) 60-85-45.";
+        })
+        .finally(() => {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Отправить заявку";
+          }
         });
-      }, 500);
     });
 
     if (resetBtn) {
