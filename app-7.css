@@ -3585,7 +3585,14 @@ body {
   color: #a8b5c3;
   background: rgba(11, 15, 19, 0.9);
 }
-.cap3d__side { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.cap3d__side {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  container-type: inline-size;
+  container-name: cap3dside;
+}
 .cap3d__fields {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -3729,4 +3736,54 @@ body {
   background: rgba(11, 165, 224, 0.08);
 }
 .cap3d__list li.fgroup--extra .fgroup__name { color: #9ddcf5; }
-.capacity__stats b:last-child { text-align: right; }
+/* ---------- Адаптивная вёрстка результатов 3D-калькулятора ---------- */
+.capacity--3d .capacity__stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.capacity--3d .capacity__stats li {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 4px;
+  min-width: 0;
+  height: auto;
+  line-height: 1.35;
+}
+.capacity--3d .capacity__stats li > span {
+  display: block;
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.capacity--3d .capacity__stats b {
+  display: block;
+  max-width: 100%;
+  min-width: 0;
+  white-space: normal;
+  text-align: left;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.capacity--3d .cap3d__concrete-line { display: block; }
+.capacity--3d .cap3d__concrete-label { color: #b9c6d3; font-weight: 600; }
+.capacity--3d .cap3d__concrete-num { color: #fff; font-weight: 700; }
+
+/* 3 карточки помещаются от 420 px ширины колонки результатов,
+   2 — от 276 px, ниже остаётся одна колонка. */
+@container cap3dside (max-width: 419px) {
+  .capacity--3d .capacity__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container cap3dside (max-width: 275px) {
+  .capacity--3d .capacity__stats { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Резерв для браузеров без контейнерных запросов. */
+@supports not (container-type: inline-size) {
+  @media (max-width: 640px) {
+    .capacity--3d .capacity__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 340px) {
+    .capacity--3d .capacity__stats { grid-template-columns: minmax(0, 1fr); }
+  }
+}

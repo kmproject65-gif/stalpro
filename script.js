@@ -937,12 +937,12 @@
       const spread = tons * 0.15;
 
       outTons.textContent = fmt(tons, tons >= 100 ? 0 : 1);
-      outSub.textContent = "≈ " + fmt(rate, 0) + " кг/м² × " + fmt(area, 0) + " м²";
-      outRate.textContent = fmt(rate, 0) + " кг/м²";
-      outArea.textContent = fmt(area, 0) + " м²";
+      outSub.textContent = "≈\u00a0" + fmt(rate, 0) + "\u00a0кг/м² ×\u00a0" + fmt(area, 0) + "\u00a0м²";
+      outRate.textContent = fmt(rate, 0) + "\u00a0кг/м²";
+      outArea.textContent = fmt(area, 0) + "\u00a0м²";
       const range = document.getElementById("cap-range");
       if (range) {
-        range.textContent = "±" + fmt(spread, 1) + " т";
+        range.textContent = "±" + fmt(spread, 1) + "\u00a0т";
       }
     }
 

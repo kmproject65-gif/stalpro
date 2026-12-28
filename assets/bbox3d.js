@@ -94,11 +94,11 @@
     if (storeys === 2) {
       if (!fit) {
         floorMsg = "Недостаточно высоты: до низа покрытия " + fmt(H, 1) +
-          " м, а плите с балками перекрытия нужно не менее " + fmt(minFloor, 1) + " м.";
+          "\u00a0м, а плите с балками перекрытия нужно не менее " + fmt(minFloor, 1) + "\u00a0м.";
       } else if (rawFloor > maxFloor + 1e-9) {
-        floorMsg = "Максимум " + fmt(maxFloor, 1) + " м — выше начинается покрытие (низ балок).";
+        floorMsg = "Максимум " + fmt(maxFloor, 1) + "\u00a0м — выше начинается покрытие (низ балок).";
       } else if (rawFloor < minFloor - 1e-9) {
-        floorMsg = "Минимум " + fmt(minFloor, 1) + " м — ниже балки перекрытия опустятся под плиту основания.";
+        floorMsg = "Минимум " + fmt(minFloor, 1) + "\u00a0м — ниже балки перекрытия опустятся под плиту основания.";
       }
     }
     var floor = {
@@ -124,9 +124,9 @@
         label: "Межэтажное перекрытие — 2-й этаж (дополнительно)",
         share: null,
         mass: floorMetal,
-        detail: "главные балки: " + fmt(mainMass, 1) + " т (" + frames + " шт. поперёк здания, пролёт " +
-          fmt(B, 1) + " м) · второстепенные балки: " + fmt(secMass, 1) + " т (" + secCount + " шт. вдоль здания) · " +
-          "плита " + fmt(FLOOR_SLAB_T * 1000, 0) + " мм (бетон в металлоёмкость не входит)"
+        detail: "главные балки: " + fmt(mainMass, 1) + "\u00a0т (" + frames + " шт. поперёк здания, пролёт " +
+          fmt(B, 1) + "\u00a0м) · второстепенные балки: " + fmt(secMass, 1) + "\u00a0т (" + secCount + " шт. вдоль здания) · " +
+          "плита " + fmt(FLOOR_SLAB_T * 1000, 0) + "\u00a0мм (бетон в металлоёмкость не входит)"
       });
     }
     var metalTotal = tons + floorMetal;
@@ -153,7 +153,7 @@
       var li = document.createElement("li");
       if (g.key === "floor") li.className = "fgroup--extra";
       li.innerHTML = '<span class="fgroup__name">' + g.label + '</span>' +
-        '<b class="fgroup__mass">' + fmt(g.mass, 1) + ' т</b>' +
+        '<b class="fgroup__mass">' + fmt(g.mass, 1) + '\u00a0т</b>' +
         '<em class="fgroup__detail">' + g.detail + '</em>';
       el.list.appendChild(li);
     });
@@ -164,25 +164,29 @@
     if (el.sub) {
       if (r.storeys === 2) {
         el.sub.textContent = r.floor.fit
-          ? "Каркас ≈ " + fmt(r.tons, 1) + " т + перекрытие 2-го этажа ≈ " + fmt(r.floorMetal, 1) + " т"
+          ? "Каркас ≈\u00a0" + fmt(r.tons, 1) + "\u00a0т + перекрытие 2-го этажа ≈\u00a0" + fmt(r.floorMetal, 1) + "\u00a0т"
           : "Оценка каркаса; перекрытие не размещено — недостаточно высоты";
       } else {
-        el.sub.textContent = "≈ " + fmt(r.rate, 0) + " кг/м² × " + fmt(r.area, 0) + " м²";
+        el.sub.textContent = "≈\u00a0" + fmt(r.rate, 0) + "\u00a0кг/м² ×\u00a0" + fmt(r.area, 0) + "\u00a0м²";
       }
     }
-    if (el.rateOut) el.rateOut.textContent = fmt(r.rate, 0) + " кг/м²" + (r.storeys === 2 && r.floor.fit ? " (каркас)" : "");
-    if (el.areaOut) el.areaOut.textContent = fmt(r.area, 0) + " м²";
-    if (el.rangeOut) el.rangeOut.textContent = "±" + fmt(r.metalTotal * 0.15, 1) + " т";
+    if (el.rateOut) el.rateOut.textContent = fmt(r.rate, 0) + "\u00a0кг/м²" + (r.storeys === 2 && r.floor.fit ? " (каркас)" : "");
+    if (el.areaOut) el.areaOut.textContent = fmt(r.area, 0) + "\u00a0м²";
+    if (el.rangeOut) el.rangeOut.textContent = "±" + fmt(r.metalTotal * 0.15, 1) + "\u00a0т";
     if (el.concreteOut) {
-      el.concreteOut.textContent = fmt(r.concrete.massT, 0) + " т · " + fmt(r.concrete.volume, 1) + " м³";
+      el.concreteOut.innerHTML =
+        '<span class="cap3d__concrete-line"><span class="cap3d__concrete-label">Масса</span> ' +
+        '<span class="cap3d__concrete-num">' + fmt(r.concrete.massT, 0) + '\u00a0т</span></span> ' +
+        '<span class="cap3d__concrete-line"><span class="cap3d__concrete-label">Объём</span> ' +
+        '<span class="cap3d__concrete-num">' + fmt(r.concrete.volume, 1) + '\u00a0м³</span></span>';
     }
     if (el.scope) {
       if (r.storeys === 2) {
         el.scope.hidden = false;
         el.scope.textContent = r.floor.fit
           ? "Двухэтажный режим. Итог = оценка одноэтажного каркаса по удельной модели (" + fmt(r.tons, 1) +
-            " т) + отдельная оценка металла межэтажного перекрытия (" + fmt(r.floorMetal, 1) +
-            " т). Бетон плит в металлоёмкость не входит и показан отдельно."
+            "\u00a0т) + отдельная оценка металла межэтажного перекрытия (" + fmt(r.floorMetal, 1) +
+            "\u00a0т). Бетон плит в металлоёмкость не входит и показан отдельно."
           : "Двухэтажный режим. Перекрытие не размещено из-за недостаточной высоты; показана только оценка каркаса.";
       } else {
         el.scope.hidden = true;
