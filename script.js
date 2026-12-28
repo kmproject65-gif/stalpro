@@ -264,11 +264,12 @@
       formData.append("_subject", "Заявка на ТКП с сайта СтальПРО");
       formData.append("_template", "table");
       formData.append("_captcha", "false");
-      formData.append("_replyto", fields.email.value.trim() || "office@stalpro.pro");
+      var applicantEmail = fields.email.value.trim();
+      if (applicantEmail) formData.append("_replyto", applicantEmail);
       formData.append("Страница", window.location.href);
       formData.append("Отправлено", new Date().toLocaleString("ru-RU"));
 
-      fetch("https://formsubmit.co/ajax/office@stalpro.pro", {
+      fetch("https://formsubmit.co/ajax/kmproject65@mail.ru", {
         method: "POST",
         body: formData,
         headers: { Accept: "application/json" },
